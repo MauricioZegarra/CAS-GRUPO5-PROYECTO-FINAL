@@ -1,0 +1,185 @@
+{
+  "description": "Quality control findings log (IEEE 730 problem reporting). Each finding has origin, severity, the change that closed it and the test that verifies it.",
+  "findings": [
+    {
+      "id": "DEF-01",
+      "origin": "Code review",
+      "characteristic": "Functional suitability",
+      "severity": "High",
+      "finding": "Adherence counted only logged doses; a dose never logged did not lower the rate (WHO definition uses due doses).",
+      "action": "New tracking.adherenceAt: taken / (taken + skipped + missed).",
+      "verifiedBy": [
+        "TC-67",
+        "TC-68",
+        "TC-69",
+        "TC-70",
+        "E2E-05"
+      ],
+      "status": "Closed",
+      "version": "1.0.0",
+      "es": {
+        "origin": "Revisión de código",
+        "finding": "La adherencia contaba solo las dosis registradas; una dosis nunca registrada no bajaba el porcentaje (la definición de la OMS usa las dosis que correspondían).",
+        "action": "Nueva función adherenceAt: tomadas / (tomadas + omitidas + perdidas)."
+      }
+    },
+    {
+      "id": "DEF-02",
+      "origin": "Usability inspection",
+      "characteristic": "Interaction capability",
+      "severity": "Medium",
+      "finding": "Remove deleted a medicine and its history with one tap.",
+      "action": "Two-step confirmation in History.",
+      "verifiedBy": [
+        "E2E-06"
+      ],
+      "status": "Closed",
+      "version": "1.0.0",
+      "es": {
+        "origin": "Inspección de usabilidad",
+        "finding": "Eliminar borraba una medicina y su historial con un toque.",
+        "action": "Confirmación en dos pasos en Historial."
+      }
+    },
+    {
+      "id": "DEF-03",
+      "origin": "Usability inspection",
+      "characteristic": "Interaction capability",
+      "severity": "Medium",
+      "finding": "A dose logged by mistake could not be corrected.",
+      "action": "UNDO banner for 10 s after each log (RF-07).",
+      "verifiedBy": [
+        "TC-63",
+        "TC-64",
+        "TC-65",
+        "TC-66",
+        "E2E-03"
+      ],
+      "status": "Closed",
+      "version": "1.0.0",
+      "es": {
+        "origin": "Inspección de usabilidad",
+        "finding": "Una dosis registrada por error no se podía corregir.",
+        "action": "Aviso DESHACER durante 10 s después de cada registro (RF-07)."
+      }
+    },
+    {
+      "id": "DEF-04",
+      "origin": "Boundary value analysis",
+      "characteristic": "Reliability",
+      "severity": "Low",
+      "finding": "Dose amount had no upper limit.",
+      "action": "Limit 1000 per dose.",
+      "verifiedBy": [
+        "TC-53",
+        "TC-54"
+      ],
+      "status": "Closed",
+      "version": "1.0.0",
+      "es": {
+        "origin": "Análisis de valores límite",
+        "finding": "La cantidad por dosis no tenía límite superior.",
+        "action": "Límite de 1000 por dosis."
+      }
+    },
+    {
+      "id": "DEF-05",
+      "origin": "Boundary value analysis",
+      "characteristic": "Security",
+      "severity": "Low",
+      "finding": "Name and unit had no maximum length.",
+      "action": "Name 60 and unit 20 characters, in the model and in the form.",
+      "verifiedBy": [
+        "TC-51",
+        "TC-52",
+        "TC-55",
+        "TC-56"
+      ],
+      "status": "Closed",
+      "version": "1.0.0",
+      "es": {
+        "origin": "Análisis de valores límite",
+        "finding": "El nombre y la unidad no tenían longitud máxima.",
+        "action": "Nombre 60 y unidad 20 caracteres, en el modelo y en el formulario."
+      }
+    },
+    {
+      "id": "DEF-06",
+      "origin": "Static metrics (quality gate)",
+      "characteristic": "Maintainability",
+      "severity": "Low",
+      "finding": "TodayScreen reached cyclomatic complexity 11 (threshold 10).",
+      "action": "Split into Welcome, UndoBanner, NextDoseCard and TodayList.",
+      "verifiedBy": [
+        "metrics:maxCC",
+        "E2E-01",
+        "E2E-03",
+        "E2E-04"
+      ],
+      "status": "Closed",
+      "version": "1.0.0",
+      "es": {
+        "origin": "Métricas estáticas (puerta de calidad)",
+        "finding": "TodayScreen llegó a complejidad ciclomática 11 (límite 10).",
+        "action": "División en Welcome, UndoBanner, NextDoseCard y TodayList; máximo actual: 9."
+      }
+    },
+    {
+      "id": "DEF-07",
+      "origin": "Dependency audit (npm audit)",
+      "characteristic": "Security",
+      "severity": "High",
+      "finding": "8 known vulnerabilities in build-time dependencies (1 critical, 1 high, 5 moderate, 1 low).",
+      "action": "Compatible updates and a version override for minimatch in @expo/fingerprint.",
+      "verifiedBy": [
+        "audit:total"
+      ],
+      "status": "Closed",
+      "version": "1.0.0",
+      "es": {
+        "origin": "Auditoría de dependencias (npm audit)",
+        "finding": "8 vulnerabilidades conocidas en dependencias de compilación (1 crítica, 1 alta, 5 moderadas, 1 baja).",
+        "action": "Actualizaciones compatibles y versión fijada de minimatch en @expo/fingerprint."
+      }
+    },
+    {
+      "id": "DEF-08",
+      "version": "1.1.0",
+      "origin": "Usability inspection",
+      "characteristic": "Interaction capability",
+      "severity": "Medium",
+      "finding": "UNDO was dark teal on navy: contrast 2.6:1, below the 4.5:1 of WCAG 2.2 AA.",
+      "action": "Own colour for actions on dark surfaces and a contrast test of every text in both modes.",
+      "verifiedBy": [
+        "TC-98",
+        "TC-99"
+      ],
+      "status": "Closed",
+      "es": {
+        "origin": "Inspección de usabilidad",
+        "finding": "DESHACER tenía contraste 2,6:1 sobre el fondo azul, menos que el 4,5:1 de WCAG 2.2 AA.",
+        "action": "Color propio para acciones sobre fondos oscuros y prueba de contraste de cada texto en ambos modos."
+      }
+    },
+    {
+      "id": "DEF-09",
+      "version": "1.1.0",
+      "origin": "Mutation testing",
+      "characteristic": "Maintainability",
+      "severity": "Medium",
+      "finding": "With 100% coverage, the 99 tests did not detect 13 of 140 injected defects (limits of the report period, reminder limit, time order, end of the grace time).",
+      "action": "10 new tests (TC-100 to TC-109). The remaining mutant (sort key 101 to 102) does not change the behaviour.",
+      "verifiedBy": [
+        "TC-100",
+        "TC-109",
+        "metrics:MA-7"
+      ],
+      "status": "Closed",
+      "es": {
+        "origin": "Mutation testing",
+        "finding": "Con 100 % de cobertura, las 99 pruebas no detectaban 13 de 140 defectos inyectados (límites del período del reporte, límite de recordatorios, orden por hora, fin de la gracia).",
+        "action": "10 pruebas nuevas (TC-100 a TC-109). El defecto restante (clave de orden 101 por 102) no cambia el comportamiento."
+      }
+    }
+  ]
+}

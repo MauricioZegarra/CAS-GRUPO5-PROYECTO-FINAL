@@ -1,0 +1,104 @@
+{
+  "suite": "all unit tests",
+  "date": "2026-12-14T06:03:04.433Z",
+  "total": 140,
+  "killed": 139,
+  "score": 99.3,
+  "byFile": [
+    {
+      "name": "src/domain/form.ts",
+      "total": 12,
+      "killed": 12,
+      "score": 100
+    },
+    {
+      "name": "src/domain/medication.ts",
+      "total": 22,
+      "killed": 22,
+      "score": 100
+    },
+    {
+      "name": "src/domain/preferences.ts",
+      "total": 9,
+      "killed": 9,
+      "score": 100
+    },
+    {
+      "name": "src/domain/reminders.ts",
+      "total": 7,
+      "killed": 7,
+      "score": 100
+    },
+    {
+      "name": "src/domain/report.ts",
+      "total": 17,
+      "killed": 17,
+      "score": 100
+    },
+    {
+      "name": "src/domain/scheduler.ts",
+      "total": 39,
+      "killed": 39,
+      "score": 100
+    },
+    {
+      "name": "src/domain/tracking.ts",
+      "total": 34,
+      "killed": 33,
+      "score": 97.1
+    }
+  ],
+  "byOperator": [
+    {
+      "name": "equality",
+      "total": 25,
+      "killed": 25,
+      "score": 100
+    },
+    {
+      "name": "constant",
+      "total": 53,
+      "killed": 52,
+      "score": 98.1
+    },
+    {
+      "name": "logical",
+      "total": 10,
+      "killed": 10,
+      "score": 100
+    },
+    {
+      "name": "boolean",
+      "total": 4,
+      "killed": 4,
+      "score": 100
+    },
+    {
+      "name": "relational",
+      "total": 16,
+      "killed": 16,
+      "score": 100
+    },
+    {
+      "name": "negation",
+      "total": 5,
+      "killed": 5,
+      "score": 100
+    },
+    {
+      "name": "arithmetic",
+      "total": 27,
+      "killed": 27,
+      "score": 100
+    }
+  ],
+  "survivors": [
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 51,
+      "kind": "constant",
+      "from": "101",
+      "to": "102"
+    }
+  ]
+}

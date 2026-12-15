@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "sprint": 3,
+  "unitTests": 50,
+  "e2eTests": 0,
+  "lineCoverage": 100,
+  "branchCoverage": 100,
+  "coveredFiles": 4,
+  "functionalRequirements": 5,
+  "vulnerabilities": 8,
+  "metricsFile": "v0.2.0-metrics.json"
+}

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="TC-57 a dose postponed before its time moves 10 minutes after the dose time" time="0.001498" classname="test" file=".\test\actions.test.ts"/>
+	<testcase name="TC-58 a late dose is postponed from now, never into the past" time="0.000255" classname="test" file=".\test\actions.test.ts"/>
+	<testcase name="TC-59 a dose can be postponed 3 times and not a 4th time (boundary)" time="0.000596" classname="test" file=".\test\actions.test.ts"/>
+	<testcase name="TC-60 a logged dose cannot be postponed" time="0.000202" classname="test" file=".\test\actions.test.ts"/>
+	<testcase name="TC-61 a postponed dose is not missed while its new grace time runs" time="0.000184" classname="test" file=".\test\actions.test.ts"/>
+	<testcase name="TC-62 data saved by v0.2 without a postpone count is read as 0" time="0.000207" classname="test" file=".\test\actions.test.ts"/>
+	<testcase name="TC-63 undo returns a taken dose to pending" time="0.000157" classname="test" file=".\test\actions.test.ts"/>
+	<testcase name="TC-64 undo of a pending dose is rejected" time="0.000137" classname="test" file=".\test\actions.test.ts"/>
+	<testcase name="TC-65 a dose can be logged again after undo" time="0.000126" classname="test" file=".\test\actions.test.ts"/>
+	<testcase name="TC-66 undo and postpone by id change only the chosen dose" time="0.000365" classname="test" file=".\test\actions.test.ts"/>
+	<testcase name="TC-67 a missed dose lowers adherence (WHO definition)" time="0.001687" classname="test" file=".\test\adherence.test.ts"/>
+	<testcase name="TC-68 doses not yet due do not change adherence" time="0.000296" classname="test" file=".\test\adherence.test.ts"/>
+	<testcase name="TC-69 adherence is 0 when no dose was due yet" time="0.000179" classname="test" file=".\test\adherence.test.ts"/>
+	<testcase name="TC-70 skipped and missed doses both count as not taken" time="0.000188" classname="test" file=".\test\adherence.test.ts"/>
+	<testcase name="TC-71 adherence per medicine lists the lowest rate first" time="0.001389" classname="test" file=".\test\adherence.test.ts"/>
+	<testcase name="TC-72 a medicine with no due doses has rate 0 and due 0" time="0.000266" classname="test" file=".\test\adherence.test.ts"/>
+	<testcase name="TC-81 medicines with the same rate are listed by name" time="0.010023" classname="test" file=".\test\adherence.test.ts"/>
+	<testcase name="TC-87 a medicine with no due dose is listed after medicines with a rate" time="0.000331" classname="test" file=".\test\adherence.test.ts"/>
+	<testcase name="TC-46 a valid form becomes a Medication with clean values" time="0.001928" classname="test" file=".\test\form.test.ts"/>
+	<testcase name="TC-47 a decimal comma is accepted (0,5 ml)" time="0.000243" classname="test" file=".\test\form.test.ts"/>
+	<testcase name="TC-48 an empty number field is reported as an error" time="0.001224" classname="test" file=".\test\form.test.ts"/>
+	<testcase name="TC-49 a short time like 8:5 is normalized to 08:05 and shown back the same way" time="0.000937" classname="test" file=".\test\form.test.ts"/>
+	<testcase name="TC-50 an invalid form returns the errors and no medication" time="0.000146" classname="test" file=".\test\form.test.ts"/>
+	<testcase name="TC-88 both languages have the same texts and none is empty" time="0.003534" classname="test" file=".\test\i18n.test.ts"/>
+	<testcase name="TC-89 no text is left untranslated, except values that are equal in both languages" time="0.000406" classname="test" file=".\test\i18n.test.ts"/>
+	<testcase name="TC-90 validation messages come in the chosen language" time="0.000784" classname="test" file=".\test\i18n.test.ts"/>
+	<testcase name="TC-91 the doctor report is written in Spanish with the same figures" time="0.001174" classname="test" file=".\test\i18n.test.ts"/>
+	<testcase name="TC-92 reminders and the undo message use the chosen language" time="0.000432" classname="test" file=".\test\i18n.test.ts"/>
+	<testcase name="TC-93 common units change language in both directions; other units stay as typed" time="0.000222" classname="test" file=".\test\i18n.test.ts"/>
+	<testcase name="TC-94 sample medicines change language; names typed by the user never change" time="0.000886" classname="test" file=".\test\i18n.test.ts"/>
+	<testcase name="TC-51 a name of exactly 60 characters is valid (upper boundary)" time="0.003186" classname="test" file=".\test\limits.test.ts"/>
+	<testcase name="TC-52 a name of 61 characters is rejected" time="0.000343" classname="test" file=".\test\limits.test.ts"/>
+	<testcase name="TC-53 a dose of exactly 1000 is valid (upper boundary)" time="0.000126" classname="test" file=".\test\limits.test.ts"/>
+	<testcase name="TC-54 a dose over 1000 is rejected" time="0.000110" classname="test" file=".\test\limits.test.ts"/>
+	<testcase name="TC-55 a unit longer than 20 characters is rejected" time="0.000118" classname="test" file=".\test\limits.test.ts"/>
+	<testcase name="TC-56 spaces around the name do not count for its length" time="0.000400" classname="test" file=".\test\limits.test.ts"/>
+	<testcase name="TC-01 valid medication has no errors" time="0.002516" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-02 empty name is rejected" time="0.000304" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-03 wrong time format is rejected" time="0.000207" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-04 frequency boundaries" time="0.000163" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-05 dose amount and duration limits" time="0.000209" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-11 a one-character name is rejected" time="0.000173" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-12 a two-character name is accepted" time="0.000147" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-13 midnight 00:00 is a valid time" time="0.000139" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-14 23:59 is a valid time" time="0.000179" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-15 24:00 is rejected" time="0.000131" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-16 a one-digit hour like 8:00 is rejected by the model" time="0.000122" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-17 minute 60 is rejected" time="0.000126" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-18 duration boundaries 1 and 365 days are accepted" time="0.000157" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-19 a decimal frequency like 1.5 hours is rejected" time="0.000150" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-20 every wrong field is reported at the same time" time="0.000125" classname="test" file=".\test\medication.test.ts"/>
+	<testcase name="TC-100 at most 40 reminders are scheduled (iOS keeps 64)" time="0.001246" classname="test" file=".\test\mutation.test.ts"/>
+	<testcase name="TC-101 a dose due at this very moment is not scheduled again" time="0.001182" classname="test" file=".\test\mutation.test.ts"/>
+	<testcase name="TC-102 reminders are in time order even when the doses are not" time="0.000434" classname="test" file=".\test\mutation.test.ts"/>
+	<testcase name="TC-103 the next dose is the earliest one even when the doses are not in order" time="0.000253" classname="test" file=".\test\mutation.test.ts"/>
+	<testcase name="TC-104 the report includes a dose taken exactly at each end of the period" time="0.000748" classname="test" file=".\test\mutation.test.ts"/>
+	<testcase name="TC-105 the report leaves out a dose 1 ms before the period and 1 ms after now" time="0.000221" classname="test" file=".\test\mutation.test.ts"/>
+	<testcase name="TC-106 a medicine with exactly one due dose appears in the report" time="0.000210" classname="test" file=".\test\mutation.test.ts"/>
+	<testcase name="TC-107 the doses not taken are listed from the oldest to the newest" time="0.000299" classname="test" file=".\test\mutation.test.ts"/>
+	<testcase name="TC-108 the grace time ends exactly 60 minutes after the dose" time="0.000177" classname="test" file=".\test\mutation.test.ts"/>
+	<testcase name="TC-109 the first dose of the list can also be logged by its id" time="0.000275" classname="test" file=".\test\mutation.test.ts"/>
+	<testcase name="TC-95 first use: language of the device, day mode, introduction not seen" time="0.001959" classname="test" file=".\test\preferences.test.ts"/>
+	<testcase name="TC-96 saved preferences are read back and win over the device language" time="0.000170" classname="test" file=".\test\preferences.test.ts"/>
+	<testcase name="TC-97 damaged or unknown preferences fall back to the default values" time="0.000129" classname="test" file=".\test\preferences.test.ts"/>
+	<testcase name="TC-98 every text of the light mode has a contrast of 4.5:1 or more (WCAG 2.2 AA)" time="0.000696" classname="test" file=".\test\preferences.test.ts"/>
+	<testcase name="TC-99 every text of the dark mode has a contrast of 4.5:1 or more (WCAG 2.2 AA)" time="0.000167" classname="test" file=".\test\preferences.test.ts"/>
+	<testcase name="TC-83 only future pending doses get a reminder, earliest first, at most 40" time="0.001697" classname="test" file=".\test\reminders.test.ts"/>
+	<testcase name="TC-84 each reminder fires exactly at the dose time with name and dose (RNF-02)" time="0.000338" classname="test" file=".\test\reminders.test.ts"/>
+	<testcase name="TC-85 a postponed dose is reminded at its new time" time="0.000331" classname="test" file=".\test\reminders.test.ts"/>
+	<testcase name="TC-86 doses of a removed medicine get no reminder" time="0.001170" classname="test" file=".\test\reminders.test.ts"/>
+	<testcase name="TC-73 the report shows the period and the overall adherence" time="0.002601" classname="test" file=".\test\report.test.ts"/>
+	<testcase name="TC-74 the report lists each medicine with taken and due doses" time="0.000331" classname="test" file=".\test\report.test.ts"/>
+	<testcase name="TC-75 the report lists each dose not taken with date, time and reason" time="0.000231" classname="test" file=".\test\report.test.ts"/>
+	<testcase name="TC-76 with every dose taken the report says so" time="0.000235" classname="test" file=".\test\report.test.ts"/>
+	<testcase name="TC-77 future doses and doses older than 7 days are left out" time="0.000286" classname="test" file=".\test\report.test.ts"/>
+	<testcase name="TC-78 the report carries the health disclaimer" time="0.000186" classname="test" file=".\test\report.test.ts"/>
+	<testcase name="TC-82 a dose whose medicine was removed is reported as unknown medicine" time="0.000247" classname="test" file=".\test\report.test.ts"/>
+	<testcase name="TC-79 sample data has 6 valid medicines with taken, skipped and missed history" time="0.003115" classname="test" file=".\test\sample.test.ts"/>
+	<testcase name="TC-80 loading samples twice adds no copies" time="0.000341" classname="test" file=".\test\sample.test.ts"/>
+	<testcase name="TC-06 every 8 hours for 7 days creates 21 reminders" time="0.001686" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-07 first reminder uses the registered time" time="0.000222" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-08 invalid medication does not create a schedule" time="0.000329" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-09 a logged dose cannot be logged again" time="0.000223" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-10 adherence counts only logged doses" time="0.000258" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-21 every 24 hours for 1 day creates 1 reminder" time="0.000132" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-22 every hour for 1 day creates 24 reminders" time="0.000108" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-23 every 12 hours for 365 days creates 730 reminders" time="0.000341" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-24 every 5 hours for 1 day creates 5 reminders (0, 5, 10, 15, 20 h)" time="0.000188" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-25 every reminder has a unique id" time="0.000185" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-26 every new reminder starts as pending" time="0.000316" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-27 reminders are spaced by the same interval" time="0.000159" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-28 the clock time of the start date is replaced by the first dose time" time="0.000138" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-29 a schedule that starts at 22:00 continues the next day at 06:00" time="0.000147" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-30 logging a dose returns a new object and keeps the original" time="0.000154" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-31 adherence is 100% when every logged dose was taken" time="0.000188" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-32 adherence is 0% when every logged dose was skipped" time="0.000148" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-33 adherence is rounded to a whole number (1 of 3 = 33%)" time="0.000145" classname="test" file=".\test\scheduler.test.ts"/>
+	<testcase name="TC-110 data saved by the first version is kept after every database upgrade" time="0.003432" classname="test" file=".\test\schema.test.ts"/>
+	<testcase name="TC-34 a dose before its time is pending" time="0.001334" classname="test" file=".\test\tracking.test.ts"/>
+	<testcase name="TC-35 a dose 30 minutes late is still pending" time="0.000150" classname="test" file=".\test\tracking.test.ts"/>
+	<testcase name="TC-36 a dose 61 minutes late is missed" time="0.000151" classname="test" file=".\test\tracking.test.ts"/>
+	<testcase name="TC-37 exactly 60 minutes late is the last pending moment (boundary)" time="0.000104" classname="test" file=".\test\tracking.test.ts"/>
+	<testcase name="TC-38 a taken dose stays taken after the grace time" time="0.000128" classname="test" file=".\test\tracking.test.ts"/>
+	<testcase name="TC-39 a custom grace of 0 minutes marks the dose missed 1 minute later" time="0.000117" classname="test" file=".\test\tracking.test.ts"/>
+	<testcase name="TC-40 next dose is the earliest one the user can still take" time="0.000237" classname="test" file=".\test\tracking.test.ts"/>
+	<testcase name="TC-41 there is no next dose when every dose is logged" time="0.000125" classname="test" file=".\test\tracking.test.ts"/>
+	<testcase name="TC-42 doses of one day are filtered and sorted by time" time="0.001350" classname="test" file=".\test\tracking.test.ts"/>
+	<testcase name="TC-43 summary counts taken, skipped, missed and pending doses" time="0.000310" classname="test" file=".\test\tracking.test.ts"/>
+	<testcase name="TC-44 logging by id changes only that dose and returns a new list" time="0.000265" classname="test" file=".\test\tracking.test.ts"/>
+	<testcase name="TC-45 logging an unknown id is rejected" time="0.000586" classname="test" file=".\test\tracking.test.ts"/>
+	<!-- tests 110 -->
+	<!-- suites 0 -->
+	<!-- pass 110 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 340.4805 -->
+</testsuites>

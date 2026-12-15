@@ -1,0 +1,629 @@
+{
+  "suite": "TC-01..TC-50",
+  "date": "2026-12-14T05:29:32.174Z",
+  "total": 140,
+  "killed": 64,
+  "score": 45.7,
+  "byFile": [
+    {
+      "name": "src/domain/form.ts",
+      "total": 12,
+      "killed": 12,
+      "score": 100
+    },
+    {
+      "name": "src/domain/medication.ts",
+      "total": 22,
+      "killed": 16,
+      "score": 72.7
+    },
+    {
+      "name": "src/domain/preferences.ts",
+      "total": 9,
+      "killed": 0,
+      "score": 0
+    },
+    {
+      "name": "src/domain/reminders.ts",
+      "total": 7,
+      "killed": 0,
+      "score": 0
+    },
+    {
+      "name": "src/domain/report.ts",
+      "total": 17,
+      "killed": 0,
+      "score": 0
+    },
+    {
+      "name": "src/domain/scheduler.ts",
+      "total": 39,
+      "killed": 22,
+      "score": 56.4
+    },
+    {
+      "name": "src/domain/tracking.ts",
+      "total": 34,
+      "killed": 14,
+      "score": 41.2
+    }
+  ],
+  "byOperator": [
+    {
+      "name": "equality",
+      "total": 25,
+      "killed": 10,
+      "score": 40
+    },
+    {
+      "name": "constant",
+      "total": 53,
+      "killed": 27,
+      "score": 50.9
+    },
+    {
+      "name": "logical",
+      "total": 10,
+      "killed": 3,
+      "score": 30
+    },
+    {
+      "name": "boolean",
+      "total": 4,
+      "killed": 2,
+      "score": 50
+    },
+    {
+      "name": "relational",
+      "total": 16,
+      "killed": 7,
+      "score": 43.8
+    },
+    {
+      "name": "negation",
+      "total": 5,
+      "killed": 4,
+      "score": 80
+    },
+    {
+      "name": "arithmetic",
+      "total": 27,
+      "killed": 11,
+      "score": 40.7
+    }
+  ],
+  "survivors": [
+    {
+      "file": "src/domain/medication.ts",
+      "line": 18,
+      "kind": "constant",
+      "from": "60",
+      "to": "61"
+    },
+    {
+      "file": "src/domain/medication.ts",
+      "line": 19,
+      "kind": "constant",
+      "from": "1000",
+      "to": "1001"
+    },
+    {
+      "file": "src/domain/medication.ts",
+      "line": 20,
+      "kind": "constant",
+      "from": "20",
+      "to": "21"
+    },
+    {
+      "file": "src/domain/medication.ts",
+      "line": 44,
+      "kind": "relational",
+      "from": ">",
+      "to": ">="
+    },
+    {
+      "file": "src/domain/medication.ts",
+      "line": 46,
+      "kind": "relational",
+      "from": ">",
+      "to": ">="
+    },
+    {
+      "file": "src/domain/medication.ts",
+      "line": 47,
+      "kind": "relational",
+      "from": ">",
+      "to": ">="
+    },
+    {
+      "file": "src/domain/preferences.ts",
+      "line": 15,
+      "kind": "boolean",
+      "from": "false",
+      "to": "true"
+    },
+    {
+      "file": "src/domain/preferences.ts",
+      "line": 31,
+      "kind": "logical",
+      "from": "||",
+      "to": "&&"
+    },
+    {
+      "file": "src/domain/preferences.ts",
+      "line": 31,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/preferences.ts",
+      "line": 31,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/preferences.ts",
+      "line": 32,
+      "kind": "logical",
+      "from": "||",
+      "to": "&&"
+    },
+    {
+      "file": "src/domain/preferences.ts",
+      "line": 32,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/preferences.ts",
+      "line": 32,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/preferences.ts",
+      "line": 33,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/preferences.ts",
+      "line": 33,
+      "kind": "boolean",
+      "from": "true",
+      "to": "false"
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "line": 8,
+      "kind": "constant",
+      "from": "40",
+      "to": "41"
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "line": 25,
+      "kind": "logical",
+      "from": "&&",
+      "to": "||"
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "line": 25,
+      "kind": "logical",
+      "from": "&&",
+      "to": "||"
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "line": 25,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "line": 25,
+      "kind": "relational",
+      "from": ">",
+      "to": ">="
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "line": 26,
+      "kind": "arithmetic",
+      "from": "-",
+      "to": "+"
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "line": 27,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 10,
+      "kind": "constant",
+      "from": "7",
+      "to": "8"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 12,
+      "kind": "constant",
+      "from": "2",
+      "to": "3"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 13,
+      "kind": "arithmetic",
+      "from": "+",
+      "to": "-"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 13,
+      "kind": "constant",
+      "from": "1",
+      "to": "2"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 23,
+      "kind": "arithmetic",
+      "from": "-",
+      "to": "+"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 23,
+      "kind": "arithmetic",
+      "from": "*",
+      "to": "/"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 24,
+      "kind": "logical",
+      "from": "&&",
+      "to": "||"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 24,
+      "kind": "relational",
+      "from": ">=",
+      "to": ">"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 24,
+      "kind": "relational",
+      "from": "<=",
+      "to": "<"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 35,
+      "kind": "relational",
+      "from": ">",
+      "to": ">="
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 35,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 36,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 36,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 41,
+      "kind": "arithmetic",
+      "from": "-",
+      "to": "+"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 43,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 43,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 45,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 9,
+      "kind": "constant",
+      "from": "10",
+      "to": "11"
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 11,
+      "kind": "constant",
+      "from": "3",
+      "to": "4"
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 31,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 31,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 36,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 49,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 54,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 57,
+      "kind": "logical",
+      "from": "&&",
+      "to": "||"
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 57,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 57,
+      "kind": "relational",
+      "from": "<",
+      "to": "<="
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 64,
+      "kind": "equality",
+      "from": "!==",
+      "to": "==="
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 65,
+      "kind": "negation",
+      "from": "!canSnooze(dose)",
+      "to": "canSnooze(dose)"
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 67,
+      "kind": "arithmetic",
+      "from": "+",
+      "to": "-"
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 67,
+      "kind": "arithmetic",
+      "from": "*",
+      "to": "/"
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 67,
+      "kind": "constant",
+      "from": "60_000",
+      "to": "60001"
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 67,
+      "kind": "arithmetic",
+      "from": "+",
+      "to": "-"
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 67,
+      "kind": "constant",
+      "from": "1",
+      "to": "2"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 14,
+      "kind": "constant",
+      "from": "60_000",
+      "to": "60001"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 21,
+      "kind": "arithmetic",
+      "from": "-",
+      "to": "+"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 46,
+      "kind": "arithmetic",
+      "from": "+",
+      "to": "-"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 46,
+      "kind": "arithmetic",
+      "from": "+",
+      "to": "-"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 47,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 47,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 47,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 47,
+      "kind": "arithmetic",
+      "from": "*",
+      "to": "/"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 47,
+      "kind": "arithmetic",
+      "from": "/",
+      "to": "*"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 47,
+      "kind": "constant",
+      "from": "100",
+      "to": "101"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 51,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 51,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 51,
+      "kind": "constant",
+      "from": "101",
+      "to": "102"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 59,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 61,
+      "kind": "arithmetic",
+      "from": "+",
+      "to": "-"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 61,
+      "kind": "arithmetic",
+      "from": "+",
+      "to": "-"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 63,
+      "kind": "logical",
+      "from": "||",
+      "to": "&&"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 63,
+      "kind": "arithmetic",
+      "from": "-",
+      "to": "+"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 69,
+      "kind": "relational",
+      "from": "<",
+      "to": "<="
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 69,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    }
+  ]
+}

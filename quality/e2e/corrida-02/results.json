@@ -1,0 +1,806 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      ".\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": ".\\playwright.config.ts",
+    "rootDir": "./e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "./quality/e2e/corrida-02/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "./e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": ".\\quality\\e2e\\corrida-02\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": ".\\e2e",
+        "snapshotDir": ".\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:4173",
+          "locale": "en-US",
+          "timezoneId": "America/Lima",
+          "trace": "on",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "quality/e2e/corrida-02/report"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "quality/e2e/corrida-02/results.xml"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "quality/e2e/corrida-02/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "node scripts/serve-dist.mjs",
+      "url": "http://localhost:4173",
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "medifacil.spec.ts",
+      "file": "medifacil.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Register a medicine (RF-01, RF-02)",
+          "file": "medifacil.spec.ts",
+          "line": 37,
+          "column": 6,
+          "specs": [
+            {
+              "title": "E2E-01 a first-time user registers a medicine in 3 taps and sees its schedule",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "taps-register",
+                      "description": "3"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1880,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:38:58.735Z",
+                      "annotations": [
+                        {
+                          "type": "taps-register",
+                          "description": "3"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-Register-a-medic-3445b--taps-and-sees-its-schedule\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-a065abd6f6bcc03ad42e",
+              "file": "medifacil.spec.ts",
+              "line": 38,
+              "column": 3
+            },
+            {
+              "title": "E2E-02 invalid input is explained and nothing is saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1881,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:39:00.779Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-Register-a-medic-ae4c3-lained-and-nothing-is-saved\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-6e1ea65654dbc9fb9c2e",
+              "file": "medifacil.spec.ts",
+              "line": 54,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Log, postpone and undo a dose (RF-04, RF-06, RF-07)",
+          "file": "medifacil.spec.ts",
+          "line": 70,
+          "column": 6,
+          "specs": [
+            {
+              "title": "E2E-03 one tap logs the dose and UNDO returns it to pending",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1903,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:39:02.712Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-Log-postpone-and-77747--UNDO-returns-it-to-pending\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-74fabda7ad646466a77b",
+              "file": "medifacil.spec.ts",
+              "line": 71,
+              "column": 3
+            },
+            {
+              "title": "E2E-04 a reminder can be postponed 10 minutes up to 3 times",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1962,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:39:04.674Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-Log-postpone-and-37133-ed-10-minutes-up-to-3-times\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-1663eebe28ced43d0c3a",
+              "file": "medifacil.spec.ts",
+              "line": 88,
+              "column": 3
+            },
+            {
+              "title": "E2E-05 a dose not logged within 60 minutes is shown as missed and lowers adherence",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1895,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:39:06.713Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-Log-postpone-and-674b0-missed-and-lowers-adherence\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-0d8f3ae753e335996bd1",
+              "file": "medifacil.spec.ts",
+              "line": 100,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "History, report and medicine management (RF-05, RF-07, RF-08)",
+          "file": "medifacil.spec.ts",
+          "line": 112,
+          "column": 6,
+          "specs": [
+            {
+              "title": "E2E-06 removing a medicine asks for confirmation first",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1994,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:39:08.653Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-History-report-a-23382-asks-for-confirmation-first\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-cd77d44471227251c255",
+              "file": "medifacil.spec.ts",
+              "line": 113,
+              "column": 3
+            },
+            {
+              "title": "E2E-07 the doctor report shows adherence per medicine and can be copied",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2056,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:39:10.692Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-History-report-a-0bd6f--medicine-and-can-be-copied\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-949b16d26f04c89d141c",
+              "file": "medifacil.spec.ts",
+              "line": 128,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Non-functional requirements (RNF-01, RNF-03, RNF-04, reliability, accessibility)",
+          "file": "medifacil.spec.ts",
+          "line": 149,
+          "column": 6,
+          "specs": [
+            {
+              "title": "E2E-08 health data stays on the device: no request leaves localhost (RNF-04)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "external-requests",
+                      "description": "0"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2143,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:39:12.817Z",
+                      "annotations": [
+                        {
+                          "type": "external-requests",
+                          "description": "0"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-Non-functional-r-2ea02-st-leaves-localhost-RNF-04-\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-8c661c5d9d923171e612",
+              "file": "medifacil.spec.ts",
+              "line": 150,
+              "column": 3
+            },
+            {
+              "title": "E2E-09 each screen answers in 2 s or less (RNF-03)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "ms-load",
+                      "description": "1484"
+                    },
+                    {
+                      "type": "ms-log-dose",
+                      "description": "46"
+                    },
+                    {
+                      "type": "ms-open-add",
+                      "description": "51"
+                    },
+                    {
+                      "type": "ms-open-history",
+                      "description": "47"
+                    },
+                    {
+                      "type": "ms-open-today",
+                      "description": "37"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1948,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:39:15.026Z",
+                      "annotations": [
+                        {
+                          "type": "ms-load",
+                          "description": "1484"
+                        },
+                        {
+                          "type": "ms-log-dose",
+                          "description": "46"
+                        },
+                        {
+                          "type": "ms-open-add",
+                          "description": "51"
+                        },
+                        {
+                          "type": "ms-open-history",
+                          "description": "47"
+                        },
+                        {
+                          "type": "ms-open-today",
+                          "description": "37"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-Non-functional-r-93a3b-wers-in-2-s-or-less-RNF-03-\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-72c26de5420b43e0d9e9",
+              "file": "medifacil.spec.ts",
+              "line": 166,
+              "column": 3
+            },
+            {
+              "title": "E2E-10 saved data is still there after the app is closed and opened again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3301,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:39:17.054Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-Non-functional-r-e7099--is-closed-and-opened-again\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-61dc3bba6d23e497757c",
+              "file": "medifacil.spec.ts",
+              "line": 191,
+              "column": 3
+            },
+            {
+              "title": "E2E-11 every button has a name and a touch target of at least 44 px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2192,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:39:20.423Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-Non-functional-r-2a736-ch-target-of-at-least-44-px\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-b6c8ad28929a5b551d76",
+              "file": "medifacil.spec.ts",
+              "line": 205,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Languages, day/night mode and start of the app (RF-09, RF-10, RF-11)",
+          "file": "medifacil.spec.ts",
+          "line": 224,
+          "column": 6,
+          "specs": [
+            {
+              "title": "E2E-12 one tap changes every screen to Spanish and the choice is kept",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3472,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:39:22.664Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-Languages-day-ni-ababc-nish-and-the-choice-is-kept\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-10ca1527dc44e90514c1",
+              "file": "medifacil.spec.ts",
+              "line": 225,
+              "column": 3
+            },
+            {
+              "title": "E2E-13 night mode darkens every screen and the choice is kept",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4211,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:39:26.222Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-Languages-day-ni-8ad19-reen-and-the-choice-is-kept\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-4782e232d150bb5de763",
+              "file": "medifacil.spec.ts",
+              "line": 252,
+              "column": 3
+            },
+            {
+              "title": "E2E-14 the app starts with the loading screen and the introduction, only the first time",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3291,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T05:39:30.543Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": ".\\quality\\e2e\\corrida-02\\test-results\\medifacil-Languages-day-ni-13d21-duction-only-the-first-time\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "68520fde24845c49cc0c-440d4c8a2df73c03d44b",
+              "file": "medifacil.spec.ts",
+              "line": 283,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T05:38:58.222Z",
+    "duration": 36043.607,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

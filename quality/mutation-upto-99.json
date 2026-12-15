@@ -1,0 +1,188 @@
+{
+  "suite": "TC-01..TC-99",
+  "date": "2026-12-14T05:31:45.968Z",
+  "total": 140,
+  "killed": 127,
+  "score": 90.7,
+  "byFile": [
+    {
+      "name": "src/domain/form.ts",
+      "total": 12,
+      "killed": 12,
+      "score": 100
+    },
+    {
+      "name": "src/domain/medication.ts",
+      "total": 22,
+      "killed": 22,
+      "score": 100
+    },
+    {
+      "name": "src/domain/preferences.ts",
+      "total": 9,
+      "killed": 9,
+      "score": 100
+    },
+    {
+      "name": "src/domain/reminders.ts",
+      "total": 7,
+      "killed": 4,
+      "score": 57.1
+    },
+    {
+      "name": "src/domain/report.ts",
+      "total": 17,
+      "killed": 12,
+      "score": 70.6
+    },
+    {
+      "name": "src/domain/scheduler.ts",
+      "total": 39,
+      "killed": 39,
+      "score": 100
+    },
+    {
+      "name": "src/domain/tracking.ts",
+      "total": 34,
+      "killed": 29,
+      "score": 85.3
+    }
+  ],
+  "byOperator": [
+    {
+      "name": "equality",
+      "total": 25,
+      "killed": 25,
+      "score": 100
+    },
+    {
+      "name": "constant",
+      "total": 53,
+      "killed": 48,
+      "score": 90.6
+    },
+    {
+      "name": "logical",
+      "total": 10,
+      "killed": 9,
+      "score": 90
+    },
+    {
+      "name": "boolean",
+      "total": 4,
+      "killed": 4,
+      "score": 100
+    },
+    {
+      "name": "relational",
+      "total": 16,
+      "killed": 12,
+      "score": 75
+    },
+    {
+      "name": "negation",
+      "total": 5,
+      "killed": 5,
+      "score": 100
+    },
+    {
+      "name": "arithmetic",
+      "total": 27,
+      "killed": 24,
+      "score": 88.9
+    }
+  ],
+  "survivors": [
+    {
+      "file": "src/domain/reminders.ts",
+      "line": 8,
+      "kind": "constant",
+      "from": "40",
+      "to": "41"
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "line": 25,
+      "kind": "relational",
+      "from": ">",
+      "to": ">="
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "line": 26,
+      "kind": "arithmetic",
+      "from": "-",
+      "to": "+"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 24,
+      "kind": "logical",
+      "from": "&&",
+      "to": "||"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 24,
+      "kind": "relational",
+      "from": ">=",
+      "to": ">"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 24,
+      "kind": "relational",
+      "from": "<=",
+      "to": "<"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 35,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/domain/report.ts",
+      "line": 41,
+      "kind": "arithmetic",
+      "from": "-",
+      "to": "+"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 14,
+      "kind": "constant",
+      "from": "60_000",
+      "to": "60001"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 21,
+      "kind": "arithmetic",
+      "from": "-",
+      "to": "+"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 51,
+      "kind": "constant",
+      "from": "101",
+      "to": "102"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 69,
+      "kind": "relational",
+      "from": "<",
+      "to": "<="
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 69,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    }
+  ]
+}

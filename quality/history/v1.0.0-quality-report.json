@@ -1,0 +1,756 @@
+{
+  "product": "MediFácil",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-07T22:56:38.869Z",
+  "verdict": "PASSED",
+  "overallScore": 100,
+  "level": "Excellent",
+  "model": [
+    {
+      "name": "Functional suitability",
+      "es": "Adecuación funcional",
+      "weight": 20,
+      "metrics": [
+        {
+          "id": "FS-1",
+          "name": "Functional completeness",
+          "formula": "implemented RF / required RF",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "traceability",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "FS-2",
+          "name": "Functional correctness",
+          "formula": "passed tests / executed tests",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "unit + E2E",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Performance efficiency",
+      "es": "Eficiencia de desempeño",
+      "weight": 5,
+      "metrics": [
+        {
+          "id": "PE-1",
+          "name": "Slowest screen response",
+          "formula": "max(time from tap to screen ready)",
+          "value": 245,
+          "target": 2000,
+          "unit": "ms",
+          "higherIsBetter": false,
+          "source": "E2E-09",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "PE-2",
+          "name": "Web bundle size",
+          "formula": "size of the JavaScript bundle",
+          "value": 432,
+          "target": 1024,
+          "unit": "KB",
+          "higherIsBetter": false,
+          "source": "dist/",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Compatibility",
+      "es": "Compatibilidad",
+      "weight": 2,
+      "metrics": [
+        {
+          "id": "CO-1",
+          "name": "Report interoperability",
+          "formula": "report delivered as plain UTF-8 text",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "E2E-07",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Interaction capability",
+      "es": "Capacidad de interacción",
+      "weight": 15,
+      "metrics": [
+        {
+          "id": "IC-1",
+          "name": "Taps to register a medicine",
+          "formula": "taps counted in E2E-01",
+          "value": 3,
+          "target": 3,
+          "unit": "taps",
+          "higherIsBetter": false,
+          "source": "E2E-01",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "IC-2",
+          "name": "User error protection",
+          "formula": "protected risky actions (take, skip, remove) / risky actions",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "E2E-03, TC-65, E2E-06",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "IC-3",
+          "name": "Accessible touch targets",
+          "formula": "buttons with name and ≥ 44 px / buttons",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "E2E-11",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Reliability",
+      "es": "Fiabilidad",
+      "weight": 20,
+      "metrics": [
+        {
+          "id": "RE-1",
+          "name": "Schedule accuracy",
+          "formula": "correct reminders / generated reminders",
+          "value": 100,
+          "target": 99,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "36547 reminders",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "RE-2",
+          "name": "E2E repeatability",
+          "formula": "passed executions / executions (3 runs, 0 retries)",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "corrida-01..03",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "RE-3",
+          "name": "Recoverability",
+          "formula": "data restored after closing the app",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "E2E-10",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Security",
+      "es": "Seguridad",
+      "weight": 15,
+      "metrics": [
+        {
+          "id": "SE-1",
+          "name": "Data sent off the device",
+          "formula": "requests to hosts other than the device",
+          "value": 0,
+          "target": 0,
+          "unit": "req",
+          "higherIsBetter": false,
+          "source": "E2E-08",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "SE-2",
+          "name": "Known vulnerabilities",
+          "formula": "npm audit findings (all severities)",
+          "value": 0,
+          "target": 0,
+          "unit": "",
+          "higherIsBetter": false,
+          "source": "npm audit",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Maintainability",
+      "es": "Mantenibilidad",
+      "weight": 10,
+      "metrics": [
+        {
+          "id": "MA-1",
+          "name": "Domain line coverage",
+          "formula": "covered lines / lines",
+          "value": 100,
+          "target": 80,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "lcov",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "MA-2",
+          "name": "Domain branch coverage",
+          "formula": "covered branches / branches",
+          "value": 100,
+          "target": 80,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "lcov",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "MA-3",
+          "name": "Maximum cyclomatic complexity",
+          "formula": "max McCabe per function",
+          "value": 9,
+          "target": 10,
+          "unit": "",
+          "higherIsBetter": false,
+          "source": "metrics.json",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "MA-4",
+          "name": "Maximum nesting depth",
+          "formula": "max ND per function",
+          "value": 2,
+          "target": 5,
+          "unit": "",
+          "higherIsBetter": false,
+          "source": "metrics.json",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "MA-5",
+          "name": "Domain comment density",
+          "formula": "CLOC / LOC (domain)",
+          "value": 17.5,
+          "target": 10,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "metrics.json",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "MA-6",
+          "name": "Type errors",
+          "formula": "tsc --noEmit errors",
+          "value": 0,
+          "target": 0,
+          "unit": "",
+          "higherIsBetter": false,
+          "source": "tsc",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Flexibility",
+      "es": "Flexibilidad",
+      "weight": 3,
+      "metrics": [
+        {
+          "id": "FL-1",
+          "name": "Platform-specific code",
+          "formula": "NCLOC of platform adapters / NCLOC",
+          "value": 14.3,
+          "target": 25,
+          "unit": "%",
+          "higherIsBetter": false,
+          "source": "metrics.json",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Safety",
+      "es": "Protección (Safety)",
+      "weight": 10,
+      "metrics": [
+        {
+          "id": "SA-1",
+          "name": "Health risk controls verified",
+          "formula": "verified controls / controls (disclaimer, missed alert, postpone limit)",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "TC-78, TC-36, TC-59",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    }
+  ],
+  "requirements": [
+    {
+      "id": "RF-01",
+      "text": "Register a medication with validated data",
+      "tests": [
+        "TC-01",
+        "TC-02",
+        "TC-03",
+        "TC-04",
+        "TC-05",
+        "TC-11",
+        "TC-12",
+        "TC-13",
+        "TC-14",
+        "TC-15",
+        "TC-16",
+        "TC-17",
+        "TC-18",
+        "TC-19",
+        "TC-20",
+        "TC-46",
+        "TC-47",
+        "TC-48",
+        "TC-49",
+        "TC-50",
+        "TC-51",
+        "TC-52",
+        "TC-53",
+        "TC-54",
+        "TC-55",
+        "TC-56",
+        "E2E-01",
+        "E2E-02"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-02",
+      "text": "Build the reminder schedule of the whole treatment",
+      "tests": [
+        "TC-06",
+        "TC-07",
+        "TC-08",
+        "TC-21",
+        "TC-22",
+        "TC-23",
+        "TC-24",
+        "TC-25",
+        "TC-26",
+        "TC-27",
+        "TC-28",
+        "TC-29",
+        "E2E-01"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-03",
+      "text": "Remind at each dose time (local notification)",
+      "tests": [
+        "TC-83",
+        "TC-84",
+        "TC-85",
+        "TC-86"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-04",
+      "text": "Log each dose as taken or skipped",
+      "tests": [
+        "TC-09",
+        "TC-30",
+        "TC-34",
+        "TC-35",
+        "TC-36",
+        "TC-37",
+        "TC-38",
+        "TC-39",
+        "TC-40",
+        "TC-41",
+        "TC-42",
+        "TC-43",
+        "TC-44",
+        "TC-45",
+        "E2E-03"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-05",
+      "text": "Show history, missed doses and adherence",
+      "tests": [
+        "TC-10",
+        "TC-31",
+        "TC-32",
+        "TC-33",
+        "TC-67",
+        "TC-68",
+        "TC-69",
+        "TC-70",
+        "TC-71",
+        "TC-72",
+        "TC-79",
+        "TC-80",
+        "TC-81",
+        "TC-87",
+        "E2E-05"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-06",
+      "text": "Postpone a reminder 10 min, up to 3 times",
+      "tests": [
+        "TC-57",
+        "TC-58",
+        "TC-59",
+        "TC-60",
+        "TC-61",
+        "TC-62",
+        "TC-85",
+        "E2E-04"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-07",
+      "text": "Correct mistakes: undo a log, confirm a removal",
+      "tests": [
+        "TC-63",
+        "TC-64",
+        "TC-65",
+        "TC-66",
+        "E2E-03",
+        "E2E-06"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-08",
+      "text": "Share an adherence report with the doctor",
+      "tests": [
+        "TC-73",
+        "TC-74",
+        "TC-75",
+        "TC-76",
+        "TC-77",
+        "TC-78",
+        "TC-82",
+        "E2E-07"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RNF-01",
+      "text": "Main task in 3 taps or fewer",
+      "tests": [
+        "E2E-01",
+        "E2E-03"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RNF-02",
+      "text": "Reminder at the dose time (deviation ≤ 1 min)",
+      "tests": [
+        "TC-84"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RNF-03",
+      "text": "Screen response in 2 s or less",
+      "tests": [
+        "E2E-09"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RNF-04",
+      "text": "Health data stored only on the device",
+      "tests": [
+        "E2E-08",
+        "E2E-10"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RNF-05",
+      "text": "Domain test coverage of 80% or more",
+      "tests": [],
+      "passed": true
+    }
+  ],
+  "unit": {
+    "total": 87,
+    "passed": 87
+  },
+  "coverage": {
+    "files": 7,
+    "lines": 100,
+    "branches": 100,
+    "functions": 100
+  },
+  "e2e": {
+    "runs": 3,
+    "executions": 33,
+    "passed": 33,
+    "runsDetail": [
+      {
+        "run": "corrida-01",
+        "date": "2026-12-07T22:55:49.281Z",
+        "total": 11,
+        "passed": 11,
+        "flaky": 0,
+        "durationMs": 15686
+      },
+      {
+        "run": "corrida-02",
+        "date": "2026-12-07T22:56:07.331Z",
+        "total": 11,
+        "passed": 11,
+        "flaky": 0,
+        "durationMs": 13909
+      },
+      {
+        "run": "corrida-03",
+        "date": "2026-12-07T22:56:23.581Z",
+        "total": 11,
+        "passed": 11,
+        "flaky": 0,
+        "durationMs": 15005
+      }
+    ],
+    "cases": [
+      {
+        "id": "E2E-01",
+        "title": "E2E-01 a first-time user registers a medicine in 3 taps and sees its schedule",
+        "passed": true,
+        "ms": 888,
+        "annotations": {
+          "taps-register": 3
+        }
+      },
+      {
+        "id": "E2E-02",
+        "title": "E2E-02 invalid input is explained and nothing is saved",
+        "passed": true,
+        "ms": 664,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-03",
+        "title": "E2E-03 one tap logs the dose and UNDO returns it to pending",
+        "passed": true,
+        "ms": 702,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-04",
+        "title": "E2E-04 a reminder can be postponed 10 minutes up to 3 times",
+        "passed": true,
+        "ms": 939,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-05",
+        "title": "E2E-05 a dose not logged within 60 minutes is shown as missed and lowers adherence",
+        "passed": true,
+        "ms": 824,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-06",
+        "title": "E2E-06 removing a medicine asks for confirmation first",
+        "passed": true,
+        "ms": 1048,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-07",
+        "title": "E2E-07 the doctor report shows adherence per medicine and can be copied",
+        "passed": true,
+        "ms": 1012,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-08",
+        "title": "E2E-08 health data stays on the device: no request leaves localhost (RNF-04)",
+        "passed": true,
+        "ms": 1456,
+        "annotations": {
+          "external-requests": 0
+        }
+      },
+      {
+        "id": "E2E-09",
+        "title": "E2E-09 each screen answers in 2 s or less (RNF-03)",
+        "passed": true,
+        "ms": 987,
+        "annotations": {
+          "ms-load": 242,
+          "ms-log-dose": 56,
+          "ms-open-add": 53,
+          "ms-open-history": 63,
+          "ms-open-today": 45
+        }
+      },
+      {
+        "id": "E2E-10",
+        "title": "E2E-10 saved data is still there after the app is closed and opened again",
+        "passed": true,
+        "ms": 1614,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-11",
+        "title": "E2E-11 every button has a name and a touch target of at least 44 px",
+        "passed": true,
+        "ms": 1716,
+        "annotations": {}
+      }
+    ]
+  },
+  "metrics": {
+    "files": 18,
+    "loc": 1241,
+    "ncloc": 1008,
+    "cloc": 91,
+    "blank": 142,
+    "commentDensity": 0.073,
+    "functions": 144,
+    "avgCC": 1.65,
+    "maxCC": 9,
+    "maxND": 2,
+    "functionsOverCC10": 0,
+    "functionsOverND5": 0
+  },
+  "audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "schedule": {
+    "reminders": 36547,
+    "correct": 36547,
+    "scheduleAccuracy": 100,
+    "maxDeviationMs": 0
+  },
+  "bundleKb": 432,
+  "defects": {
+    "total": 7,
+    "closed": 7,
+    "densityPerKloc": 6.94,
+    "byOrigin": [
+      [
+        "Code review",
+        1
+      ],
+      [
+        "Usability inspection",
+        1
+      ],
+      [
+        "Usability inspection",
+        1
+      ],
+      [
+        "Boundary value analysis",
+        2
+      ],
+      [
+        "Static metrics (quality gate)",
+        1
+      ],
+      [
+        "Dependency audit (npm audit)",
+        1
+      ]
+    ]
+  },
+  "trend": [
+    {
+      "metric": "Functional requirements",
+      "before": 5,
+      "after": 8
+    },
+    {
+      "metric": "Unit tests",
+      "before": 50,
+      "after": 87
+    },
+    {
+      "metric": "E2E tests",
+      "before": 0,
+      "after": 11
+    },
+    {
+      "metric": "Files under coverage",
+      "before": 4,
+      "after": 7
+    },
+    {
+      "metric": "NCLOC",
+      "before": 712,
+      "after": 1008
+    },
+    {
+      "metric": "Max cyclomatic complexity",
+      "before": 10,
+      "after": 9
+    },
+    {
+      "metric": "Known vulnerabilities",
+      "before": 8,
+      "after": 0
+    }
+  ]
+}

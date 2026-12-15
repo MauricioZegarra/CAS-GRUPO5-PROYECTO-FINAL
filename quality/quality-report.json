@@ -1,0 +1,1012 @@
+{
+  "product": "MediFácil",
+  "version": "1.1.0",
+  "generatedAt": "2026-12-14T05:40:12.655Z",
+  "verdict": "PASSED",
+  "overallScore": 100,
+  "level": "Excellent",
+  "model": [
+    {
+      "name": "Functional suitability",
+      "es": "Adecuación funcional",
+      "weight": 20,
+      "metrics": [
+        {
+          "id": "FS-1",
+          "name": "Functional completeness",
+          "formula": "implemented RF / required RF",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "traceability",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "FS-2",
+          "name": "Functional correctness",
+          "formula": "passed tests / executed tests",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "unit + E2E",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Performance efficiency",
+      "es": "Eficiencia de desempeño",
+      "weight": 5,
+      "metrics": [
+        {
+          "id": "PE-1",
+          "name": "Slowest screen response",
+          "formula": "max(time from tap to screen ready)",
+          "value": 1484,
+          "target": 2000,
+          "unit": "ms",
+          "higherIsBetter": false,
+          "source": "E2E-09",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "PE-2",
+          "name": "Web bundle size",
+          "formula": "size of the JavaScript bundle",
+          "value": 587,
+          "target": 1024,
+          "unit": "KB",
+          "higherIsBetter": false,
+          "source": "dist/",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Compatibility",
+      "es": "Compatibilidad",
+      "weight": 2,
+      "metrics": [
+        {
+          "id": "CO-1",
+          "name": "Report interoperability",
+          "formula": "report delivered as plain UTF-8 text",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "E2E-07",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Interaction capability",
+      "es": "Capacidad de interacción",
+      "weight": 15,
+      "metrics": [
+        {
+          "id": "IC-1",
+          "name": "Taps to register a medicine",
+          "formula": "taps counted in E2E-01",
+          "value": 3,
+          "target": 3,
+          "unit": "taps",
+          "higherIsBetter": false,
+          "source": "E2E-01",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "IC-2",
+          "name": "User error protection",
+          "formula": "protected risky actions (take, skip, remove) / risky actions",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "E2E-03, TC-65, E2E-06",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "IC-3",
+          "name": "Accessible touch targets",
+          "formula": "buttons with name and ≥ 44 px / buttons",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "E2E-11",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "IC-4",
+          "name": "Text contrast, day and night",
+          "formula": "modes with every text ≥ 4.5:1 / modes",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "TC-98, TC-99",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Reliability",
+      "es": "Fiabilidad",
+      "weight": 20,
+      "metrics": [
+        {
+          "id": "RE-1",
+          "name": "Schedule accuracy",
+          "formula": "correct reminders / generated reminders",
+          "value": 100,
+          "target": 99,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "36547 reminders",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "RE-2",
+          "name": "E2E repeatability",
+          "formula": "passed executions / executions (3 runs, 0 retries)",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "corrida-01..03",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "RE-3",
+          "name": "Recoverability",
+          "formula": "data kept after closing (E2E-10) and after a database upgrade (TC-110)",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "E2E-10, TC-110",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Security",
+      "es": "Seguridad",
+      "weight": 15,
+      "metrics": [
+        {
+          "id": "SE-1",
+          "name": "Data sent off the device",
+          "formula": "requests to hosts other than the device",
+          "value": 0,
+          "target": 0,
+          "unit": "req",
+          "higherIsBetter": false,
+          "source": "E2E-08",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "SE-2",
+          "name": "Known vulnerabilities",
+          "formula": "npm audit findings (all severities)",
+          "value": 0,
+          "target": 0,
+          "unit": "",
+          "higherIsBetter": false,
+          "source": "npm audit",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Maintainability",
+      "es": "Mantenibilidad",
+      "weight": 10,
+      "metrics": [
+        {
+          "id": "MA-1",
+          "name": "Domain line coverage",
+          "formula": "covered lines / lines",
+          "value": 100,
+          "target": 80,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "lcov",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "MA-2",
+          "name": "Domain branch coverage",
+          "formula": "covered branches / branches",
+          "value": 100,
+          "target": 80,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "lcov",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "MA-3",
+          "name": "Maximum cyclomatic complexity",
+          "formula": "max McCabe per function",
+          "value": 9,
+          "target": 10,
+          "unit": "",
+          "higherIsBetter": false,
+          "source": "metrics.json",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "MA-4",
+          "name": "Maximum nesting depth",
+          "formula": "max ND per function",
+          "value": 2,
+          "target": 5,
+          "unit": "",
+          "higherIsBetter": false,
+          "source": "metrics.json",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "MA-5",
+          "name": "Domain comment density",
+          "formula": "CLOC / LOC (domain)",
+          "value": 17.2,
+          "target": 10,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "metrics.json",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "MA-6",
+          "name": "Type errors",
+          "formula": "tsc --noEmit errors",
+          "value": 0,
+          "target": 0,
+          "unit": "",
+          "higherIsBetter": false,
+          "source": "tsc",
+          "score": 1,
+          "met": true
+        },
+        {
+          "id": "MA-7",
+          "name": "Mutation score (test strength)",
+          "formula": "detected defects / injected defects",
+          "value": 99.3,
+          "target": 90,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "mutation.json",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Flexibility",
+      "es": "Flexibilidad",
+      "weight": 3,
+      "metrics": [
+        {
+          "id": "FL-1",
+          "name": "Platform-specific code",
+          "formula": "NCLOC of platform adapters / NCLOC",
+          "value": 9.1,
+          "target": 25,
+          "unit": "%",
+          "higherIsBetter": false,
+          "source": "metrics.json",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    },
+    {
+      "name": "Safety",
+      "es": "Protección (Safety)",
+      "weight": 10,
+      "metrics": [
+        {
+          "id": "SA-1",
+          "name": "Health risk controls verified",
+          "formula": "verified controls / controls (disclaimer, missed alert, postpone limit)",
+          "value": 100,
+          "target": 100,
+          "unit": "%",
+          "higherIsBetter": true,
+          "source": "TC-78, TC-36, TC-59",
+          "score": 1,
+          "met": true
+        }
+      ],
+      "score": 100
+    }
+  ],
+  "requirements": [
+    {
+      "id": "RF-01",
+      "iso": "Functional suitability",
+      "text": "Register a medication with validated data",
+      "es": "Registrar un medicamento con datos validados",
+      "accept": "Con datos válidos se guarda y aparece en Hoy; con un dato fuera de los límites se explica el error y no se guarda nada",
+      "tests": [
+        "TC-01",
+        "TC-02",
+        "TC-03",
+        "TC-04",
+        "TC-05",
+        "TC-11",
+        "TC-12",
+        "TC-13",
+        "TC-14",
+        "TC-15",
+        "TC-16",
+        "TC-17",
+        "TC-18",
+        "TC-19",
+        "TC-20",
+        "TC-46",
+        "TC-47",
+        "TC-48",
+        "TC-49",
+        "TC-50",
+        "TC-51",
+        "TC-52",
+        "TC-53",
+        "TC-54",
+        "TC-55",
+        "TC-56",
+        "TC-90",
+        "E2E-01",
+        "E2E-02"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-02",
+      "iso": "Functional suitability",
+      "text": "Build the reminder schedule of the whole treatment",
+      "es": "Generar el calendario de todo el tratamiento",
+      "accept": "El número de dosis es igual a días × 24 / frecuencia (redondeado hacia arriba) y todas están a intervalos exactos",
+      "tests": [
+        "TC-06",
+        "TC-07",
+        "TC-08",
+        "TC-21",
+        "TC-22",
+        "TC-23",
+        "TC-24",
+        "TC-25",
+        "TC-26",
+        "TC-27",
+        "TC-28",
+        "TC-29",
+        "E2E-01"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-03",
+      "iso": "Functional suitability",
+      "text": "Remind at each dose time (local notification)",
+      "es": "Recordar en cada hora de dosis (notificación local)",
+      "accept": "Solo las dosis pendientes futuras generan recordatorio, como máximo 40, con nombre y cantidad",
+      "tests": [
+        "TC-83",
+        "TC-84",
+        "TC-85",
+        "TC-86",
+        "TC-92",
+        "TC-100",
+        "TC-101",
+        "TC-102"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-04",
+      "iso": "Functional suitability",
+      "text": "Log each dose as taken or skipped",
+      "es": "Registrar cada dosis como tomada u omitida",
+      "accept": "Un toque registra la dosis y muestra la siguiente",
+      "tests": [
+        "TC-09",
+        "TC-30",
+        "TC-34",
+        "TC-35",
+        "TC-36",
+        "TC-37",
+        "TC-38",
+        "TC-39",
+        "TC-40",
+        "TC-41",
+        "TC-42",
+        "TC-43",
+        "TC-44",
+        "TC-45",
+        "TC-103",
+        "TC-109",
+        "E2E-03"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-05",
+      "iso": "Functional suitability",
+      "text": "Show history, missed doses and adherence",
+      "es": "Mostrar historial, dosis perdidas y adherencia",
+      "accept": "Una dosis sin registrar pasa a perdida después de 60 min; adherencia = tomadas / (tomadas + omitidas + perdidas)",
+      "tests": [
+        "TC-10",
+        "TC-31",
+        "TC-32",
+        "TC-33",
+        "TC-67",
+        "TC-68",
+        "TC-69",
+        "TC-70",
+        "TC-71",
+        "TC-72",
+        "TC-79",
+        "TC-80",
+        "TC-81",
+        "TC-87",
+        "TC-108",
+        "E2E-05"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-06",
+      "iso": "Safety",
+      "text": "Postpone a reminder 10 min, up to 3 times",
+      "es": "Posponer un recordatorio 10 min, hasta 3 veces",
+      "accept": "Cada posposición mueve la dosis 10 min; después de la tercera la opción desaparece",
+      "tests": [
+        "TC-57",
+        "TC-58",
+        "TC-59",
+        "TC-60",
+        "TC-61",
+        "TC-62",
+        "TC-85",
+        "E2E-04"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-07",
+      "iso": "Interaction capability",
+      "text": "Correct mistakes: undo a log, confirm a removal",
+      "es": "Corregir errores: deshacer y confirmar la eliminación",
+      "accept": "DESHACER devuelve la dosis a pendiente; eliminar exige una segunda confirmación",
+      "tests": [
+        "TC-63",
+        "TC-64",
+        "TC-65",
+        "TC-66",
+        "E2E-03",
+        "E2E-06"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-08",
+      "iso": "Compatibility",
+      "text": "Share an adherence report with the doctor",
+      "es": "Compartir un reporte de adherencia con el médico",
+      "accept": "El reporte de 7 días incluye adherencia general y por medicina, dosis no tomadas y aviso de salud, en texto plano",
+      "tests": [
+        "TC-73",
+        "TC-74",
+        "TC-75",
+        "TC-76",
+        "TC-77",
+        "TC-78",
+        "TC-82",
+        "TC-91",
+        "TC-104",
+        "TC-105",
+        "TC-106",
+        "TC-107",
+        "E2E-07"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-09",
+      "iso": "Interaction capability",
+      "text": "Use the app in Spanish or English",
+      "es": "Usar la app en español o inglés",
+      "accept": "Un toque cambia todas las pantallas, el reporte y los recordatorios; la elección se conserva al reabrir",
+      "tests": [
+        "TC-88",
+        "TC-89",
+        "TC-90",
+        "TC-91",
+        "TC-92",
+        "TC-93",
+        "TC-94",
+        "TC-95",
+        "TC-96",
+        "TC-97",
+        "E2E-12"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-10",
+      "iso": "Interaction capability",
+      "text": "Switch between day and night mode",
+      "es": "Cambiar entre modo día y modo noche",
+      "accept": "Un toque cambia todas las pantallas; todo texto mantiene un contraste ≥ 4,5:1 en ambos modos; la elección se conserva",
+      "tests": [
+        "TC-95",
+        "TC-96",
+        "TC-97",
+        "TC-98",
+        "TC-99",
+        "E2E-13"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RF-11",
+      "iso": "Interaction capability",
+      "text": "Loading screen and introduction on first use",
+      "es": "Pantalla de carga e introducción en el primer uso",
+      "accept": "La introducción aparece solo la primera vez y se puede volver a abrir desde Historial",
+      "tests": [
+        "TC-95",
+        "E2E-14"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RNF-01",
+      "iso": "Interaction capability",
+      "text": "Main task in 3 taps or fewer",
+      "es": "Tarea principal en 3 toques o menos",
+      "accept": "Registrar una medicina desde el primer uso ≤ 3 toques; registrar una dosis = 1 toque",
+      "tests": [
+        "E2E-01",
+        "E2E-03"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RNF-02",
+      "iso": "Reliability",
+      "text": "Reminder at the dose time (deviation ≤ 1 min)",
+      "es": "Recordatorio a la hora de la dosis",
+      "accept": "Desviación entre la hora programada y la hora de la dosis ≤ 1 min",
+      "tests": [
+        "TC-84"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RNF-03",
+      "iso": "Performance efficiency",
+      "text": "Screen response in 2 s or less",
+      "es": "Respuesta de cada pantalla en 2 s o menos",
+      "accept": "Inicio (incluida la pantalla de carga) y cambio de pantalla ≤ 2000 ms",
+      "tests": [
+        "E2E-09"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RNF-04",
+      "iso": "Security",
+      "text": "Health data stored only on the device",
+      "es": "Datos de salud guardados solo en el dispositivo",
+      "accept": "Cero peticiones a otros servidores durante el uso completo; los datos se recuperan al reabrir",
+      "tests": [
+        "TC-110",
+        "E2E-08",
+        "E2E-10"
+      ],
+      "passed": true
+    },
+    {
+      "id": "RNF-05",
+      "iso": "Maintainability",
+      "text": "Domain test coverage of 80% or more",
+      "es": "Cobertura de pruebas del dominio de 80 % o más",
+      "accept": "Cobertura de líneas y de ramas ≥ 80 %",
+      "tests": [],
+      "passed": true
+    }
+  ],
+  "unit": {
+    "total": 110,
+    "passed": 110
+  },
+  "coverage": {
+    "files": 11,
+    "lines": 100,
+    "branches": 100,
+    "functions": 100
+  },
+  "e2e": {
+    "runs": 3,
+    "executions": 42,
+    "passed": 42,
+    "runsDetail": [
+      {
+        "run": "corrida-01",
+        "date": "2026-12-14T05:38:20.158Z",
+        "total": 14,
+        "passed": 14,
+        "flaky": 0,
+        "durationMs": 36443
+      },
+      {
+        "run": "corrida-02",
+        "date": "2026-12-14T05:38:58.222Z",
+        "total": 14,
+        "passed": 14,
+        "flaky": 0,
+        "durationMs": 36044
+      },
+      {
+        "run": "corrida-03",
+        "date": "2026-12-14T05:39:35.862Z",
+        "total": 14,
+        "passed": 14,
+        "flaky": 0,
+        "durationMs": 36660
+      }
+    ],
+    "cases": [
+      {
+        "id": "E2E-01",
+        "title": "E2E-01 a first-time user registers a medicine in 3 taps and sees its schedule",
+        "passed": true,
+        "ms": 1937,
+        "annotations": {
+          "taps-register": 3
+        }
+      },
+      {
+        "id": "E2E-02",
+        "title": "E2E-02 invalid input is explained and nothing is saved",
+        "passed": true,
+        "ms": 1886,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-03",
+        "title": "E2E-03 one tap logs the dose and UNDO returns it to pending",
+        "passed": true,
+        "ms": 1900,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-04",
+        "title": "E2E-04 a reminder can be postponed 10 minutes up to 3 times",
+        "passed": true,
+        "ms": 1955,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-05",
+        "title": "E2E-05 a dose not logged within 60 minutes is shown as missed and lowers adherence",
+        "passed": true,
+        "ms": 1903,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-06",
+        "title": "E2E-06 removing a medicine asks for confirmation first",
+        "passed": true,
+        "ms": 2021,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-07",
+        "title": "E2E-07 the doctor report shows adherence per medicine and can be copied",
+        "passed": true,
+        "ms": 1952,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-08",
+        "title": "E2E-08 health data stays on the device: no request leaves localhost (RNF-04)",
+        "passed": true,
+        "ms": 2053,
+        "annotations": {
+          "external-requests": 0
+        }
+      },
+      {
+        "id": "E2E-09",
+        "title": "E2E-09 each screen answers in 2 s or less (RNF-03)",
+        "passed": true,
+        "ms": 1975,
+        "annotations": {
+          "ms-load": 1450,
+          "ms-log-dose": 44,
+          "ms-open-add": 57,
+          "ms-open-history": 62,
+          "ms-open-today": 33
+        }
+      },
+      {
+        "id": "E2E-10",
+        "title": "E2E-10 saved data is still there after the app is closed and opened again",
+        "passed": true,
+        "ms": 3344,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-11",
+        "title": "E2E-11 every button has a name and a touch target of at least 44 px",
+        "passed": true,
+        "ms": 2294,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-12",
+        "title": "E2E-12 one tap changes every screen to Spanish and the choice is kept",
+        "passed": true,
+        "ms": 3563,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-13",
+        "title": "E2E-13 night mode darkens every screen and the choice is kept",
+        "passed": true,
+        "ms": 4380,
+        "annotations": {}
+      },
+      {
+        "id": "E2E-14",
+        "title": "E2E-14 the app starts with the loading screen and the introduction, only the first time",
+        "passed": true,
+        "ms": 3380,
+        "annotations": {}
+      }
+    ]
+  },
+  "metrics": {
+    "files": 27,
+    "loc": 1956,
+    "ncloc": 1637,
+    "cloc": 126,
+    "blank": 193,
+    "commentDensity": 0.064,
+    "functions": 221,
+    "avgCC": 1.59,
+    "maxCC": 9,
+    "maxND": 2,
+    "functionsOverCC10": 0,
+    "functionsOverND5": 0
+  },
+  "mutation": {
+    "suite": "all unit tests",
+    "date": "2026-12-14T05:38:10.431Z",
+    "total": 140,
+    "killed": 139,
+    "score": 99.3,
+    "byFile": [
+      {
+        "name": "src/domain/form.ts",
+        "total": 12,
+        "killed": 12,
+        "score": 100
+      },
+      {
+        "name": "src/domain/medication.ts",
+        "total": 22,
+        "killed": 22,
+        "score": 100
+      },
+      {
+        "name": "src/domain/preferences.ts",
+        "total": 9,
+        "killed": 9,
+        "score": 100
+      },
+      {
+        "name": "src/domain/reminders.ts",
+        "total": 7,
+        "killed": 7,
+        "score": 100
+      },
+      {
+        "name": "src/domain/report.ts",
+        "total": 17,
+        "killed": 17,
+        "score": 100
+      },
+      {
+        "name": "src/domain/scheduler.ts",
+        "total": 39,
+        "killed": 39,
+        "score": 100
+      },
+      {
+        "name": "src/domain/tracking.ts",
+        "total": 34,
+        "killed": 33,
+        "score": 97.1
+      }
+    ],
+    "byOperator": [
+      {
+        "name": "equality",
+        "total": 25,
+        "killed": 25,
+        "score": 100
+      },
+      {
+        "name": "constant",
+        "total": 53,
+        "killed": 52,
+        "score": 98.1
+      },
+      {
+        "name": "logical",
+        "total": 10,
+        "killed": 10,
+        "score": 100
+      },
+      {
+        "name": "boolean",
+        "total": 4,
+        "killed": 4,
+        "score": 100
+      },
+      {
+        "name": "relational",
+        "total": 16,
+        "killed": 16,
+        "score": 100
+      },
+      {
+        "name": "negation",
+        "total": 5,
+        "killed": 5,
+        "score": 100
+      },
+      {
+        "name": "arithmetic",
+        "total": 27,
+        "killed": 27,
+        "score": 100
+      }
+    ],
+    "survivors": [
+      {
+        "file": "src/domain/tracking.ts",
+        "line": 51,
+        "kind": "constant",
+        "from": "101",
+        "to": "102"
+      }
+    ]
+  },
+  "audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "schedule": {
+    "reminders": 36547,
+    "correct": 36547,
+    "scheduleAccuracy": 100,
+    "maxDeviationMs": 0
+  },
+  "bundleKb": 587,
+  "defects": {
+    "total": 9,
+    "closed": 9,
+    "densityPerKloc": 5.5,
+    "byOrigin": [
+      [
+        "Code review",
+        1
+      ],
+      [
+        "Usability inspection",
+        3
+      ],
+      [
+        "Boundary value analysis",
+        2
+      ],
+      [
+        "Static metrics (quality gate)",
+        1
+      ],
+      [
+        "Dependency audit (npm audit)",
+        1
+      ],
+      [
+        "Mutation testing",
+        1
+      ]
+    ]
+  },
+  "trend": [
+    {
+      "metric": "Functional requirements",
+      "before": 5,
+      "after": 11
+    },
+    {
+      "metric": "Unit tests",
+      "before": 50,
+      "after": 110
+    },
+    {
+      "metric": "E2E tests",
+      "before": 0,
+      "after": 14
+    },
+    {
+      "metric": "Mutation score (%)",
+      "before": 45.7,
+      "after": 99.3
+    },
+    {
+      "metric": "Files under coverage",
+      "before": 4,
+      "after": 11
+    },
+    {
+      "metric": "NCLOC",
+      "before": 712,
+      "after": 1637
+    },
+    {
+      "metric": "Max cyclomatic complexity",
+      "before": 10,
+      "after": 9
+    },
+    {
+      "metric": "Known vulnerabilities",
+      "before": 8,
+      "after": 0
+    }
+  ]
+}

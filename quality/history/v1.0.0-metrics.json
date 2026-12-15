@@ -1,0 +1,1353 @@
+{
+  "generatedAt": "2026-12-07T22:55:40.071Z",
+  "files": [
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "loc": 178,
+      "blank": 20,
+      "cloc": 9,
+      "ncloc": 149,
+      "commentDensity": 0.051,
+      "functions": 32
+    },
+    {
+      "file": "src/data/sampleData.ts",
+      "layer": "support",
+      "loc": 47,
+      "blank": 5,
+      "cloc": 6,
+      "ncloc": 36,
+      "commentDensity": 0.128,
+      "functions": 4
+    },
+    {
+      "file": "src/domain/form.ts",
+      "layer": "domain",
+      "loc": 57,
+      "blank": 8,
+      "cloc": 11,
+      "ncloc": 38,
+      "commentDensity": 0.193,
+      "functions": 4
+    },
+    {
+      "file": "src/domain/medication.ts",
+      "layer": "domain",
+      "loc": 54,
+      "blank": 7,
+      "cloc": 8,
+      "ncloc": 39,
+      "commentDensity": 0.148,
+      "functions": 2
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "layer": "domain",
+      "loc": 30,
+      "blank": 4,
+      "cloc": 6,
+      "ncloc": 20,
+      "commentDensity": 0.2,
+      "functions": 5
+    },
+    {
+      "file": "src/domain/report.ts",
+      "layer": "domain",
+      "loc": 47,
+      "blank": 6,
+      "cloc": 7,
+      "ncloc": 34,
+      "commentDensity": 0.149,
+      "functions": 9
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "layer": "domain",
+      "loc": 77,
+      "blank": 14,
+      "cloc": 14,
+      "ncloc": 49,
+      "commentDensity": 0.182,
+      "functions": 9
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "loc": 89,
+      "blank": 16,
+      "cloc": 16,
+      "ncloc": 57,
+      "commentDensity": 0.18,
+      "functions": 21
+    },
+    {
+      "file": "src/notifications.ts",
+      "layer": "support",
+      "loc": 44,
+      "blank": 4,
+      "cloc": 3,
+      "ncloc": 37,
+      "commentDensity": 0.068,
+      "functions": 3
+    },
+    {
+      "file": "src/notifications.web.ts",
+      "layer": "support",
+      "loc": 10,
+      "blank": 3,
+      "cloc": 1,
+      "ncloc": 6,
+      "commentDensity": 0.1,
+      "functions": 2
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "layer": "storage",
+      "loc": 72,
+      "blank": 5,
+      "cloc": 2,
+      "ncloc": 65,
+      "commentDensity": 0.028,
+      "functions": 9
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "layer": "storage",
+      "loc": 42,
+      "blank": 5,
+      "cloc": 1,
+      "ncloc": 36,
+      "commentDensity": 0.024,
+      "functions": 10
+    },
+    {
+      "file": "src/storage/types.ts",
+      "layer": "storage",
+      "loc": 17,
+      "blank": 3,
+      "cloc": 2,
+      "ncloc": 12,
+      "commentDensity": 0.118,
+      "functions": 0
+    },
+    {
+      "file": "src/ui/AddScreen.tsx",
+      "layer": "ui",
+      "loc": 72,
+      "blank": 6,
+      "cloc": 0,
+      "ncloc": 66,
+      "commentDensity": 0,
+      "functions": 5
+    },
+    {
+      "file": "src/ui/HistoryScreen.tsx",
+      "layer": "ui",
+      "loc": 164,
+      "blank": 12,
+      "cloc": 1,
+      "ncloc": 151,
+      "commentDensity": 0.006,
+      "functions": 12
+    },
+    {
+      "file": "src/ui/TodayScreen.tsx",
+      "layer": "ui",
+      "loc": 141,
+      "blank": 12,
+      "cloc": 2,
+      "ncloc": 127,
+      "commentDensity": 0.014,
+      "functions": 11
+    },
+    {
+      "file": "src/ui/components.tsx",
+      "layer": "ui",
+      "loc": 76,
+      "blank": 9,
+      "cloc": 2,
+      "ncloc": 65,
+      "commentDensity": 0.026,
+      "functions": 6
+    },
+    {
+      "file": "src/ui/theme.ts",
+      "layer": "ui",
+      "loc": 24,
+      "blank": 3,
+      "cloc": 0,
+      "ncloc": 21,
+      "commentDensity": 0,
+      "functions": 0
+    }
+  ],
+  "functions": [
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "shareText",
+      "line": 32,
+      "cc": 3,
+      "nd": 2
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "App",
+      "line": 46,
+      "cc": 4,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:47>",
+      "line": 47,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:49>",
+      "line": 49,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:53>",
+      "line": 53,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:54>",
+      "line": 54,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:55>",
+      "line": 55,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:59>",
+      "line": 59,
+      "cc": 2,
+      "nd": 1
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:61>",
+      "line": 61,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:62>",
+      "line": 62,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:65>",
+      "line": 65,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:66>",
+      "line": 66,
+      "cc": 2,
+      "nd": 1
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:71>",
+      "line": 71,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "applyDoseChange",
+      "line": 77,
+      "cc": 2,
+      "nd": 1
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:78>",
+      "line": 78,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "addMedication",
+      "line": 83,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "loadSamples",
+      "line": 92,
+      "cc": 2,
+      "nd": 1
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:93>",
+      "line": 93,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:95>",
+      "line": 95,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "nameOf",
+      "line": 101,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:102>",
+      "line": 102,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:103>",
+      "line": 103,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "logDose",
+      "line": 106,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "snooze",
+      "line": 111,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "undo",
+      "line": 116,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "removeMedication",
+      "line": 121,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:124>",
+      "line": 124,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:125>",
+      "line": 125,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "goTo",
+      "line": 129,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:145>",
+      "line": 145,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:154>",
+      "line": 154,
+      "cc": 3,
+      "nd": 0
+    },
+    {
+      "file": "App.tsx",
+      "layer": "ui",
+      "name": "<anonymous:156>",
+      "line": 156,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/data/sampleData.ts",
+      "layer": "support",
+      "name": "buildSampleData",
+      "line": 26,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/data/sampleData.ts",
+      "layer": "support",
+      "name": "<anonymous:27>",
+      "line": 27,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/data/sampleData.ts",
+      "layer": "support",
+      "name": "<anonymous:32>",
+      "line": 32,
+      "cc": 2,
+      "nd": 1
+    },
+    {
+      "file": "src/data/sampleData.ts",
+      "layer": "support",
+      "name": "<anonymous:36>",
+      "line": 36,
+      "cc": 4,
+      "nd": 1
+    },
+    {
+      "file": "src/domain/form.ts",
+      "layer": "domain",
+      "name": "toNumber",
+      "line": 24,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/form.ts",
+      "layer": "domain",
+      "name": "normalizeTime",
+      "line": 30,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/form.ts",
+      "layer": "domain",
+      "name": "parseMedicationForm",
+      "line": 39,
+      "cc": 3,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/form.ts",
+      "layer": "domain",
+      "name": "formatTime",
+      "line": 54,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/medication.ts",
+      "layer": "domain",
+      "name": "isIntegerIn",
+      "line": 29,
+      "cc": 3,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/medication.ts",
+      "layer": "domain",
+      "name": "validateMedication",
+      "line": 36,
+      "cc": 9,
+      "nd": 1
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "layer": "domain",
+      "name": "upcomingReminders",
+      "line": 19,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "layer": "domain",
+      "name": "<anonymous:20>",
+      "line": 20,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "layer": "domain",
+      "name": "<anonymous:22>",
+      "line": 22,
+      "cc": 3,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "layer": "domain",
+      "name": "<anonymous:23>",
+      "line": 23,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/reminders.ts",
+      "layer": "domain",
+      "name": "<anonymous:25>",
+      "line": 25,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/report.ts",
+      "layer": "domain",
+      "name": "pad",
+      "line": 10,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/report.ts",
+      "layer": "domain",
+      "name": "day",
+      "line": 11,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/report.ts",
+      "layer": "domain",
+      "name": "time",
+      "line": 12,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/report.ts",
+      "layer": "domain",
+      "name": "buildDoctorReport",
+      "line": 19,
+      "cc": 6,
+      "nd": 1
+    },
+    {
+      "file": "src/domain/report.ts",
+      "layer": "domain",
+      "name": "<anonymous:21>",
+      "line": 21,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/report.ts",
+      "layer": "domain",
+      "name": "<anonymous:22>",
+      "line": 22,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/report.ts",
+      "layer": "domain",
+      "name": "<anonymous:32>",
+      "line": 32,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/report.ts",
+      "layer": "domain",
+      "name": "<anonymous:37>",
+      "line": 37,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/report.ts",
+      "layer": "domain",
+      "name": "<anonymous:38>",
+      "line": 38,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "layer": "domain",
+      "name": "buildSchedule",
+      "line": 25,
+      "cc": 3,
+      "nd": 1
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "layer": "domain",
+      "name": "logDose",
+      "line": 42,
+      "cc": 2,
+      "nd": 1
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "layer": "domain",
+      "name": "undoLog",
+      "line": 48,
+      "cc": 2,
+      "nd": 1
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "layer": "domain",
+      "name": "snoozeCount",
+      "line": 54,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "layer": "domain",
+      "name": "canSnooze",
+      "line": 57,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "layer": "domain",
+      "name": "snoozeDose",
+      "line": 63,
+      "cc": 3,
+      "nd": 1
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "layer": "domain",
+      "name": "adherenceRate",
+      "line": 71,
+      "cc": 2,
+      "nd": 1
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "layer": "domain",
+      "name": "<anonymous:72>",
+      "line": 72,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "layer": "domain",
+      "name": "<anonymous:74>",
+      "line": 74,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "viewStatus",
+      "line": 12,
+      "cc": 3,
+      "nd": 1
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "nextDose",
+      "line": 18,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "<anonymous:20>",
+      "line": 20,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "<anonymous:21>",
+      "line": 21,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "dosesForDay",
+      "line": 25,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "<anonymous:27>",
+      "line": 27,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "<anonymous:28>",
+      "line": 28,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "summarize",
+      "line": 34,
+      "cc": 2,
+      "nd": 1
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "adherenceAt",
+      "line": 44,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "sortKey",
+      "line": 51,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "adherenceByMedication",
+      "line": 56,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "<anonymous:58>",
+      "line": 58,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "<anonymous:59>",
+      "line": 59,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "<anonymous:63>",
+      "line": 63,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "updateById",
+      "line": 67,
+      "cc": 2,
+      "nd": 1
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "<anonymous:68>",
+      "line": 68,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "logDoseById",
+      "line": 76,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "<anonymous:77>",
+      "line": 77,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "undoDoseById",
+      "line": 81,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "snoozeDoseById",
+      "line": 86,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "layer": "domain",
+      "name": "<anonymous:87>",
+      "line": 87,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/notifications.ts",
+      "layer": "support",
+      "name": "handleNotification",
+      "line": 9,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/notifications.ts",
+      "layer": "support",
+      "name": "setupNotifications",
+      "line": 14,
+      "cc": 4,
+      "nd": 2
+    },
+    {
+      "file": "src/notifications.ts",
+      "layer": "support",
+      "name": "rescheduleReminders",
+      "line": 31,
+      "cc": 3,
+      "nd": 2
+    },
+    {
+      "file": "src/notifications.web.ts",
+      "layer": "support",
+      "name": "setupNotifications",
+      "line": 5,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/notifications.web.ts",
+      "layer": "support",
+      "name": "rescheduleReminders",
+      "line": 9,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "layer": "storage",
+      "name": "<anonymous:30>",
+      "line": 30,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "layer": "storage",
+      "name": "load",
+      "line": 37,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "layer": "storage",
+      "name": "<anonymous:41>",
+      "line": 41,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "layer": "storage",
+      "name": "<anonymous:45>",
+      "line": 45,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "layer": "storage",
+      "name": "addMedication",
+      "line": 50,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "layer": "storage",
+      "name": "<anonymous:51>",
+      "line": 51,
+      "cc": 3,
+      "nd": 1
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "layer": "storage",
+      "name": "updateDose",
+      "line": 61,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "layer": "storage",
+      "name": "removeMedication",
+      "line": 65,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "layer": "storage",
+      "name": "<anonymous:66>",
+      "line": 66,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "layer": "storage",
+      "name": "read",
+      "line": 8,
+      "cc": 3,
+      "nd": 2
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "layer": "storage",
+      "name": "<anonymous:13>",
+      "line": 13,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "layer": "storage",
+      "name": "write",
+      "line": 19,
+      "cc": 2,
+      "nd": 1
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "layer": "storage",
+      "name": "<anonymous:20>",
+      "line": 20,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "layer": "storage",
+      "name": "addMedication",
+      "line": 26,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "layer": "storage",
+      "name": "updateDose",
+      "line": 30,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "layer": "storage",
+      "name": "<anonymous:32>",
+      "line": 32,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "layer": "storage",
+      "name": "removeMedication",
+      "line": 34,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "layer": "storage",
+      "name": "<anonymous:37>",
+      "line": 37,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "layer": "storage",
+      "name": "<anonymous:38>",
+      "line": 38,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/AddScreen.tsx",
+      "layer": "ui",
+      "name": "AddScreen",
+      "line": 19,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/AddScreen.tsx",
+      "layer": "ui",
+      "name": "save",
+      "line": 23,
+      "cc": 2,
+      "nd": 1
+    },
+    {
+      "file": "src/ui/AddScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:34>",
+      "line": 34,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/AddScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:46>",
+      "line": 46,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/AddScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:52>",
+      "line": 52,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/HistoryScreen.tsx",
+      "layer": "ui",
+      "name": "HistoryScreen",
+      "line": 30,
+      "cc": 7,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/HistoryScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:34>",
+      "line": 34,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/HistoryScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:39>",
+      "line": 39,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/HistoryScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:40>",
+      "line": 40,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/HistoryScreen.tsx",
+      "layer": "ui",
+      "name": "share",
+      "line": 43,
+      "cc": 2,
+      "nd": 1
+    },
+    {
+      "file": "src/ui/HistoryScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:56>",
+      "line": 56,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/HistoryScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:67>",
+      "line": 67,
+      "cc": 4,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/HistoryScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:85>",
+      "line": 85,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/HistoryScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:89>",
+      "line": 89,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/HistoryScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:95>",
+      "line": 95,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/HistoryScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:107>",
+      "line": 107,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/HistoryScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:117>",
+      "line": 117,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/TodayScreen.tsx",
+      "layer": "ui",
+      "name": "TodayScreen",
+      "line": 25,
+      "cc": 6,
+      "nd": 1
+    },
+    {
+      "file": "src/ui/TodayScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:28>",
+      "line": 28,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/TodayScreen.tsx",
+      "layer": "ui",
+      "name": "Welcome",
+      "line": 43,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/TodayScreen.tsx",
+      "layer": "ui",
+      "name": "UndoBanner",
+      "line": 55,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/TodayScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:59>",
+      "line": 59,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/TodayScreen.tsx",
+      "layer": "ui",
+      "name": "NextDoseCard",
+      "line": 73,
+      "cc": 5,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/TodayScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:87>",
+      "line": 87,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/TodayScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:89>",
+      "line": 89,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/TodayScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:91>",
+      "line": 91,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/TodayScreen.tsx",
+      "layer": "ui",
+      "name": "TodayList",
+      "line": 97,
+      "cc": 2,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/TodayScreen.tsx",
+      "layer": "ui",
+      "name": "<anonymous:102>",
+      "line": 102,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/components.tsx",
+      "layer": "ui",
+      "name": "Card",
+      "line": 6,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/components.tsx",
+      "layer": "ui",
+      "name": "Button",
+      "line": 28,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/components.tsx",
+      "layer": "ui",
+      "name": "<anonymous:33>",
+      "line": 33,
+      "cc": 3,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/components.tsx",
+      "layer": "ui",
+      "name": "StatusChip",
+      "line": 39,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/components.tsx",
+      "layer": "ui",
+      "name": "SectionTitle",
+      "line": 48,
+      "cc": 1,
+      "nd": 0
+    },
+    {
+      "file": "src/ui/components.tsx",
+      "layer": "ui",
+      "name": "ProgressBar",
+      "line": 53,
+      "cc": 3,
+      "nd": 0
+    }
+  ],
+  "totals": {
+    "files": 18,
+    "loc": 1241,
+    "ncloc": 1008,
+    "cloc": 91,
+    "blank": 142,
+    "commentDensity": 0.073,
+    "functions": 144,
+    "avgCC": 1.65,
+    "maxCC": 9,
+    "maxND": 2,
+    "functionsOverCC10": 0,
+    "functionsOverND5": 0
+  }
+}
