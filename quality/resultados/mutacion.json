@@ -1,0 +1,1768 @@
+{
+ "fuentes": "11f9393d29926def",
+ "nota": "Nueve mediciones, una por capa. Seis se hicieron en GitHub Actions con el commit 63ca0bc (ejecución 49551650219), cuyo código es el mismo en esas capas; Medi, avisos y visión se midieron después, con el código final.",
+ "total": 2563,
+ "killed": 2358,
+ "score": 92,
+ "byLayer": [
+  {
+   "name": "ai",
+   "total": 107,
+   "killed": 105,
+   "score": 98.1
+  },
+  {
+   "name": "application",
+   "total": 114,
+   "killed": 110,
+   "score": 96.5
+  },
+  {
+   "name": "assistant",
+   "total": 534,
+   "killed": 505,
+   "score": 94.6
+  },
+  {
+   "name": "domain",
+   "total": 633,
+   "killed": 577,
+   "score": 91.2
+  },
+  {
+   "name": "interop",
+   "total": 222,
+   "killed": 206,
+   "score": 92.8
+  },
+  {
+   "name": "knowledge",
+   "total": 180,
+   "killed": 170,
+   "score": 94.4
+  },
+  {
+   "name": "notifications",
+   "total": 68,
+   "killed": 66,
+   "score": 97.1
+  },
+  {
+   "name": "storage",
+   "total": 57,
+   "killed": 55,
+   "score": 96.5
+  },
+  {
+   "name": "vision",
+   "total": 648,
+   "killed": 564,
+   "score": 87
+  }
+ ],
+ "byFile": [
+  {
+   "name": "src/ai/bayes.ts",
+   "total": 28,
+   "killed": 28,
+   "score": 100
+  },
+  {
+   "name": "src/ai/risk.ts",
+   "total": 79,
+   "killed": 77,
+   "score": 97.5
+  },
+  {
+   "name": "src/application/diary.ts",
+   "total": 18,
+   "killed": 17,
+   "score": 94.4
+  },
+  {
+   "name": "src/application/session.ts",
+   "total": 96,
+   "killed": 93,
+   "score": 96.9
+  },
+  {
+   "name": "src/assistant/answers.ts",
+   "total": 88,
+   "killed": 77,
+   "score": 87.5
+  },
+  {
+   "name": "src/assistant/commands.ts",
+   "total": 107,
+   "killed": 99,
+   "score": 92.5
+  },
+  {
+   "name": "src/assistant/intents.ts",
+   "total": 35,
+   "killed": 29,
+   "score": 82.9
+  },
+  {
+   "name": "src/assistant/language.ts",
+   "total": 304,
+   "killed": 300,
+   "score": 98.7
+  },
+  {
+   "name": "src/domain/describe.ts",
+   "total": 30,
+   "killed": 15,
+   "score": 50
+  },
+  {
+   "name": "src/domain/form.ts",
+   "total": 31,
+   "killed": 30,
+   "score": 96.8
+  },
+  {
+   "name": "src/domain/journal.ts",
+   "total": 138,
+   "killed": 119,
+   "score": 86.2
+  },
+  {
+   "name": "src/domain/medication.ts",
+   "total": 88,
+   "killed": 85,
+   "score": 96.6
+  },
+  {
+   "name": "src/domain/pillbox.ts",
+   "total": 27,
+   "killed": 22,
+   "score": 81.5
+  },
+  {
+   "name": "src/domain/preferences.ts",
+   "total": 16,
+   "killed": 16,
+   "score": 100
+  },
+  {
+   "name": "src/domain/reminders.ts",
+   "total": 27,
+   "killed": 26,
+   "score": 96.3
+  },
+  {
+   "name": "src/domain/report.ts",
+   "total": 25,
+   "killed": 25,
+   "score": 100
+  },
+  {
+   "name": "src/domain/scheduler.ts",
+   "total": 105,
+   "killed": 95,
+   "score": 90.5
+  },
+  {
+   "name": "src/domain/sig.ts",
+   "total": 77,
+   "killed": 77,
+   "score": 100
+  },
+  {
+   "name": "src/domain/tracking.ts",
+   "total": 69,
+   "killed": 67,
+   "score": 97.1
+  },
+  {
+   "name": "src/interop/backup.ts",
+   "total": 60,
+   "killed": 50,
+   "score": 83.3
+  },
+  {
+   "name": "src/interop/calendar.ts",
+   "total": 32,
+   "killed": 32,
+   "score": 100
+  },
+  {
+   "name": "src/interop/card.ts",
+   "total": 11,
+   "killed": 11,
+   "score": 100
+  },
+  {
+   "name": "src/interop/family.ts",
+   "total": 63,
+   "killed": 60,
+   "score": 95.2
+  },
+  {
+   "name": "src/interop/fhir.ts",
+   "total": 11,
+   "killed": 11,
+   "score": 100
+  },
+  {
+   "name": "src/interop/reportPage.ts",
+   "total": 45,
+   "killed": 42,
+   "score": 93.3
+  },
+  {
+   "name": "src/knowledge/interactions.ts",
+   "total": 73,
+   "killed": 66,
+   "score": 90.4
+  },
+  {
+   "name": "src/knowledge/liveMedicine.ts",
+   "total": 26,
+   "killed": 25,
+   "score": 96.2
+  },
+  {
+   "name": "src/knowledge/pills.ts",
+   "total": 81,
+   "killed": 79,
+   "score": 97.5
+  },
+  {
+   "name": "src/notifications/expoCenter.ts",
+   "total": 19,
+   "killed": 19,
+   "score": 100
+  },
+  {
+   "name": "src/notifications/scheduler.ts",
+   "total": 21,
+   "killed": 20,
+   "score": 95.2
+  },
+  {
+   "name": "src/notifications/webCenter.ts",
+   "total": 28,
+   "killed": 27,
+   "score": 96.4
+  },
+  {
+   "name": "src/storage/localStore.ts",
+   "total": 18,
+   "killed": 18,
+   "score": 100
+  },
+  {
+   "name": "src/storage/sqlite.ts",
+   "total": 39,
+   "killed": 37,
+   "score": 94.9
+  },
+  {
+   "name": "src/vision/label.ts",
+   "total": 26,
+   "killed": 23,
+   "score": 88.5
+  },
+  {
+   "name": "src/vision/pill.ts",
+   "total": 506,
+   "killed": 435,
+   "score": 86
+  },
+  {
+   "name": "src/vision/preprocess.ts",
+   "total": 116,
+   "killed": 106,
+   "score": 91.4
+  }
+ ],
+ "byOperator": [
+  {
+   "name": "arithmetic",
+   "total": 550,
+   "killed": 531,
+   "score": 96.5
+  },
+  {
+   "name": "boolean",
+   "total": 59,
+   "killed": 58,
+   "score": 98.3
+  },
+  {
+   "name": "call",
+   "total": 178,
+   "killed": 176,
+   "score": 98.9
+  },
+  {
+   "name": "constant",
+   "total": 962,
+   "killed": 856,
+   "score": 89
+  },
+  {
+   "name": "equality",
+   "total": 287,
+   "killed": 282,
+   "score": 98.3
+  },
+  {
+   "name": "logical",
+   "total": 221,
+   "killed": 203,
+   "score": 91.9
+  },
+  {
+   "name": "negation",
+   "total": 114,
+   "killed": 114,
+   "score": 100
+  },
+  {
+   "name": "relational",
+   "total": 192,
+   "killed": 138,
+   "score": 71.9
+  }
+ ],
+ "survivors": [
+  {
+   "file": "src/ai/risk.ts",
+   "line": 34,
+   "kind": "constant",
+   "from": "6",
+   "to": "7"
+  },
+  {
+   "file": "src/ai/risk.ts",
+   "line": 125,
+   "kind": "relational",
+   "from": ">=",
+   "to": ">"
+  },
+  {
+   "file": "src/application/diary.ts",
+   "line": 17,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/application/session.ts",
+   "line": 57,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/application/session.ts",
+   "line": 107,
+   "kind": "equality",
+   "from": "===",
+   "to": "!=="
+  },
+  {
+   "file": "src/application/session.ts",
+   "line": 119,
+   "kind": "logical",
+   "from": "||",
+   "to": "&&"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 11,
+   "kind": "constant",
+   "from": "2026",
+   "to": "2027"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 11,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 11,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 15,
+   "kind": "arithmetic",
+   "from": "+",
+   "to": "-"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 15,
+   "kind": "constant",
+   "from": "6",
+   "to": "7"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 15,
+   "kind": "constant",
+   "from": "7",
+   "to": "8"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 38,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 38,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 38,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 38,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 38,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 38,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 38,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 38,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/describe.ts",
+   "line": 38,
+   "kind": "constant",
+   "from": "86_400_000",
+   "to": "86400001"
+  },
+  {
+   "file": "src/domain/form.ts",
+   "line": 56,
+   "kind": "arithmetic",
+   "from": "-",
+   "to": "+"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 39,
+   "kind": "constant",
+   "from": "350",
+   "to": "351"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 41,
+   "kind": "constant",
+   "from": "120",
+   "to": "121"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 41,
+   "kind": "constant",
+   "from": "12",
+   "to": "13"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 75,
+   "kind": "arithmetic",
+   "from": "-",
+   "to": "+"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 93,
+   "kind": "constant",
+   "from": "5",
+   "to": "6"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 101,
+   "kind": "constant",
+   "from": "60",
+   "to": "61"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 112,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 113,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 114,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 118,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 122,
+   "kind": "logical",
+   "from": "&&",
+   "to": "||"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 122,
+   "kind": "logical",
+   "from": "&&",
+   "to": "||"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 122,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 122,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 127,
+   "kind": "logical",
+   "from": "||",
+   "to": "&&"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 133,
+   "kind": "logical",
+   "from": "||",
+   "to": "&&"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 133,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 137,
+   "kind": "logical",
+   "from": "||",
+   "to": "&&"
+  },
+  {
+   "file": "src/domain/journal.ts",
+   "line": 143,
+   "kind": "logical",
+   "from": "||",
+   "to": "&&"
+  },
+  {
+   "file": "src/domain/medication.ts",
+   "line": 58,
+   "kind": "constant",
+   "from": "120_000",
+   "to": "120001"
+  },
+  {
+   "file": "src/domain/medication.ts",
+   "line": 83,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/domain/medication.ts",
+   "line": 90,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/pillbox.ts",
+   "line": 21,
+   "kind": "relational",
+   "from": ">=",
+   "to": ">"
+  },
+  {
+   "file": "src/domain/pillbox.ts",
+   "line": 21,
+   "kind": "constant",
+   "from": "3_600_000",
+   "to": "3600001"
+  },
+  {
+   "file": "src/domain/pillbox.ts",
+   "line": 22,
+   "kind": "arithmetic",
+   "from": "-",
+   "to": "+"
+  },
+  {
+   "file": "src/domain/pillbox.ts",
+   "line": 24,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/domain/pillbox.ts",
+   "line": 24,
+   "kind": "constant",
+   "from": "5",
+   "to": "6"
+  },
+  {
+   "file": "src/domain/reminders.ts",
+   "line": 61,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/domain/scheduler.ts",
+   "line": 78,
+   "kind": "constant",
+   "from": "60",
+   "to": "61"
+  },
+  {
+   "file": "src/domain/scheduler.ts",
+   "line": 87,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/domain/scheduler.ts",
+   "line": 89,
+   "kind": "arithmetic",
+   "from": "*",
+   "to": "/"
+  },
+  {
+   "file": "src/domain/scheduler.ts",
+   "line": 89,
+   "kind": "constant",
+   "from": "2",
+   "to": "3"
+  },
+  {
+   "file": "src/domain/scheduler.ts",
+   "line": 90,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/domain/scheduler.ts",
+   "line": 92,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/domain/scheduler.ts",
+   "line": 92,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/scheduler.ts",
+   "line": 97,
+   "kind": "equality",
+   "from": "!==",
+   "to": "==="
+  },
+  {
+   "file": "src/domain/scheduler.ts",
+   "line": 117,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/scheduler.ts",
+   "line": 130,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/domain/tracking.ts",
+   "line": 124,
+   "kind": "logical",
+   "from": "||",
+   "to": "&&"
+  },
+  {
+   "file": "src/domain/tracking.ts",
+   "line": 124,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/interop/backup.ts",
+   "line": 15,
+   "kind": "constant",
+   "from": "100_000",
+   "to": "100001"
+  },
+  {
+   "file": "src/interop/backup.ts",
+   "line": 22,
+   "kind": "logical",
+   "from": "&&",
+   "to": "||"
+  },
+  {
+   "file": "src/interop/backup.ts",
+   "line": 22,
+   "kind": "logical",
+   "from": "&&",
+   "to": "||"
+  },
+  {
+   "file": "src/interop/backup.ts",
+   "line": 24,
+   "kind": "logical",
+   "from": "||",
+   "to": "&&"
+  },
+  {
+   "file": "src/interop/backup.ts",
+   "line": 27,
+   "kind": "logical",
+   "from": "||",
+   "to": "&&"
+  },
+  {
+   "file": "src/interop/backup.ts",
+   "line": 27,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/interop/backup.ts",
+   "line": 27,
+   "kind": "constant",
+   "from": "20",
+   "to": "21"
+  },
+  {
+   "file": "src/interop/backup.ts",
+   "line": 69,
+   "kind": "logical",
+   "from": "||",
+   "to": "&&"
+  },
+  {
+   "file": "src/interop/backup.ts",
+   "line": 69,
+   "kind": "logical",
+   "from": "||",
+   "to": "&&"
+  },
+  {
+   "file": "src/interop/backup.ts",
+   "line": 69,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/interop/family.ts",
+   "line": 47,
+   "kind": "logical",
+   "from": "||",
+   "to": "&&"
+  },
+  {
+   "file": "src/interop/family.ts",
+   "line": 47,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/interop/family.ts",
+   "line": 47,
+   "kind": "constant",
+   "from": "6000",
+   "to": "6001"
+  },
+  {
+   "file": "src/interop/reportPage.ts",
+   "line": 35,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/interop/reportPage.ts",
+   "line": 35,
+   "kind": "relational",
+   "from": "<=",
+   "to": "<"
+  },
+  {
+   "file": "src/interop/reportPage.ts",
+   "line": 48,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/knowledge/interactions.ts",
+   "line": 21,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/knowledge/interactions.ts",
+   "line": 41,
+   "kind": "arithmetic",
+   "from": "+",
+   "to": "-"
+  },
+  {
+   "file": "src/knowledge/interactions.ts",
+   "line": 48,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/knowledge/interactions.ts",
+   "line": 54,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/knowledge/interactions.ts",
+   "line": 54,
+   "kind": "constant",
+   "from": "5",
+   "to": "6"
+  },
+  {
+   "file": "src/knowledge/interactions.ts",
+   "line": 79,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/knowledge/interactions.ts",
+   "line": 79,
+   "kind": "constant",
+   "from": "2",
+   "to": "3"
+  },
+  {
+   "file": "src/knowledge/liveMedicine.ts",
+   "line": 19,
+   "kind": "constant",
+   "from": "20_000",
+   "to": "20001"
+  },
+  {
+   "file": "src/knowledge/pills.ts",
+   "line": 40,
+   "kind": "constant",
+   "from": "1.65",
+   "to": "2.65"
+  },
+  {
+   "file": "src/knowledge/pills.ts",
+   "line": 40,
+   "kind": "constant",
+   "from": "2.08",
+   "to": "3.08"
+  },
+  {
+   "file": "src/storage/sqlite.ts",
+   "line": 44,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/storage/sqlite.ts",
+   "line": 62,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/assistant/answers.ts",
+   "line": 45,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/assistant/answers.ts",
+   "line": 64,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/assistant/answers.ts",
+   "line": 75,
+   "kind": "logical",
+   "from": "||",
+   "to": "&&"
+  },
+  {
+   "file": "src/assistant/answers.ts",
+   "line": 75,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/assistant/answers.ts",
+   "line": 98,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/assistant/answers.ts",
+   "line": 98,
+   "kind": "constant",
+   "from": "24",
+   "to": "25"
+  },
+  {
+   "file": "src/assistant/answers.ts",
+   "line": 98,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/assistant/answers.ts",
+   "line": 110,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/assistant/answers.ts",
+   "line": 199,
+   "kind": "constant",
+   "from": "4",
+   "to": "5"
+  },
+  {
+   "file": "src/assistant/answers.ts",
+   "line": 202,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/assistant/answers.ts",
+   "line": 202,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/assistant/commands.ts",
+   "line": 44,
+   "kind": "relational",
+   "from": ">=",
+   "to": ">"
+  },
+  {
+   "file": "src/assistant/commands.ts",
+   "line": 44,
+   "kind": "constant",
+   "from": "7",
+   "to": "8"
+  },
+  {
+   "file": "src/assistant/commands.ts",
+   "line": 44,
+   "kind": "constant",
+   "from": "2",
+   "to": "3"
+  },
+  {
+   "file": "src/assistant/commands.ts",
+   "line": 44,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/assistant/commands.ts",
+   "line": 44,
+   "kind": "relational",
+   "from": ">=",
+   "to": ">"
+  },
+  {
+   "file": "src/assistant/commands.ts",
+   "line": 44,
+   "kind": "constant",
+   "from": "7",
+   "to": "8"
+  },
+  {
+   "file": "src/assistant/commands.ts",
+   "line": 220,
+   "kind": "logical",
+   "from": "&&",
+   "to": "||"
+  },
+  {
+   "file": "src/assistant/commands.ts",
+   "line": 221,
+   "kind": "equality",
+   "from": "===",
+   "to": "!=="
+  },
+  {
+   "file": "src/assistant/intents.ts",
+   "line": 32,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/assistant/intents.ts",
+   "line": 33,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/assistant/intents.ts",
+   "line": 34,
+   "kind": "arithmetic",
+   "from": "-",
+   "to": "+"
+  },
+  {
+   "file": "src/assistant/intents.ts",
+   "line": 47,
+   "kind": "relational",
+   "from": ">=",
+   "to": ">"
+  },
+  {
+   "file": "src/assistant/intents.ts",
+   "line": 47,
+   "kind": "arithmetic",
+   "from": "-",
+   "to": "+"
+  },
+  {
+   "file": "src/assistant/intents.ts",
+   "line": 47,
+   "kind": "constant",
+   "from": "3",
+   "to": "4"
+  },
+  {
+   "file": "src/assistant/language.ts",
+   "line": 19,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/assistant/language.ts",
+   "line": 30,
+   "kind": "constant",
+   "from": "20",
+   "to": "21"
+  },
+  {
+   "file": "src/assistant/language.ts",
+   "line": 55,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/assistant/language.ts",
+   "line": 87,
+   "kind": "constant",
+   "from": "12",
+   "to": "13"
+  },
+  {
+   "file": "src/notifications/scheduler.ts",
+   "line": 37,
+   "kind": "boolean",
+   "from": "true",
+   "to": "false"
+  },
+  {
+   "file": "src/notifications/webCenter.ts",
+   "line": 33,
+   "kind": "call",
+   "from": "timers = [];",
+   "to": ";"
+  },
+  {
+   "file": "src/vision/label.ts",
+   "line": 11,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/label.ts",
+   "line": 29,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/label.ts",
+   "line": 30,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 29,
+   "kind": "relational",
+   "from": "<=",
+   "to": "<"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 30,
+   "kind": "constant",
+   "from": "256",
+   "to": "257"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 31,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 31,
+   "kind": "constant",
+   "from": "216",
+   "to": "217"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 31,
+   "kind": "constant",
+   "from": "24389",
+   "to": "24390"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 31,
+   "kind": "constant",
+   "from": "24389",
+   "to": "24390"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 65,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 86,
+   "kind": "arithmetic",
+   "from": "-",
+   "to": "+"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 86,
+   "kind": "arithmetic",
+   "from": "/",
+   "to": "*"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 86,
+   "kind": "constant",
+   "from": "2",
+   "to": "3"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 86,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 86,
+   "kind": "arithmetic",
+   "from": "-",
+   "to": "+"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 86,
+   "kind": "arithmetic",
+   "from": "/",
+   "to": "*"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 86,
+   "kind": "constant",
+   "from": "2",
+   "to": "3"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 86,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 88,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 88,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 94,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 94,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 94,
+   "kind": "constant",
+   "from": "5",
+   "to": "6"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 95,
+   "kind": "equality",
+   "from": "===",
+   "to": "!=="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 100,
+   "kind": "relational",
+   "from": "<=",
+   "to": "<"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 113,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 118,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 118,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 124,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 124,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 128,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 132,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 133,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 133,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 151,
+   "kind": "constant",
+   "from": "0.4",
+   "to": "1.4"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 151,
+   "kind": "constant",
+   "from": "0.55",
+   "to": "1.55"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 157,
+   "kind": "arithmetic",
+   "from": "*",
+   "to": "/"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 158,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 158,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 162,
+   "kind": "call",
+   "from": "shadow[p] = isShadow(seen, table) ? 1 : 0;",
+   "to": ";"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 162,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 162,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 164,
+   "kind": "equality",
+   "from": "===",
+   "to": "!=="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 164,
+   "kind": "constant",
+   "from": "7",
+   "to": "8"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 164,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 165,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 165,
+   "kind": "arithmetic",
+   "from": "*",
+   "to": "/"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 165,
+   "kind": "constant",
+   "from": "4",
+   "to": "5"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 166,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 166,
+   "kind": "constant",
+   "from": "30",
+   "to": "31"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 168,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 170,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 171,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 171,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 172,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 172,
+   "kind": "arithmetic",
+   "from": "*",
+   "to": "/"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 176,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 176,
+   "kind": "constant",
+   "from": "0.01",
+   "to": "1.01"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 193,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 220,
+   "kind": "arithmetic",
+   "from": "*",
+   "to": "/"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 221,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 221,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 221,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 230,
+   "kind": "constant",
+   "from": "1.25",
+   "to": "2.25"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 236,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 246,
+   "kind": "arithmetic",
+   "from": "-",
+   "to": "+"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 250,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 251,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 253,
+   "kind": "logical",
+   "from": "||",
+   "to": "&&"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 253,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 253,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 253,
+   "kind": "relational",
+   "from": ">",
+   "to": ">="
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 253,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/vision/pill.ts",
+   "line": 263,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/preprocess.ts",
+   "line": 8,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/preprocess.ts",
+   "line": 17,
+   "kind": "constant",
+   "from": "256",
+   "to": "257"
+  },
+  {
+   "file": "src/vision/preprocess.ts",
+   "line": 22,
+   "kind": "constant",
+   "from": "0",
+   "to": "1"
+  },
+  {
+   "file": "src/vision/preprocess.ts",
+   "line": 37,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/preprocess.ts",
+   "line": 38,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/vision/preprocess.ts",
+   "line": 38,
+   "kind": "arithmetic",
+   "from": "-",
+   "to": "+"
+  },
+  {
+   "file": "src/vision/preprocess.ts",
+   "line": 39,
+   "kind": "relational",
+   "from": "<",
+   "to": "<="
+  },
+  {
+   "file": "src/vision/preprocess.ts",
+   "line": 40,
+   "kind": "constant",
+   "from": "1",
+   "to": "2"
+  },
+  {
+   "file": "src/vision/preprocess.ts",
+   "line": 40,
+   "kind": "arithmetic",
+   "from": "-",
+   "to": "+"
+  },
+  {
+   "file": "src/vision/preprocess.ts",
+   "line": 54,
+   "kind": "constant",
+   "from": "255",
+   "to": "256"
+  }
+ ]
+}

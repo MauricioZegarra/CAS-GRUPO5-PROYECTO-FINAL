@@ -8,7 +8,7 @@
 | De dónde salen los datos | [Datos](../data/README.md) |
 | Qué experimentos se hicieron | [Investigación](../research/README.md) |
 | Cómo la criticaría un revisor | [Revisión interna](revision-interna.md) |
-| Quién hace qué | [Equipo](equipo/README.md) y [paquetes de trabajo](equipo/paquetes-de-trabajo.md) |
+| Quién hace qué | [Equipo](equipo/README.md), [trazabilidad por integrante](equipo/trazabilidad.md) y [paquetes de trabajo](equipo/paquetes-de-trabajo.md) |
 | Cómo se publica | [Despliegue](despliegue.md) y [Android](publicacion-android.md) |
 | Cómo se expone | [Guía de demostración](guia-de-demostracion.md) |
 

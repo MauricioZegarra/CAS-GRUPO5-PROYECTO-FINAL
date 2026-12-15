@@ -86,7 +86,7 @@ Ese comando lo mide todo otra vez y escribe los documentos. Todas las herramient
 
 ## Equipo
 
-Cari Quispe, Juan Manuel; Chura Monroy, Daniel Wilston; Lopez Arela, Ower Frank; Phocco Tapia, Alejandro Josue; Zegarra Puma, Mauricio Eduardo. Roles en [equipo](docs/equipo/README.md).
+Cari Quispe, Juan Manuel; Chura Monroy, Daniel Wilston; Lopez Arela, Ower Frank; Phocco Tapia, Alejandro Josue; Zegarra Puma, Mauricio Eduardo. Quién responde por cada entregable está en la [trazabilidad por integrante](docs/equipo/trazabilidad.md).
 
 ## Lo que todavía no se ha comprobado
 

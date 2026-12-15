@@ -1,0 +1,118 @@
+{
+  "total": 14,
+  "detectados": 5,
+  "resultados": [
+    {
+      "id": "S-01",
+      "fallo": "Ningún aviso llega al teléfono",
+      "capa": "Avisos",
+      "detectado": false,
+      "etapa": null,
+      "evidencia": null
+    },
+    {
+      "id": "S-02",
+      "fallo": "Los avisos viejos no se quitan: suenan dosis ya tomadas",
+      "capa": "Avisos",
+      "detectado": false,
+      "etapa": null,
+      "evidencia": null
+    },
+    {
+      "id": "S-03",
+      "fallo": "Falta el canal de Android: el sistema no muestra los avisos",
+      "capa": "Avisos",
+      "detectado": false,
+      "etapa": null,
+      "evidencia": null
+    },
+    {
+      "id": "S-04",
+      "fallo": "Un permiso negado se informa como concedido",
+      "capa": "Avisos",
+      "detectado": false,
+      "etapa": null,
+      "evidencia": null
+    },
+    {
+      "id": "S-05",
+      "fallo": "SQLite no guarda la dosis registrada",
+      "capa": "Almacenamiento",
+      "detectado": false,
+      "etapa": null,
+      "evidencia": null
+    },
+    {
+      "id": "S-06",
+      "fallo": "SQLite deja las dosis de una medicina eliminada",
+      "capa": "Almacenamiento",
+      "detectado": false,
+      "etapa": null,
+      "evidencia": null
+    },
+    {
+      "id": "S-07",
+      "fallo": "El navegador no guarda la dosis registrada",
+      "capa": "Almacenamiento",
+      "detectado": true,
+      "etapa": "Punta a punta",
+      "evidencia": "E2E-10 saved data is still there after the app is closed and opened again"
+    },
+    {
+      "id": "S-08",
+      "fallo": "Una dosis se declara perdida a los 90 minutos y no a los 60",
+      "capa": "Dominio",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-61 a postponed dose is not missed while its new grace time runs"
+    },
+    {
+      "id": "S-09",
+      "fallo": "El botón Omitir registra la dosis como tomada",
+      "capa": "Pantallas",
+      "detectado": false,
+      "etapa": null,
+      "evidencia": null
+    },
+    {
+      "id": "S-10",
+      "fallo": "La app envía datos a otro servidor al abrir",
+      "capa": "Pantallas",
+      "detectado": true,
+      "etapa": "Punta a punta",
+      "evidencia": "E2E-08 health data stays on the device: no request leaves localhost"
+    },
+    {
+      "id": "S-11",
+      "fallo": "Los botones pierden el nombre que lee el lector de pantalla",
+      "capa": "Pantallas",
+      "detectado": false,
+      "etapa": null,
+      "evidencia": null
+    },
+    {
+      "id": "S-12",
+      "fallo": "Texto ilegible en modo noche",
+      "capa": "Pantallas",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-99 every text of the dark mode has a contrast of 4.5:1 or more"
+    },
+    {
+      "id": "S-13",
+      "fallo": "Registrar una dosis congela la pantalla unos segundos",
+      "capa": "Pantallas",
+      "detectado": false,
+      "etapa": null,
+      "evidencia": null
+    },
+    {
+      "id": "S-14",
+      "fallo": "Falta un texto en español",
+      "capa": "Textos",
+      "detectado": true,
+      "etapa": "Tipos",
+      "evidencia": "src/i18n/texts.ts(200,3): error TS2741: Property 'disclaimer' is missing in type '{ title: string; period: (from: string, to: string, days: number) => string; o"
+    }
+  ]
+}

@@ -31,6 +31,8 @@ R: lo hace. A: responde por el resultado. C: se le consulta. I: se le informa.
 
 Quien escribe un cambio no lo aprueba: los de Ower los aprueba Mauricio, y al revés.
 
+La responsabilidad de cada entregable, con su evidencia y quién la expone, está en la [trazabilidad por integrante](trazabilidad.md).
+
 ## Qué deja ver el historial
 
 El historial de Git muestra quién subió cada cambio, no todo el trabajo del equipo. Las verificaciones que hace cada integrante se registran con su nombre y fecha en el formato de los [paquetes de trabajo](paquetes-de-trabajo.md). **Un paquete sin registro firmado se considera pendiente**, y así figura en los informes.
