@@ -31,7 +31,7 @@ export interface ReminderOptions {
   followUp?: ReadonlySet<string>;
 }
 
-/** Future pending doses of existing medicines, grouped by the minute they are due, in time order. */
+/** Future pending doses of existing medicines, grouped by the minute they are due. */
 function groupByMinute(meds: Map<string, Medication>, doses: Dose[], now: Date): { at: number; doses: Dose[] }[] {
   const groups = new Map<number, Dose[]>();
   for (const d of doses) {
@@ -39,7 +39,7 @@ function groupByMinute(meds: Map<string, Medication>, doses: Dose[], now: Date):
     const at = d.time.getTime();
     groups.set(at, [...(groups.get(at) ?? []), d]);
   }
-  return [...groups].map(([at, list]) => ({ at, doses: list })).sort((a, b) => a.at - b.at);
+  return [...groups].map(([at, list]) => ({ at, doses: list }));
 }
 
 /**

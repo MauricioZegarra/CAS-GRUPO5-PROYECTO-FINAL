@@ -47,7 +47,7 @@ function describe(time: Date, past: Past, dosesThatDay: number): number[] {
   ];
 }
 
-const dayKey = (d: Date) => d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+const dayKey = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 const countByDay = (doses: Dose[]) => {
   const counts = new Map<number, number>();
   for (const d of doses) counts.set(dayKey(d.time), (counts.get(dayKey(d.time)) ?? 0) + 1);

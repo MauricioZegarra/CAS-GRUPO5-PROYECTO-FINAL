@@ -19,7 +19,7 @@ export function predict(belief: Belief, x: number[]): number {
  * so the model follows a patient whose habits change.
  */
 export function learn(belief: Belief, x: number[], y: 0 | 1, memory = 1): Belief {
-  const cov = memory === 1 ? belief.cov : belief.cov.map((row) => row.map((v) => v / memory));
+  const cov = belief.cov.map((row) => row.map((v) => v / memory));
   const p = sigmoid(dot(belief.mean, x));
   const weight = p * (1 - p);
   const sx = times(cov, x);

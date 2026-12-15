@@ -1,11 +1,14 @@
 // MediFácil - Daily tracking rules used by the screens (RF-04, RF-05, RF-06, RF-07)
 import type { Medication } from "./medication.ts";
 import type { Dose, DoseStatus } from "./scheduler.ts";
-import { DAY_MS, DEFAULT_GRACE_MIN, logDose, snoozeDose, undoLog } from "./scheduler.ts";
+import { DEFAULT_GRACE_MIN, logDose, snoozeDose, undoLog } from "./scheduler.ts";
 
 export { DEFAULT_GRACE_MIN };
 
 export type ViewStatus = DoseStatus | "missed";
+
+/** Midnight of the day of `date`, or some days later. By calendar, because a day can last 23 or 25 hours. */
+const startOfDay = (date: Date, days = 0) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days).getTime();
 
 /** Status shown to the user: a pending dose becomes "missed" after the grace time. */
 export function viewStatus(dose: Dose, now: Date, graceMin = DEFAULT_GRACE_MIN): ViewStatus {
@@ -23,8 +26,7 @@ export function nextDose(doses: Dose[], now: Date, graceMin = DEFAULT_GRACE_MIN)
 /** Doses scheduled on the same calendar day as `day`, in time order. */
 export function dosesForDay(doses: Dose[], day: Date): Dose[] {
   // Limits as numbers: comparing dates as text took 2 s with one year of history (DEF-22)
-  const from = new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime();
-  const to = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1).getTime();
+  const from = startOfDay(day), to = startOfDay(day, 1);
   return doses
     .filter((d) => d.time.getTime() >= from && d.time.getTime() < to)
     .sort((a, b) => a.time.getTime() - b.time.getTime());
@@ -113,16 +115,16 @@ export function dailyAdherence(doses: Dose[], now: Date, days: number): DayAdher
 
 /** Consecutive days, ending today or yesterday, in which every due dose was taken. Days without doses do not break it. */
 export function currentStreak(doses: Dose[], now: Date): number {
-  if (doses.length === 0) return 0;
-  const oldest = Math.min(...doses.map((d) => d.time.getTime()));
-  const span = Math.floor((now.getTime() - oldest) / DAY_MS) + 2;
-  let streak = 0;
-  for (const d of dailyAdherence(doses, now, Math.max(1, span)).reverse()) {
-    if (d.due === 0) continue;
-    if (d.taken < d.due) break;
-    streak++;
+  const complete = new Set<number>();
+  let failed = -Infinity;
+  for (const d of doses) {
+    const status = viewStatus(d, now);
+    const day = startOfDay(d.time);
+    if (status === "pending" || day > now.getTime()) continue;
+    if (status === "taken") complete.add(day);
+    else failed = Math.max(failed, day);
   }
-  return streak;
+  return [...complete].filter((day) => day > failed).length;
 }
 
 /** Days of treatment covered by the units left at home; null when the user does not track them (RF-17). */

@@ -11,7 +11,7 @@ const VERSION = 1;
 const MAX_DOSES = 100_000;
 
 export const buildBackup = (data: AppData, now: Date): string =>
-  JSON.stringify({ format: FORMAT, version: VERSION, createdAt: now.toISOString(), ...data }, null, 1);
+  JSON.stringify({ format: FORMAT, version: VERSION, createdAt: now.toISOString(), ...data });
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const text = (v: unknown): string => { if (typeof v !== "string" || v === "" || v.length > 200) throw new Error("text"); return v; };
