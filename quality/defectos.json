@@ -410,6 +410,18 @@
       ],
       "corregidoEn": "2.0.0",
       "estado": "Cerrado"
+    },
+    {
+      "id": "DEF-28",
+      "severidad": "Media",
+      "caracteristica": "Compatibilidad",
+      "origen": "Revisión de código",
+      "causa": "Configuración",
+      "hallazgo": "Con la app ya instalada, cualquier dirección del sitio abría la app: el tablero de calidad era inalcanzable.",
+      "correccion": "El funcionamiento sin internet deja pasar la carpeta del tablero, que tampoco se guarda en el teléfono.",
+      "verificadoPor": ["E2E-57"],
+      "corregidoEn": "2.0.0",
+      "estado": "Cerrado"
     }
   ]
 }

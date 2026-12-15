@@ -3,7 +3,7 @@ import type * as Expo from "expo-notifications";
 import { texts } from "../i18n/texts.ts";
 import type { NotificationCenter } from "./scheduler.ts";
 
-export type ExpoNotifications = Pick<typeof Expo, "setNotificationChannelAsync" | "getPermissionsAsync" | "requestPermissionsAsync"
+export type ExpoNotifications = Pick<typeof Expo, "setNotificationHandler" | "setNotificationChannelAsync" | "getPermissionsAsync" | "requestPermissionsAsync"
   | "getExactAlarmPermissionsAsync" | "requestExactAlarmPermissionsAsync" | "cancelAllScheduledNotificationsAsync" | "scheduleNotificationAsync">;
 
 /** Android never changes the sound of an existing channel: a new sound needs a new id. */
@@ -13,6 +13,10 @@ const IMPORTANCE_MAX: number = 7; // AndroidImportance.MAX
 const DATE_TRIGGER: string = "date"; // SchedulableTriggerInputTypes.DATE
 
 export function createExpoCenter(api: ExpoNotifications, os: "ios" | "android", budget: number): NotificationCenter {
+  // Without this, a reminder that arrives with the app open is silent.
+  api.setNotificationHandler({
+    handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }),
+  });
   return {
     budget,
     async access(lang, ask) {

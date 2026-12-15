@@ -5,11 +5,5 @@ import { REMINDER_BUDGET } from "../domain/reminders.ts";
 import { createExpoCenter } from "./expoCenter.ts";
 import { createReminderScheduler } from "./scheduler.ts";
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false,
-  }),
-});
-
 const os = Platform.OS === "ios" ? "ios" : "android";
 export const reminders = createReminderScheduler(createExpoCenter(Notifications, os, REMINDER_BUDGET[os]));

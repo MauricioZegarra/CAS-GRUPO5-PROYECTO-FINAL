@@ -76,6 +76,7 @@ function fakeExpo(p: Permissions) {
   const scheduled: unknown[] = [];
   const channels: unknown[] = [];
   const api = {
+    setNotificationHandler: () => undefined,
     setNotificationChannelAsync: async (id: string, options: object) => { calls.push("channel"); channels.push({ id, ...options }); return null; },
     getPermissionsAsync: async () => ({ granted: p.granted, canAskAgain: p.canAskAgain }),
     requestPermissionsAsync: async () => { calls.push("ask"); return { granted: p.afterAsking ?? false, canAskAgain: false }; },

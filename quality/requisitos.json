@@ -39,7 +39,7 @@
         "Dados varios cambios seguidos, entonces solo queda programado el último plan, sin avisos duplicados.",
         "Dado un permiso negado, entonces la app lo dice en vez de prometer una alarma que no sonará."
       ],
-      "pruebas": ["TC-83..TC-86", "TC-92", "TC-101", "TC-102", "TC-116", "TC-118..TC-121", "TC-158..TC-168", "TC-170", "TC-183", "TC-185", "TC-273", "E2E-31", "E2E-32"]
+      "pruebas": ["TC-83..TC-86", "TC-92", "TC-101", "TC-102", "TC-116", "TC-118..TC-121", "TC-158..TC-168", "TC-170", "TC-183", "TC-185", "TC-273", "TC-274", "E2E-31", "E2E-32"]
     },
     {
       "id": "RF-04",
@@ -145,7 +145,7 @@
         "Dado un texto que no se entiende, entonces no se inventa ningún dato: el campo queda vacío y la app lo dice.",
         "La foto se lee en el dispositivo y no se guarda ni se envía."
       ],
-      "pruebas": ["TC-201..TC-222", "TC-264", "TC-265", "TC-268", "TC-270..TC-272", "E2E-09", "E2E-10", "E2E-11"]
+      "pruebas": ["TC-201..TC-222", "TC-264", "TC-265", "TC-268", "TC-270..TC-272", "TC-275", "E2E-09", "E2E-10", "E2E-11"]
     },
     {
       "id": "RF-13",
@@ -316,7 +316,7 @@
       "caracteristica": "Seguridad",
       "origen": "Alcance inicial",
       "criterios": [
-        "Cero peticiones a otros servidores en las 50 pruebas de punta a punta, y el navegador las bloquea aunque el código lo intentara."
+        "Cero peticiones a otros servidores en todas las pruebas de punta a punta, y el navegador las bloquea aunque el código lo intentara."
       ],
       "pruebas": ["TC-236", "E2E-10", "E2E-28", "E2E-49", "E2E-50"]
     },

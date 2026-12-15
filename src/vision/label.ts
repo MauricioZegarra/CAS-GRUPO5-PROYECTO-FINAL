@@ -27,7 +27,7 @@ export function readLabel(text: string, lang: Lang): LabelReading {
   if (ingredients.length === 0) return { fields: sig, ingredients };
   const first = ingredients[0];
   const stem = first.en.slice(0, 5);
-  const near = Math.max(0, text.toLowerCase().search(new RegExp(`${stem}|${first.es.slice(0, 5)}`, "i")));
+  const near = text.search(new RegExp(`${stem}|${first.es.slice(0, 5)}`, "i"));
   const strength = findStrength(text, near);
   const names = ingredients.slice(0, 2).map((i) => ingredientName(i, lang)).join(" + ");
   return { fields: { ...sig, name: upperFirst(strength ? `${names} ${strength}` : names) }, ingredients };

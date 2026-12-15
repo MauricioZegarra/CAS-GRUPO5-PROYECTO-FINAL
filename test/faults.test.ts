@@ -15,10 +15,12 @@ import { currentStreak, dailyAdherence, dosesForDay } from "../src/domain/tracki
 import { buildBackup, readBackup } from "../src/interop/backup.ts";
 import { buildCalendar } from "../src/interop/calendar.ts";
 import { checkInteractions, editDistance, findIngredients } from "../src/knowledge/interactions.ts";
+import type { ExpoNotifications } from "../src/notifications/expoCenter.ts";
+import { createExpoCenter } from "../src/notifications/expoCenter.ts";
 import { createReminderScheduler } from "../src/notifications/scheduler.ts";
 import { createLocalRepository } from "../src/storage/localStore.ts";
 import { findStrength, readLabel } from "../src/vision/label.ts";
-import { resize, toGray } from "../src/vision/preprocess.ts";
+import { resize, stretch, toGray } from "../src/vision/preprocess.ts";
 
 const at = (day: number, h: number, m = 0) => new Date(2026, 10, day, h, m);
 const med = (part: Partial<Medication> = {}): Medication =>
@@ -190,7 +192,9 @@ test("TC-270 the strength after the name wins unless it is more than 80 letters 
   const box = (gap: number) => `5 mg Losartan${" ".repeat(gap)}50 mg`;
   assert.equal(findStrength(box(10), 5), "50 mg");
   assert.equal(findStrength(box(76), 5), "50 mg", "84 letters after, against 5 before the name");
+  assert.equal(findStrength(box(77), 5), "5 mg", "85 letters after: the same distance, and the first one read wins");
   assert.equal(findStrength(box(78), 5), "5 mg", "86 letters after");
+  assert.equal(findStrength("Digoxin 0.25 mg"), "0.25 mg");
   assert.equal(findStrength("10 mg 20 mg 30 mg", 9), "30 mg");
   assert.equal(findStrength("10 mg 20 mg 30 mg", 6), "20 mg", "right at the name");
   assert.equal(findStrength("10 mg 20 mg Losartan", 12), "20 mg", "of two before, the closest one");
@@ -199,6 +203,9 @@ test("TC-270 the strength after the name wins unless it is more than 80 letters 
 
 test("TC-271 the name says two ingredients at most, and the strength is the one of the first", () => {
   assert.equal(readLabel("25 mg tablets. LOSARTAN 50 mg and 12.5 mg hydrochlorothiazide, amlodipine", "en").fields.name, "Losartan + hydrochlorothiazide 50 mg");
+  // The first five letters are enough to find the place of a name read with an error, in either language
+  assert.equal(readLabel("1 mg. PARACXTAMOL 500 mg", "es").fields.name, "Paracetamol 500 mg");
+  assert.equal(readLabel("1 mg. ACETAXINOPHEN 500 mg", "en").fields.name, "Acetaminophen 500 mg");
   assert.equal(readLabel("Keep dry 10 mg. PARACETAMOL 500 mg", "es").fields.name, "Paracetamol 500 mg");
 });
 
@@ -226,4 +233,18 @@ test("TC-273 a plan that arrives while the device is failing is still delivered"
   fail(new Error("busy"));
   assert.deepEqual([await first, await second], [true, true]);
   assert.deepEqual(sent, ["new"]);
+});
+
+test("TC-274 with the app open a reminder is also shown and sounds, and the icon has no counter", async () => {
+  let handler: { handleNotification: (n: never) => Promise<object> } | null = null;
+  createExpoCenter({ setNotificationHandler: (h: typeof handler) => { handler = h; } } as unknown as ExpoNotifications, "android", 240);
+  assert.deepEqual(await handler!.handleNotification(undefined as never), { shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false });
+});
+
+test("TC-275 one pixel in a hundred does not set the contrast, and two do (boundary)", () => {
+  const picture = (dark: number) => new Uint8ClampedArray(100).fill(100).fill(200, 50).fill(0, 0, dark).fill(199, 98, 99).fill(255, 99);
+  const one = stretch(picture(1));
+  assert.deepEqual([one[10], one[98], one[60]], [0, 252, 255]);
+  assert.ok(stretch(picture(2))[10] > 50);
+  assert.equal(toGray({ data: new Uint8ClampedArray(16), width: 2, height: 2 }).length, 4);
 });
