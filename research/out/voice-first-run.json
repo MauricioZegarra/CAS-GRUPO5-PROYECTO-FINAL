@@ -1,0 +1,85 @@
+{
+ "cases": 74,
+ "clean": {
+  "exact": {
+   "value": 0.9324324324324325,
+   "low": 0.8513861389507532,
+   "high": 0.9707963444514379
+  },
+  "wrong": {
+   "value": 0.013513513513513514,
+   "low": 0.0023894018749393217,
+   "high": 0.07265530429759565
+  }
+ },
+ "levels": [
+  {
+   "wordErrors": 0,
+   "sentences": 74,
+   "exact": 69,
+   "asked": 1,
+   "wrong": 1,
+   "lost": 3,
+   "exactRate": 0.9324324324324325,
+   "wrongRate": 0.013513513513513514,
+   "recoveredBySuggestion": 0.6666666666666666
+  },
+  {
+   "wordErrors": 0.05,
+   "sentences": 3700,
+   "exact": 3027,
+   "asked": 167,
+   "wrong": 118,
+   "lost": 388,
+   "exactRate": 0.8181081081081081,
+   "wrongRate": 0.03189189189189189,
+   "recoveredBySuggestion": 0.6958762886597938
+  },
+  {
+   "wordErrors": 0.1,
+   "sentences": 3700,
+   "exact": 2695,
+   "asked": 253,
+   "wrong": 179,
+   "lost": 573,
+   "exactRate": 0.7283783783783784,
+   "wrongRate": 0.04837837837837838,
+   "recoveredBySuggestion": 0.7120418848167539
+  },
+  {
+   "wordErrors": 0.2,
+   "sentences": 3700,
+   "exact": 2078,
+   "asked": 378,
+   "wrong": 205,
+   "lost": 1039,
+   "exactRate": 0.5616216216216217,
+   "wrongRate": 0.05540540540540541,
+   "recoveredBySuggestion": 0.6900866217516843
+  },
+  {
+   "wordErrors": 0.3,
+   "sentences": 3700,
+   "exact": 1603,
+   "asked": 437,
+   "wrong": 215,
+   "lost": 1445,
+   "exactRate": 0.43324324324324326,
+   "wrongRate": 0.05810810810810811,
+   "recoveredBySuggestion": 0.6955017301038062
+  }
+ ],
+ "classifier": {
+  "cases": 48,
+  "top1": {
+   "value": 0.9791666666666666,
+   "low": 0.8910053086246883,
+   "high": 0.9963129840206002
+  },
+  "top3": {
+   "value": 1,
+   "low": 0.9258973488472576,
+   "high": 0.9999999999999999
+  }
+ }
+}

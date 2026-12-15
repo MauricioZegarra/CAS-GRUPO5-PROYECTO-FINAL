@@ -1,0 +1,102 @@
+{
+ "blind": {
+  "cases": 48,
+  "exact": 42,
+  "asked": 0,
+  "wrong": 1,
+  "lost": 5,
+  "exactRate": {
+   "value": 0.875,
+   "low": 0.7529927291394518,
+   "high": 0.9414302824959915
+  },
+  "wrongRate": {
+   "value": 0.020833333333333332,
+   "low": 0.003687015979399688,
+   "high": 0.10899469137531158
+  }
+ },
+ "cases": 74,
+ "clean": {
+  "exact": {
+   "value": 0.9324324324324325,
+   "low": 0.8513861389507532,
+   "high": 0.9707963444514379
+  },
+  "wrong": {
+   "value": 0.02702702702702703,
+   "low": 0.007443196562309684,
+   "high": 0.09329471221654377
+  }
+ },
+ "levels": [
+  {
+   "wordErrors": 0,
+   "sentences": 74,
+   "exact": 69,
+   "asked": 1,
+   "wrong": 2,
+   "lost": 2,
+   "exactRate": 0.9324324324324325,
+   "wrongRate": 0.02702702702702703,
+   "recoveredBySuggestion": 0.5
+  },
+  {
+   "wordErrors": 0.05,
+   "sentences": 3700,
+   "exact": 3117,
+   "asked": 153,
+   "wrong": 148,
+   "lost": 282,
+   "exactRate": 0.8424324324324325,
+   "wrongRate": 0.04,
+   "recoveredBySuggestion": 0.624113475177305
+  },
+  {
+   "wordErrors": 0.1,
+   "sentences": 3700,
+   "exact": 2834,
+   "asked": 224,
+   "wrong": 206,
+   "lost": 436,
+   "exactRate": 0.7659459459459459,
+   "wrongRate": 0.055675675675675676,
+   "recoveredBySuggestion": 0.6444954128440367
+  },
+  {
+   "wordErrors": 0.2,
+   "sentences": 3700,
+   "exact": 2316,
+   "asked": 366,
+   "wrong": 230,
+   "lost": 788,
+   "exactRate": 0.625945945945946,
+   "wrongRate": 0.062162162162162166,
+   "recoveredBySuggestion": 0.6395939086294417
+  },
+  {
+   "wordErrors": 0.3,
+   "sentences": 3700,
+   "exact": 1877,
+   "asked": 466,
+   "wrong": 253,
+   "lost": 1104,
+   "exactRate": 0.5072972972972973,
+   "wrongRate": 0.06837837837837837,
+   "recoveredBySuggestion": 0.6458333333333334
+  }
+ ],
+ "classifier": {
+  "cases": 48,
+  "top1": {
+   "value": 0.9791666666666666,
+   "low": 0.8910053086246883,
+   "high": 0.9963129840206002
+  },
+  "top3": {
+   "value": 1,
+   "low": 0.9258973488472576,
+   "high": 0.9999999999999999
+  }
+ }
+}
