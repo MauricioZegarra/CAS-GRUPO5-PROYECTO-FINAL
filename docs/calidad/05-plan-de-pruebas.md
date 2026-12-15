@@ -32,7 +32,7 @@ El esfuerzo se reparte según el riesgo ([08](08-riesgos.md)): primero lo que pu
 | Tabla de decisión | Permisos del teléfono | permiso × alarma exacta × preguntar (TC-163) |
 | Propiedades | Calendario, recetas, copia | guardar y recuperar devuelve lo mismo |
 | Inyección de fallos | Almacenamiento lleno, sin red, aviso rechazado | E2E-46 a E2E-48 |
-| Escenarios | Tareas completas | De la introducción a la primera medicina en 3 toques (E2E-01) |
+| Escenarios | Tareas completas | De la introducción a la primera medicina en 7 toques o menos (E2E-01), o en 3 hablándole a Medi (E2E-58) |
 
 ## 3. Entorno
 
@@ -80,7 +80,8 @@ npm run quality:sensitivity -- --dir=../medifacil-copia --out=quality/resultados
 - Las pruebas de punta a punta usan la versión web. La de teléfono comparte reglas y pantallas, pero no el almacenamiento ni los avisos, que se prueban por contrato.
 - axe detecta solo una parte de los problemas de accesibilidad; la lista manual está en [10](10-accesibilidad.md).
 - Los tiempos son de una computadora. En un teléfono económico serán mayores.
-- Los 18 fallos sembrados los eligió quien conoce el código. Muestran que la puerta rechaza esos 18, no cualquiera.
+- Los 24 fallos sembrados los eligió quien conoce el código. Muestran que la puerta rechaza esos 24, no cualquiera. En la primera ronda pasaron 2 (DEF-45).
+- Las metas de tiempo son umbrales: una versión hasta 8 veces más lenta que la actual sigue dentro de los 2 segundos y se acepta. Los tiempos de cada corrida quedan en el informe para ver la tendencia.
 
 ## 7. Protocolo en teléfonos reales
 

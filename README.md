@@ -1,86 +1,94 @@
-# MediFácil 1.1.0
+# MediFácil 2.0
 
-App móvil de recordatorios y seguimiento de medicamentos (React Native + Expo SDK 58, TypeScript),
-desarrollada con un sistema de calidad basado en ISO/IEC 25010:2023, ISO/IEC/IEEE 29119, IEEE 730
-y NTP-ISO/IEC 12207.
+Recordatorio de medicinas para personas mayores. Se le puede hablar, reconoce pastillas con fotos oficiales y guarda los datos solo en el dispositivo.
 
-## Funciones
+[Abrir la aplicación](https://medifacil-teal.vercel.app), [tablero de calidad](https://medifacil-teal.vercel.app/calidad/), [documentación](docs/README.md) y [documentos para descargar](entregables/README.md).
 
-| ID | Requisito |
+![Pantallas de MediFácil](docs/img/pantallas.png)
+
+Proyecto final del Grupo 5, curso de Calidad de Software, Universidad Nacional de San Agustín de Arequipa, 2026. Docente: Jesús Martín Silva Fernández.
+
+## Qué hace
+
+| Para… | Función |
 |---|---|
-| RF-01 | Registrar un medicamento con datos validados (nombre, dosis, hora, frecuencia, duración) |
-| RF-02 | Generar el calendario de recordatorios de todo el tratamiento |
-| RF-03 | Recordar en cada hora de dosis (notificación local en el celular) |
-| RF-04 | Registrar cada dosis como tomada u omitida (un toque) |
-| RF-05 | Historial, dosis perdidas y adherencia general y por medicamento |
-| RF-06 | Posponer un recordatorio 10 min, hasta 3 veces |
-| RF-07 | Corregir errores: deshacer un registro y confirmar la eliminación |
-| RF-08 | Compartir con el médico un reporte de adherencia de 7 días |
-| RF-09 | Usar la app en español o inglés |
-| RF-10 | Cambiar entre modo día y modo noche |
-| RF-11 | Pantalla de carga e introducción en el primer uso |
+| No olvidar | Avisos a la hora de cada dosis, posponer y segundo aviso cuando el olvido es más probable |
+| No escribir | Hablarle a **Medi**: «recuérdame tomar losartán a las 8». Repite lo que entendió y espera un «sí» |
+| No confundirse | 1 589 pastillas con foto oficial, búsqueda por código y comparación con la foto propia |
+| No mezclar sin saber | Muestra la frase de la etiqueta oficial cuando una medicina menciona otra |
+| Llevar el control | Presión, glucosa, peso, síntomas, citas, existencias y pastillero semanal |
+| Que otros ayuden | Reporte para el médico, historial FHIR R4, ficha de emergencia con QR y enlace para la familia |
 
-## Requisitos
+Funciona en español e inglés, de día y de noche, sin internet y sin cuenta. No diagnostica ni reemplaza al médico.
 
-- Node.js 23.6 o superior
-- Para verla en el celular: la app **Expo Go** (Android o iPhone), en la misma red Wi-Fi que la PC
+## Probarla
 
-## Instalar y ejecutar
+| Dónde | Cómo |
+|---|---|
+| Navegador o celular | [medifacil-teal.vercel.app](https://medifacil-teal.vercel.app); se instala desde el menú del navegador |
+| Android | Paquete `medifacil-android` de la última ejecución de [Android en Actions](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/android.yml) |
+| Tu computadora | Node 22.13 o superior y los comandos de abajo |
 
-```bash
-npm install
-npm run web        # navegador: http://localhost:8081
-npm start          # celular: escanear el código QR con Expo Go
+```powershell
+npm ci
+```
+```powershell
+npm run web
 ```
 
-En el celular los datos se guardan en SQLite (con migraciones de esquema) y llegan notificaciones a la hora de cada dosis.
-En el navegador los datos se guardan en el almacenamiento local. **Cargar medicinas de ejemplo** carga 6 medicamentos con historial.
-
-### Mostrarla con aspecto de celular en la PC
-
-Doble clic en `demo/presentar.cmd`: abre una ventana con la app dentro de un celular, lista para compartir en una videollamada. Necesita la compilación web (`npm run build:web`).
+En la primera pantalla, **Mirar con medicinas de ejemplo** carga datos de muestra.
 
 ## Calidad
 
-| Comando | Qué hace |
+El producto se evalúa con **ISO/IEC 25010:2023**. Una versión se publica solo si cumple todas las metas: no hay promedios que escondan una parte débil.
+
+```mermaid
+flowchart LR
+  R["Requisito<br/>con criterio"] --> P["Prueba<br/>con número"] --> C["Código"] --> G{"Puerta<br/>de calidad"}
+  G -->|cumple todo| D["Se publica"]
+  G -->|falla algo| X["Defecto con causa<br/>y prueba que lo vigila"] --> P
+  S["Fallos sembrados<br/>a propósito"] -.->|¿los nota?| G
+```
+
+| Qué se pide | Dónde está |
 |---|---|
-| `npm test` | 110 pruebas unitarias (TC-01 a TC-110) |
-| `npm run coverage` | pruebas + cobertura de líneas, ramas y funciones |
-| `npm run typecheck` | revisión de tipos de TypeScript |
-| `npm run mutation` | inyecta 140 defectos en el dominio, uno por uno, y mide cuántos detectan las pruebas |
-| `npm run metrics` | LOC, NCLOC, CLOC, densidad de comentarios, complejidad ciclomática y profundidad de anidamiento |
-| `npm run build:web` | compilación web de producción en `dist/` |
-| `npm run e2e` | 14 pruebas E2E con Playwright (Chromium, Pixel 7) sobre la compilación de producción |
-| `npm run evidencia` | asistente: cada integrante ejecuta una verificación y guarda su resultado |
-| `npm run quality` | **puerta de calidad**: ejecuta todo lo anterior, 3 corridas E2E, `npm audit`, evalúa el modelo ISO/IEC 25010 y genera el tablero |
+| Modelo de calidad | [Medidas con meta y resultado](docs/calidad/02-modelo-de-calidad.md) |
+| Requisitos y criterios de aceptación | [43 requisitos](docs/calidad/03-requisitos-y-criterios.md) y su [matriz de trazabilidad](docs/calidad/04-matriz-de-trazabilidad.md) |
+| Plan y reporte de pruebas | [Plan](docs/calidad/05-plan-de-pruebas.md) e [informe](docs/calidad/06-informe-de-pruebas.md) |
+| Registro de defectos | [Defectos con causa y corrección](docs/calidad/07-registro-de-defectos.md) |
+| Métricas y tablero | [Tablero publicado](https://medifacil-teal.vercel.app/calidad/) |
+| Certificación | [Preevaluación y camino](docs/calidad/13-certificacion.md). **El producto no está certificado** |
+| Técnicas del curso | [Cada técnica con su evidencia](docs/calidad/12-tecnicas-del-curso.md) |
 
-Resultados en `quality/`:
-
-```
-quality/dashboard.html        tablero de control de calidad
-quality/quality-report.json   valores medidos, puntajes y veredicto
-quality/traceability.md       matriz requisito → prueba → resultado
-quality/defects.json          registro de hallazgos de control de calidad
-quality/evidencias/           verificaciones de cada integrante (npm run evidencia)
-quality/unit/results.xml      resultados unitarios (JUnit)
-quality/coverage/lcov.info    cobertura (LCOV)
-quality/e2e/corrida-0N/       reporte HTML, JUnit, JSON y trazas de cada corrida E2E
-quality/mutation.json         defectos inyectados y detectados
-quality/history/              líneas base de las versiones 0.2.0 y 1.0.0
+```powershell
+npm run quality
 ```
 
-Documentación en `docs/`: modelo de calidad, registro de defectos, criterios de aceptación, plan de pruebas, informe de pruebas y documentación técnica.
+Ese comando lo mide todo otra vez y escribe los documentos. Todas las herramientas están en [scripts](scripts/README.md).
 
 ## Estructura
 
-```
-App.tsx                 inicio (carga, introducción), navegación entre pestañas y estado
-src/ui/                 pantallas, tema de día y de noche, íconos y preferencias activas
-src/i18n/               textos en español e inglés
-src/domain/             reglas de negocio: validación, calendario, seguimiento, recordatorios, reporte, preferencias
-src/storage/            repository.ts (SQLite, celular) y repository.web.ts (navegador)
-src/notifications.ts    recordatorios locales (celular)
-test/                   pruebas unitarias (node:test)
-e2e/                    pruebas end-to-end (Playwright)
-scripts/                métricas, mutation testing, servidor de la compilación web y puerta de calidad
-```
+| Carpeta | Contenido |
+|---|---|
+| [`src`](src/README.md) | La aplicación, por capas |
+| [`api`](docs/arquitectura.md) | Única función de servidor: consulta de etiquetas oficiales |
+| [`test`](test/README.md), [`e2e`](e2e/README.md) | Pruebas |
+| [`quality`](quality/README.md) | Requisitos, defectos, riesgos y resultados |
+| [`data`](data/README.md) | De las fuentes oficiales al catálogo |
+| [`research`](research/README.md) | Experimentos repetibles |
+| [`scripts`](scripts/README.md) | Puerta de calidad y herramientas |
+| [`docs`](docs/README.md) | Documentación |
+| [`entregables`](entregables/README.md) | Informe, artículo, diapositivas y video |
+
+## Equipo
+
+Cari Quispe, Juan Manuel; Chura Monroy, Daniel Wilston; Lopez Arela, Ower Frank; Phocco Tapia, Alejandro Josue; Zegarra Puma, Mauricio Eduardo. Roles en [equipo](docs/equipo/README.md).
+
+## Lo que todavía no se ha comprobado
+
+- No se probó con pacientes ni personas mayores: no se afirma que mejore la adherencia.
+- La estimación de olvidos se evaluó con pacientes simulados.
+- Las fotos de pastillas son del mercado de Estados Unidos.
+- Falta medir la puntualidad de los avisos en teléfonos de varias marcas.
+
+Cómo se resolverá cada punto está en los [paquetes de trabajo](docs/equipo/paquetes-de-trabajo.md).

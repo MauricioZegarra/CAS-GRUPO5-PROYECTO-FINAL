@@ -7,13 +7,13 @@ Referencia: áreas de práctica de CMMI V3.0.
 | Área de práctica | Qué se hace | Evidencia | Qué falta | Estado |
 |---|---|---|---|---|
 | Desarrollo y gestión de requisitos (RDM) | Requisitos con criterio, prioridad y origen; trazabilidad en los dos sentidos | [03](03-requisitos-y-criterios.md), [04](04-matriz-de-trazabilidad.md) | Validarlos con usuarios reales | Se cumple en parte |
-| Planificación (PLAN) | Planes de calidad y de pruebas | [01](01-plan-de-calidad.md), [05](05-plan-de-pruebas.md) | Cronograma y responsables por nombre | Se cumple en parte |
+| Planificación (PLAN) | Planes de calidad y de pruebas | [01](01-plan-de-calidad.md), [05](05-plan-de-pruebas.md), [equipo](../equipo/README.md) | Cronograma con fechas | Se cumple en parte |
 | Estimación (EST) | No se registró esfuerzo | Ninguna | Registrar horas estimadas y reales | No se cumple |
 | Seguimiento y control (MC) | La puerta mide cada versión | [02](02-modelo-de-calidad.md), tablero | Seguimiento de avance y costo | Se cumple en parte |
 | Aseguramiento de la calidad (PQA) | Puerta objetiva, sin promedios, probada con fallos sembrados | [06](06-informe-de-pruebas.md) | Auditor distinto de quien desarrolla | Se cumple en parte |
 | Gestión de la configuración (CM) | Ramas, commits con motivo, dependencias fijas, líneas base | Historial de Git, `quality/history/` | Revisión obligatoria antes de unir a `main` | Se cumple en parte |
 | Solución técnica (TS) | Capas, contratos y decisiones registradas | [Arquitectura](../arquitectura.md) | | Se cumple |
-| Integración del producto (PI) | Compilación y pruebas en cada envío | `.github/workflows/calidad.yml` | Compilación de teléfono automática | Se cumple en parte |
+| Integración del producto (PI) | Compilación y pruebas en cada envío | `calidad.yml` y `android.yml` en `.github/workflows` | | Se cumple |
 | Verificación y validación (VV) | Seis niveles de prueba | [05](05-plan-de-pruebas.md), [06](06-informe-de-pruebas.md) | Validación con personas y en teléfonos | Se cumple en parte |
 | Revisión entre pares (PR) | Definida en el plan | [01](01-plan-de-calidad.md), sección 5 | Registros de revisión del equipo | No se cumple |
 | Análisis de causas (CAR) | Cada defecto tiene causa y prueba que lo vigila | [07](07-registro-de-defectos.md) | | Se cumple |
@@ -29,5 +29,4 @@ Lo técnico está más maduro que lo organizativo. Las dos prácticas ausentes, 
 
 1. Proteger `main`: exigir la comprobación de GitHub Actions y la aprobación de otra persona.
 2. Registrar en cada cambio las horas estimadas y reales.
-3. Nombrar responsables en el [plan de calidad](01-plan-de-calidad.md), sección 4.
-4. Ejecutar el protocolo en teléfonos y la prueba con personas.
+3. Ejecutar y firmar los [paquetes de trabajo](../equipo/paquetes-de-trabajo.md).

@@ -33,23 +33,27 @@ El producto es único, el equipo es pequeño y el daño posible viene del produc
 | [09 Madurez del proceso](09-madurez-del-proceso.md) | CMMI V3.0 | A mano |
 | [10 Accesibilidad](10-accesibilidad.md) | WCAG 2.2 | A mano |
 | [11 Seguridad y privacidad](11-seguridad-y-privacidad.md) | STRIDE, OWASP MASVS, Ley 29733 | A mano |
+| [12 Técnicas del curso](12-tecnicas-del-curso.md) | Contenido del curso | A mano |
+| [13 Camino a la certificación](13-certificacion.md) | ISO/IEC 25040 | A mano |
 | [Tablero](https://medifacil-teal.vercel.app/calidad/) | ISO/IEC 25010 | Generado |
 
 Ninguna cifra de un documento generado se escribe a mano. `npm run quality:docs -- --check` falla si un documento no corresponde a la última medición.
 
 ## 4. Roles
 
-Cada rol necesita una persona responsable. El equipo debe completar la columna; aquí no se asignan nombres.
+Detalle y matriz RACI en [equipo](../equipo/README.md).
 
 | Rol | Responde por | Persona |
 |---|---|---|
-| Responsable de calidad | Este plan, la puerta y la decisión de publicar | Por asignar |
-| Desarrollo | Código, pruebas unitarias y análisis estático | Por asignar |
-| Pruebas | Plan de pruebas, pruebas en teléfonos y con personas | Por asignar |
-| Configuración | Ramas, versiones, despliegue | Por asignar |
+| Responsable de calidad | Este plan, la puerta y la decisión de publicar | Ower Lopez |
+| Desarrollo | Código, pruebas unitarias y análisis estático | Ower Lopez |
+| Pruebas en teléfonos | Protocolo de avisos | Juan Manuel Cari |
+| Usabilidad y accesibilidad | Prueba con personas y lista manual | Daniel Chura |
+| Datos y requisitos | Segunda lectura y revisión de requisitos | Alejandro Phocco |
+| Configuración | Ramas, versiones y aprobación de cambios | Mauricio Zegarra |
 | Asesoría farmacéutica (externa) | Anotación de los avisos entre medicinas | Por conseguir |
 
-Quien escribe un cambio no debería ser quien lo aprueba.
+Quien escribe un cambio no lo aprueba.
 
 ## 5. Ciclo de un cambio
 

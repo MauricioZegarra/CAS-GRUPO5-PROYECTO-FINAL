@@ -131,11 +131,11 @@
  },
  {
   "id": "S-17",
-  "fallo": "Con un año de historial la app vuelve a tardar",
+  "fallo": "Con un año de historial la app tarda más de 2 segundos",
   "capa": "Dominio",
   "archivo": "src/domain/tracking.ts",
   "busca": "d.time.getTime() >= from && d.time.getTime() < to",
-  "cambia": "new Intl.DateTimeFormat(\"es\").format(d.time) !== \"\" && d.time.getTime() >= from && d.time.getTime() < to",
+  "cambia": "[...doses].sort((a, b) => a.time.getTime() - b.time.getTime()).length > 0 && d.time.getTime() >= from && d.time.getTime() < to",
   "soloV2": true
  },
  {

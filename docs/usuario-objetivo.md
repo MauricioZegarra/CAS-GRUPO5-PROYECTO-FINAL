@@ -14,7 +14,7 @@ Persona de 45 a 80 años con un tratamiento largo y dos o más medicinas al día
 | Saber qué toca ahora, sin buscar | La primera pantalla es la dosis de ahora, con un botón grande |
 | Leer sin esfuerzo | Letra Atkinson Hyperlegible, texto grande, contraste 4,5:1 |
 | No confundir pastillas | Color y forma por medicina, siempre con su nombre |
-| No escribir en el celular | Foto de la caja o receta pegada; siempre se revisa |
+| No escribir en el celular | Hablarle a Medi, foto de la caja o receta pegada; siempre se revisa |
 | No tener miedo a equivocarse | Deshacer, confirmar lo que borra, explicar cada error |
 | Oír en vez de leer | Lectura en voz alta con voces del propio teléfono |
 
@@ -27,7 +27,7 @@ Persona de 45 a 80 años con un tratamiento largo y dos o más medicinas al día
 
 ## Para quién no es
 
-- Quien necesita que otra persona reciba una alerta a distancia: la app no envía datos.
+- Quien necesita que un familiar reciba una alerta automática: la app envía el día con un enlace, pero solo cuando la persona lo comparte.
 - Tratamientos que cambian de dosis según un análisis, como insulina o warfarina ajustada.
 - Urgencias.
 
@@ -36,7 +36,7 @@ Persona de 45 a 80 años con un tratamiento largo y dos o más medicinas al día
 | Momento | Riesgo | Decisión |
 |---|---|---|
 | Primera vez | Abandonar ante un formulario largo | Tres pantallas breves y dos caminos: agregar una medicina o explorar con datos de muestra |
-| Registrar | Escribir mal el nombre | Foto o texto; valores propuestos; 3 toques |
+| Registrar | Escribir mal el nombre | Voz, foto o texto; valores propuestos; 3 toques con Medi |
 | Cada día | No encontrar la dosis | Una sola acción principal; el cielo del encabezado sigue la hora |
 | Olvidar | Culpa y abandono | Se dice qué pasó sin reproche y se puede anotar después |
 | Mantenerse | Perder el interés | Planta que crece con los días completos; las rachas no castigan un día sin dosis |
@@ -52,7 +52,7 @@ Según sus páginas públicas. No se instalaron ni probaron todas; antes de cita
 | Interacciones | Frase de la etiqueta oficial, con enlace | Cuando existen, aviso sin la fuente a la vista |
 | Estimación de olvidos | En el dispositivo y con sus motivos | No se encontró descrita |
 | Código y calidad | Abiertos, con tablero público | Cerrados |
-| Familiar a distancia | **No** | Sí, en algunas |
+| Familiar a distancia | Enlace que la persona comparte; **sin alerta automática** | Con alerta, en algunas |
 | Años en el mercado y usuarios | **Ninguno** | Muchos |
 
 La ventaja no es tener más funciones. Es que cada afirmación de la app se puede comprobar.

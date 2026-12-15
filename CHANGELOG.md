@@ -2,6 +2,28 @@
 
 Líneas base del producto (gestión de configuración, CMMI CM / IEEE 730). Cada versión pasa la puerta de calidad antes de publicarse.
 
+## 2.0.0
+
+**Para la persona**
+
+- Medi: se le habla o se le escribe, repite lo que entendió y guarda solo con un «sí».
+- Pastillas con su foto oficial; búsqueda por código y comparación con la foto propia.
+- Foto de la caja o texto de la receta para llenar el formulario.
+- Horas fijas, días de la semana, con comida, sin fecha de fin y «solo cuando la necesito».
+- Presión, glucosa, peso, síntomas, citas, recordatorios propios, existencias y pastillero semanal.
+- Aviso cuando la etiqueta oficial de una medicina menciona otra.
+- Estimación de olvidos que aprende en el teléfono.
+- Ficha de emergencia con QR, enlace para la familia, historial FHIR R4, calendario y copia de los datos.
+- Pantallas rediseñadas: una acción principal por pantalla y menos texto.
+
+**Para quien la mantiene**
+
+- Arquitectura por capas con contratos probados; migraciones desde 1.0.0 y 1.1.0.
+- La puerta mide la peor capa, no el promedio, y se comprueba con fallos sembrados (DEF-18, DEF-45).
+- Documentos y tablero generados de la última medición.
+- Automatización en cada envío: puerta de calidad y paquete de Android.
+- Experimentos repetibles de voz, pastillas, cajas, estimación y reseñas.
+
 ## 1.1.0
 
 - RF-09: toda la app, el reporte y los recordatorios en español e inglés; toma el idioma del dispositivo en el primer uso.
