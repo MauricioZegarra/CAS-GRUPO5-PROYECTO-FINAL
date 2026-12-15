@@ -4,7 +4,7 @@
 // Usage: node scripts/mutation.mjs [--root=folder] [--out=file.json] [--only=text in the path] [--min=percent] [--everything]
 //        --min ends with exit code 1 when a layer detects less than that
 //        --everything adds the adapters of the device, to compare versions (research/README.md)
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -47,8 +47,10 @@ const testsOf = (file) => { const own = TESTS.filter((t) => t.files.has(file)); 
 function runTests(dir, file) {
   return new Promise((resolve, reject) => {
     const tests = testsOf(file);
-    const p = spawn(process.execPath, [...NODE_ARGS, ...tests], { cwd: dir, stdio: "ignore" });
-    const timer = setTimeout(() => { p.kill(); resolve(false); }, TIMEOUT_MS); // an endless loop is a detected defect
+    const p = spawn(process.execPath, [...NODE_ARGS, ...tests], { cwd: dir, stdio: "ignore", detached: process.platform !== "win32" });
+    // An endless loop is a detected defect. The runner starts one process per file: without its children, the loop would stay using the machine.
+    const stop = () => { if (process.platform === "win32") spawnSync("taskkill", ["/PID", String(p.pid), "/T", "/F"], { stdio: "ignore" }); else process.kill(-p.pid, "SIGKILL"); };
+    const timer = setTimeout(() => { stop(); resolve(false); }, TIMEOUT_MS);
     p.on("error", reject);
     p.on("exit", (code) => { clearTimeout(timer); resolve(code === 0); });
   });

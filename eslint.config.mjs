@@ -3,7 +3,7 @@ import hooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["node_modules/**", "dist/**", "reports/**", "public/**", "quality/**", "demo/**", "data/raw/**", "research/cache/**", "scripts/**", "**/*.mjs", "src/platform/pillPhoto.ts"] },
+  { ignores: ["node_modules/**", "dist/**", "reports/**", "public/**", "quality/**", "demo/**", "data/raw/**", "research/cache/**", "scripts/**", "entregables/**", "**/*.mjs", "src/platform/pillPhoto.ts"] },
   ...tseslint.configs.strictTypeChecked,
   {
     languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname } },
