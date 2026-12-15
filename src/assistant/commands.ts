@@ -61,7 +61,8 @@ function readingIn(t: string): Command | null {
       const reading = { kind: "pressure" as const, value, lower };
       return validReading(reading) ? { kind: "reading", reading } : null;
     }
-    const short = /\b(\d{2})\s*(?:con|sobre|\/|y)\s*(\d)\b/.exec(t);
+    // "12 8", "13 con 8": the tens of both numbers
+    const short = /\b(\d{2})(?:\s*(?:con|sobre|over|\/|-|y)\s*|\s+)(\d)\b/.exec(t);
     if (short) {
       const reading = { kind: "pressure" as const, value: Number(short[1]) * 10, lower: Number(short[2]) * 10 };
       return validReading(reading) ? { kind: "reading", reading } : null;

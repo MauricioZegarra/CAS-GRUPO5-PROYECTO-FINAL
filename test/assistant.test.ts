@@ -177,3 +177,104 @@ test("TC-329 amounts and hours stay in one line and the point of \"a. m.\" is no
   assert.equal(neat("Losartán 50 mg a las 8:00 a. m.."), "Losartán 50\u00A0mg a las 8:00\u00A0a.\u00A0m.");
   assert.equal(neat("850 mgs, 12 % y 8:00 PM"), "850 mgs, 12\u00A0% y 8:00\u00A0PM");
 });
+
+test("TC-330 every question about the own data is answered with that data, before and after having it", () => {
+  const { session, talk, time } = open();
+  const says = (text: string) => neat(talk(text).text).replaceAll("\u00A0", " ");
+  const before: [string, string][] = [
+    ["¿qué me toca ahora?", "Te toca Losartán 50 mg, 1 tableta, a las 8:00 p. m."],
+    ["¿qué tomo hoy?", "Hoy tienes 2 dosis: Losartán 50 mg a las 8:00 p. m.; Metformina 850 mg a las 8:00 p. m."],
+    ["¿cómo voy?", texts("es").medi.say.noProgress], ["¿cuántas pastillas me quedan?", "Tienes Losartán 50 mg para 10 días."], ["¿cuántas pastillas de metformina me quedan?", texts("es").medi.say.noStock],
+    ["¿ya tomé la metformina?", "Hoy no hay ninguna dosis de Metformina 850 mg anotada."], ["¿ya tomé mis pastillas hoy?", "Hoy llevas 0 de 2 tomadas."], ["¿cuánto fue mi última presión?", texts("es").medi.say.noReading],
+  ];
+  for (const [question, answer] of before) assert.equal(says(question), answer, question);
+  time.now = at(18, 20, 5);
+  session.tick();
+  assert.equal(says("¿qué me toca ahora?"), "Te toca Losartán 50 mg, 1 tableta, ahora.");
+  session.log(session.state().data.doses.find((d) => d.medicationId === "a")!.id, "taken");
+  session.addReading({ kind: "pressure", value: 130, lower: 85 });
+  session.addReading({ kind: "weight", value: 70 });
+  session.addVisit({ at: at(20, 15), doctor: "Doctor Pérez", place: "", questions: [] });
+  time.now = at(18, 22);
+  session.tick();
+  const after: [string, string][] = [
+    ["¿ya tomé el losartán?", "Sí. Anotaste Losartán 50 mg a las 8:05 p. m."], ["¿ya tomé mis pastillas hoy?", "Hoy llevas 1 de 2 tomadas."], ["¿cómo voy?", texts("es").medi.say.progress(50)],
+  ];
+  for (const [question, answer] of after) assert.equal(says(question), answer, question);
+  assert.match(says("¿cuándo es mi próxima cita?"), /Doctor Pérez.*20 de noviembre a las 3:00 p. m./);
+  assert.match(says("¿cuánto fue mi última medida?"), /70|130/);
+});
+
+test("TC-331 what Medi cannot know is said, never invented", () => {
+  const say = texts("es").medi.say, { talk } = open();
+  assert.equal(talk("¿puedo tomar chocolate?").text, say.canTakeUnknown);
+  assert.equal(talk("¿puedo tomar paracetamol?").text, say.canTakeNone("paracetamol"));
+  assert.equal(talk("¿para qué sirve el losartán?").text, say.about("losartán"));
+  assert.equal(talk("ayuda").text, say.help);
+  assert.equal(talk("gracias").text, say.thanks);
+  const empty = open([]);
+  assert.deepEqual([empty.talk("ya la tomé").text, empty.talk("¿qué tomo hoy?").text], [say.noMeds, texts("es").today.none]);
+  const late = open(MEDS, at(18, 10));
+  for (const d of late.session.state().data.doses.slice(0, 1)) assert.ok(late.talk("ya tomé el losartán").change, d.id);
+  const wrong = talk("recuérdame tomar amoxicilina 500 mg cada 8 horas por 900 días");
+  assert.equal(wrong.change, undefined, "a treatment out of the limits is not offered");
+});
+
+test("TC-332 pressure said in a few words, and one that is not possible", () => {
+  const pressure = (text: string) => { const c = hear(text); return c.kind === "reading" ? [c.reading.value, c.reading.lower] : c.kind; };
+  for (const said of ["mi presión es 12 8", "mi presión fue 12 con 8", "presión doce ocho", "mi presión está en 12/8", "my blood pressure is 12 over 8"]) assert.deepEqual(pressure(said), [120, 80], said);
+  assert.deepEqual(pressure("mi presión es 130 85"), [130, 85]);
+  assert.deepEqual(pressure("mi presión es 13 con 85"), [130, 85]);
+  for (const said of ["mi presión es 80 con 130", "mi presión es 45 con 3"]) assert.notDeepEqual(pressure(said).slice(0, 1), [80], said);
+  assert.equal(pressure("mi presión es 130"), "ask");
+});
+
+test("TC-333 days and hours in every usual way of saying them", () => {
+  const clock = (text: string) => clocksIn(text).map(clockText);
+  const cases: [string, string[]][] = [["a las 9 menos cuarto", ["08:45"]], ["a las 10 menos 5", ["09:55"]], ["a las 8 y cuarto", ["08:15"]], ["a medianoche", ["00:00"]], ["at midnight", ["00:00"]], ["at noon", ["12:00"]], ["a la una", ["13:00"]], ["a las 25", []], ["a las 8:75", []]];
+  for (const [said, hours] of cases) assert.deepEqual(clock(said), hours, said);
+  assert.deepEqual(weekdaysIn("de lunes a viernes"), [1, 2, 3, 4, 5]);
+  assert.deepEqual(weekdaysIn("de viernes a domingo"), [0, 5, 6]);
+  assert.deepEqual(weekdaysIn("los fines de semana"), [0, 6]);
+  const day = (text: string) => dayIn(text, NOW)?.getDate();
+  assert.deepEqual(["en 3 dias", "en una semana", "dentro de 2 semanas", "hoy", "el miercoles"].map(day), [21, 25, 2, 18, 25], "Wednesday said on a Wednesday is the next one");
+  assert.deepEqual(momentIn("el 31 de febrero a las 8", NOW), { at: null, missing: "day" });
+  assert.deepEqual(momentIn("en 2 horas", NOW), { at: at(18, 12) });
+  assert.deepEqual(momentIn("en una hora", NOW), { at: at(18, 11) });
+  assert.deepEqual(momentIn("en 45 minutos", NOW), { at: at(18, 10, 45) });
+  assert.deepEqual(momentIn("a las 9", NOW), { at: at(18, 21) }, "the next time that the clock shows it");
+  assert.deepEqual(momentIn("a las 7 am", NOW), { at: at(19, 7) });
+  assert.deepEqual(momentIn("a las 3 manana", NOW), { at: at(19, 15) }, "tomorrow, not the dawn");
+  assert.deepEqual(momentIn("manana a las 3 de la manana", NOW), { at: at(19, 3) });
+});
+
+test("TC-334 Medi asks for each missing piece and joins every kind of answer", () => {
+  const { session } = open();
+  const after = (first: string, ...rest: string[]) => {
+    let command = hear(first);
+    for (const answer of rest) { assert.equal(command.kind, "ask", `${first}: ${answer}`); command = complete(command, answer, MEDS, NOW); }
+    return command;
+  };
+  const visit = after("tengo cita con el cardiólogo", "el viernes", "a las 3");
+  assert.deepEqual([visit.kind, visit.kind === "visit" && visit.at], ["visit", at(20, 15)]);
+  const noDay = after("tengo cita a las 3", "mañana");
+  assert.deepEqual(noDay.kind === "visit" && noDay.at, at(19, 15));
+  const pressure = after("mi presión es 130", "85");
+  assert.deepEqual(pressure.kind === "reading" && pressure.reading, { kind: "pressure", value: 130, lower: 85 });
+  const medicine = after("recuérdame tomar amoxicilina 500 mg", "8");
+  assert.deepEqual(medicine.kind === "addMedicine" && medicine.draft.times, ["08:00"]);
+  const note = reply(hear("recuérdame caminar todos los días a las 6 de la tarde"), session.state(), MEDS);
+  assert.ok(note.change?.do === "note" && note.change.daily);
+  const unnamed = reply(hear("tengo cita el viernes a las 3"), session.state(), MEDS);
+  assert.match(unnamed.text, new RegExp(texts("es").visits.noName));
+});
+
+test("TC-335 feelings: the level that was said, several symptoms, and a headache is not counted twice", () => {
+  const feeling = (text: string) => { const c = hear(text); return c.kind === "feeling" ? [c.feeling.level, ...c.feeling.symptoms] : c.kind; };
+  assert.deepEqual(feeling("me siento muy bien"), [5]);
+  assert.deepEqual(feeling("me siento más o menos"), [3]);
+  assert.deepEqual(feeling("estoy muy mal"), [1]);
+  assert.deepEqual(feeling("me duele la cabeza y tengo náuseas"), [2, "headache", "nausea"]);
+  assert.deepEqual(feeling("me duele la rodilla"), [2, "pain"]);
+  assert.deepEqual(guess(""), []);
+});

@@ -611,6 +611,64 @@
    ],
    "corregidoEn": "2.0.0",
    "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-42",
+   "severidad": "Alta",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Revisión del paquete de Android",
+   "causa": "Configuración",
+   "hallazgo": "Dos complementos de audio quitaban el permiso de micrófono del paquete final: Medi no habría podido escuchar en un teléfono",
+   "correccion": "Permiso declarado en la configuración y comprobación automática de los permisos del paquete (flujo Android)",
+   "verificadoPor": [
+    "E2E-59"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-43",
+   "severidad": "Media",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Cobertura de ramas",
+   "causa": "Requisito",
+   "hallazgo": "Medi no entendía la presión dicha de corrido, «mi presión es 12 8»",
+   "correccion": "Acepta las decenas separadas por un espacio",
+   "verificadoPor": [
+    "TC-332"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-44",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Cobertura de ramas",
+   "causa": "Requisito",
+   "hallazgo": "«Cita a las 3 mañana» se entendía como las 3 de la madrugada",
+   "correccion": "«Mañana» solo es parte del día después de «de la», «en la» o «por la»",
+   "verificadoPor": [
+    "TC-333",
+    "TC-334"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-45",
+   "severidad": "Alta",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Siembra de errores",
+   "causa": "Pruebas",
+   "hallazgo": "La puerta dejó pasar 2 de 24 fallos sembrados: los dos hacían lenta la app menos de los 2 s de la meta y no producían el daño que describían",
+   "correccion": "Los dos fallos se reformularon para producir el daño descrito y la puerta los rechaza",
+   "verificadoPor": [
+    "E2E-52",
+    "E2E-53"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
   }
  ]
 }

@@ -76,7 +76,8 @@ export function digits(text: string): string {
 
 export interface Clock { hour: number; minute: number; /** The part of the day was said, so it cannot be another one. */ sure: boolean }
 
-const PART = "(?:\\s*(?:de|en|por|in|at)?\\s*(?:la|the)?\\s*(manana|madrugada|tarde|noche|mediodia|morning|afternoon|evening|night|a\\.? ?m\\b|p\\.? ?m\\b))?";
+// "a las 3 mañana" is tomorrow at 3 and "a las 3 de la mañana" is the dawn: the word alone is never the part of the day.
+const PART = "(?:\\s*(?:de|en|por|in|at)?\\s*(?:la|the)?\\s*((?<=\\b(?:de|en|por) la )manana|madrugada|tarde|noche|mediodia|morning|afternoon|evening|night|a\\.? ?m\\b|p\\.? ?m\\b))?";
 const CLOCK = new RegExp(`\\b(?:a las?|las|la|at|desde las?|para las?|y las?|y a las?|and)\\s+(\\d{1,2}|una|one)(?:(?::|\\s+y\\s+|\\s+con\\s+|\\s+)(\\d{2}|media|cuarto|half|quarter|5|10)(?!\\s*(?:mg|ml|dias|days|horas|hours|veces|times)))?(\\s+menos\\s+(?:cuarto|\\d{1,2}))?${PART}`, "g");
 
 const minutesOf = (said: string | undefined): number => (said === undefined ? 0 : said === "media" || said === "half" ? 30 : said === "cuarto" || said === "quarter" ? 15 : Number(said));

@@ -39,6 +39,7 @@ jobs:
           "$AAPT" dump badging "$APK" | grep -E "package:|sdkVersion|targetSdkVersion|uses-permission" | tee permisos.txt
           node scripts/check-permissions.mjs permisos.txt
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: medifacil-android
           path: |

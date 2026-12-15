@@ -101,7 +101,7 @@
   "capa": "Pantallas",
   "archivo": "src/application/session.ts",
   "busca": "    log(doseId: string, status: \"taken\" | \"skipped\", confirmed = false): LogResult {\n",
-  "cambia": "    log(doseId: string, status: \"taken\" | \"skipped\", confirmed = false): LogResult {\n      for (let i = 0; i < 4e9; i++);\n"
+  "cambia": "    log(doseId: string, status: \"taken\" | \"skipped\", confirmed = false): LogResult {\n      for (let i = 0; i < 12e9; i++);\n"
  },
  {
   "id": "S-14",
@@ -135,7 +135,7 @@
   "capa": "Dominio",
   "archivo": "src/domain/tracking.ts",
   "busca": "d.time.getTime() >= from && d.time.getTime() < to",
-  "cambia": "d.time.getTime() >= from && d.time.getTime() < to && d.time.toDateString() === day.toDateString() && Intl.DateTimeFormat(\"es\").format(d.time) !== \"\"",
+  "cambia": "new Intl.DateTimeFormat(\"es\").format(d.time) !== \"\" && d.time.getTime() >= from && d.time.getTime() < to",
   "soloV2": true
  },
  {
