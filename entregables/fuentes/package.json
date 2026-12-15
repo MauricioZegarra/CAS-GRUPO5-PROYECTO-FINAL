@@ -1,0 +1,9 @@
+{
+  "name": "medifacil-entregables",
+  "private": true,
+  "type": "module",
+  "description": "Herramientas para generar las diapositivas",
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}
