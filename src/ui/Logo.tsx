@@ -1,15 +1,23 @@
 import React from "react";
-import { View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { Cavity } from "./Blister.tsx";
+import type { Scale } from "./settings.tsx";
+import { useStyles } from "./settings.tsx";
+import type { Palette } from "./theme.ts";
+import { FONT } from "./theme.ts";
 
-/** MediFácil mark: a two-colour capsule on a teal tile. Drawn with views, so it is sharp at any size. */
-export function Logo({ size }: { size: number }) {
-  const half = { width: size * 0.31, height: size * 0.28 };
+/** The capsule in its cavity, and the name. */
+export function Wordmark() {
+  const s = useStyles(makeStyles);
   return (
-    <View style={{ width: size, height: size, borderRadius: size * 0.26, backgroundColor: "#1F7C78", alignItems: "center", justifyContent: "center" }}>
-      <View style={{ flexDirection: "row", borderRadius: size * 0.14, overflow: "hidden", transform: [{ rotate: "-45deg" }] }}>
-        <View style={[half, { backgroundColor: "#FFFFFF" }]} />
-        <View style={[half, { backgroundColor: "#E8913F" }]} />
-      </View>
+    <View style={s.mark}>
+      <Cavity status="pending" size={44} />
+      <Text style={s.name}>MediFácil</Text>
     </View>
   );
 }
+
+const makeStyles = (c: Palette, f: Scale) => StyleSheet.create({
+  mark: { flexDirection: "row", alignItems: "center", gap: 8 },
+  name: { fontFamily: FONT.heavy, fontSize: f(24), color: c.ink },
+});

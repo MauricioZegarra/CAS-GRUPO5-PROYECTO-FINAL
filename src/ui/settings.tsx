@@ -1,39 +1,49 @@
-// Language and day/night mode shared by every screen (RF-09, RF-10)
-import React, { createContext, useContext, useMemo } from "react";
-import type { Preferences, ThemeName } from "../domain/preferences.ts";
-import type { Lang, Texts } from "../i18n/texts.ts";
+// Session, language, colours and text size shared by every screen (RF-09, RF-10)
+import React, { createContext, useContext, useMemo, useSyncExternalStore } from "react";
+import type { Session, SessionState } from "../application/session.ts";
+import { localizeMedications } from "../data/sampleData.ts";
+import type { Medication } from "../domain/medication.ts";
+import type { Texts } from "../i18n/texts.ts";
 import { texts } from "../i18n/texts.ts";
 import type { Palette } from "./theme.ts";
 import { palettes } from "./theme.ts";
 
-export interface Settings {
-  lang: Lang;
-  theme: ThemeName;
+/** Converts a design size into the size chosen by the user (normal or large text). */
+export type Scale = (size: number) => number;
+
+interface Ui {
+  session: Session;
+  state: SessionState;
+  /** Medicines with names and units in the language of the screen. */
+  medications: Medication[];
   t: Texts;
   colors: Palette;
-  change: (part: Partial<Preferences>) => void;
+  scale: Scale;
 }
 
-const SettingsContext = createContext<Settings | null>(null);
+const UiContext = createContext<Ui | null>(null);
 
-export function SettingsProvider({ preferences, onChange, children }: {
-  preferences: Preferences; onChange: Settings["change"]; children: React.ReactNode;
-}) {
-  const { lang, theme } = preferences;
+const normal: Scale = (size) => size;
+const large: Scale = (size) => Math.round(size * 1.22);
+
+export function UiProvider({ session, children }: { session: Session; children: React.ReactNode }) {
+  const state = useSyncExternalStore(session.subscribe, session.state, session.state);
+  const { lang, theme, largeText } = state.preferences;
+  const medications = useMemo(() => localizeMedications(state.data.medications, lang), [state.data.medications, lang]);
   const value = useMemo(
-    () => ({ lang, theme, t: texts(lang), colors: palettes[theme], change: onChange }),
-    [lang, theme, onChange]);
-  return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
+    () => ({ session, state, medications, t: texts(lang), colors: palettes[theme], scale: largeText ? large : normal }),
+    [session, state, medications, lang, theme, largeText]);
+  return <UiContext.Provider value={value}>{children}</UiContext.Provider>;
 }
 
-export function useSettings(): Settings {
-  const value = useContext(SettingsContext);
-  if (!value) throw new Error("SettingsProvider is missing");
+export function useUi(): Ui {
+  const value = useContext(UiContext);
+  if (!value) throw new Error("UiProvider is missing");
   return value;
 }
 
-/** Styles that follow the active palette. `make` must be defined outside the component. */
-export function useStyles<T>(make: (c: Palette) => T): T {
-  const { colors } = useSettings();
-  return useMemo(() => make(colors), [make, colors]);
+/** Styles that follow the active colours and text size. `make` must be defined outside the component. */
+export function useStyles<T>(make: (c: Palette, f: Scale) => T): T {
+  const { colors, scale } = useUi();
+  return useMemo(() => make(colors, scale), [make, colors, scale]);
 }

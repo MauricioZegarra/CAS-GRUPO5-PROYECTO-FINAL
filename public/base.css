@@ -1,0 +1,10 @@
+html, body { height: 100%; margin: 0; background: #edf0f6; }
+body { overflow: hidden; -webkit-text-size-adjust: 100%; }
+#root { display: flex; height: 100%; flex: 1; }
+
+/* Keyboard focus: always visible, on any colour. */
+:focus-visible { outline: 3px solid #2f4bdb !important; outline-offset: 2px; box-shadow: 0 0 0 2px #ffffff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

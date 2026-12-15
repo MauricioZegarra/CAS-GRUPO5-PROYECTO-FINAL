@@ -1,214 +1,177 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
+// Composition of the app: real device services go into the session, and the session into the screens.
+import React, { useEffect, useRef, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { useFonts } from "expo-font";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import type { Medication } from "./src/domain/medication.ts";
-import type { Dose } from "./src/domain/scheduler.ts";
-import { buildSchedule } from "./src/domain/scheduler.ts";
-import { logDoseById, snoozeDoseById, undoDoseById } from "./src/domain/tracking.ts";
-import type { Preferences } from "./src/domain/preferences.ts";
-import { parsePreferences } from "./src/domain/preferences.ts";
-import type { AppData } from "./src/storage/types.ts";
-import { buildSampleData, localizeMedications } from "./src/data/sampleData.ts";
-// Platform files: Metro picks repository.web.ts / notifications.web.ts in the browser.
+import { createSession } from "./src/application/session.ts";
+// Platform files: Metro picks the .web.ts version in the browser.
+import { reminders } from "./src/notifications";
 import { repository } from "./src/storage/repository";
-import { rescheduleReminders, setupNotifications } from "./src/notifications";
-import type { LastAction } from "./src/ui/TodayScreen.tsx";
-import { TodayScreen } from "./src/ui/TodayScreen.tsx";
-import { AddScreen } from "./src/ui/AddScreen.tsx";
-import type { ShareResult } from "./src/ui/HistoryScreen.tsx";
-import { HistoryScreen } from "./src/ui/HistoryScreen.tsx";
-import { Header } from "./src/ui/Header.tsx";
+import { Button, Notice } from "./src/ui/components.tsx";
+import type { IconName } from "./src/ui/icons.tsx";
 import { Icon } from "./src/ui/icons.tsx";
 import { IntroScreen } from "./src/ui/IntroScreen.tsx";
-import { SplashScreen } from "./src/ui/SplashScreen.tsx";
-import { SettingsProvider, useSettings, useStyles } from "./src/ui/settings.tsx";
+import { Wordmark } from "./src/ui/Logo.tsx";
+import { MedicineForm } from "./src/ui/MedicineForm.tsx";
+import { MedicinesScreen } from "./src/ui/MedicinesScreen.tsx";
+import { ProgressScreen } from "./src/ui/ProgressScreen.tsx";
+import type { Scale } from "./src/ui/settings.tsx";
+import { UiProvider, useStyles, useUi } from "./src/ui/settings.tsx";
+import { SettingsScreen } from "./src/ui/SettingsScreen.tsx";
 import type { Palette } from "./src/ui/theme.ts";
-import { palettes } from "./src/ui/theme.ts";
+import { FONT, WIDE } from "./src/ui/theme.ts";
+import { TodayScreen } from "./src/ui/TodayScreen.tsx";
 
-type Tab = "today" | "add" | "history";
-const TABS: Tab[] = ["today", "add", "history"];
+const TABS = ["today", "medicines", "progress", "settings"] as const satisfies readonly IconName[];
+type Tab = (typeof TABS)[number];
+/** Form open over the current section: a new medicine or the id of the one being edited. */
+type Form = { editing: string | null } | null;
 
-/** Seconds the UNDO option stays on screen after logging a dose (RF-07). */
-const UNDO_SECONDS = 10;
+const REFRESH_MS = 30_000;
 
-/** Opens the system share sheet; in a browser without it, copies the report to the clipboard (RF-08). */
-async function shareText(text: string): Promise<ShareResult> {
-  try {
-    await Share.share({ title: "MediFácil", message: text });
-    return "shared";
-  } catch {
-    try {
-      await globalThis.navigator?.clipboard?.writeText(text);
-      return "copied";
-    } catch {
-      return "manual";
-    }
-  }
-}
+const session = createSession({
+  repository, reminders, clock: () => new Date(), locale: Intl.DateTimeFormat().resolvedOptions().locale,
+});
 
-const deviceLocale = () => Intl.DateTimeFormat().resolvedOptions().locale;
-
-/** Start of the app: loading screen, introduction on the first use, and then the three tabs (RF-11). */
 export default function App() {
-  const [preferences, setPreferences] = useState(() => parsePreferences(repository.loadPreferences(), deviceLocale()));
-  const [loading, setLoading] = useState(true);
-  const [firstTab, setFirstTab] = useState<Tab>("today");
-
-  useEffect(() => repository.savePreferences(JSON.stringify(preferences)), [preferences]);
-  // Screen readers and the browser need to know the language of the page.
-  useEffect(() => { if (globalThis.document) globalThis.document.documentElement.lang = preferences.lang; }, [preferences.lang]);
-  const change = useCallback((part: Partial<Preferences>) => setPreferences((p) => ({ ...p, ...part })), []);
-  const leaveIntro = (tab: Tab) => {
-    setFirstTab(tab);
-    change({ introSeen: true });
-  };
+  const [loaded, failed] = useFonts({
+    [FONT.regular]: require("./assets/fonts/AtkinsonHyperlegibleNext-Regular.ttf"),
+    [FONT.semibold]: require("./assets/fonts/AtkinsonHyperlegibleNext-SemiBold.ttf"),
+    [FONT.heavy]: require("./assets/fonts/AtkinsonHyperlegibleNext-ExtraBold.ttf"),
+  });
+  useEffect(() => {
+    void session.start();
+    const timer = setInterval(session.tick, REFRESH_MS);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <SafeAreaProvider>
-      <SettingsProvider preferences={preferences} onChange={change}>
-        <SafeAreaView style={{ flex: 1, backgroundColor: palettes[preferences.theme].header }} edges={["top", "bottom"]}>
-          <StatusBar style="light" />
-          {loading && <SplashScreen onDone={() => setLoading(false)} />}
-          {!loading && !preferences.introSeen && <IntroScreen onAdd={() => leaveIntro("add")} onExplore={() => leaveIntro("today")} />}
-          {!loading && preferences.introSeen && <Main firstTab={firstTab} />}
-        </SafeAreaView>
-      </SettingsProvider>
+      <UiProvider session={session}>
+        {/* Without the font the app still opens, with the font of the system. */}
+        {loaded || failed ? <Shell /> : null}
+      </UiProvider>
     </SafeAreaProvider>
   );
 }
 
-function Main({ firstTab }: { firstTab: Tab }) {
-  const { lang, change } = useSettings();
-  const styles = useStyles(makeStyles);
-  const [data, setData] = useState<AppData>(() => repository.load());
-  const [tab, setTab] = useState<Tab>(firstTab);
-  const [now, setNow] = useState(() => new Date());
-  const [lastAction, setLastAction] = useState<LastAction | undefined>();
-  const medications = useMemo(() => localizeMedications(data.medications, lang), [data.medications, lang]);
+function Shell() {
+  const { state: { preferences: p, data }, t } = useUi();
+  const s = useStyles(makeStyles);
+  const wide = useWindowDimensions().width >= WIDE;
+  const [tab, setTab] = useState<Tab>("today");
+  const [form, setForm] = useState<Form>(null);
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
-  // Refresh "now" every 30 s so a dose turns from pending to missed on screen.
+  // Screen readers and the browser need the language of the page and the title of the section.
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 30_000);
-    return () => clearInterval(timer);
-  }, []);
+    if (!globalThis.document) return;
+    document.documentElement.lang = p.lang;
+    document.documentElement.style.colorScheme = p.theme;
+    document.title = `${t.tabs[tab]} - MediFácil`;
+  }, [p.lang, p.theme, tab, t]);
 
-  // The UNDO banner disappears by itself.
-  useEffect(() => {
-    if (!lastAction) return;
-    const timer = setTimeout(() => setLastAction(undefined), UNDO_SECONDS * 1000);
-    return () => clearTimeout(timer);
-  }, [lastAction]);
-
-  // At start and when the language changes, so pending reminders also change language.
-  useEffect(() => {
-    setupNotifications(lang).then((ok) => { if (ok) rescheduleReminders(medications, data.doses, new Date(), lang); });
-    // later changes of the data are handled by `update`
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang]);
-
-  const update = (next: AppData) => {
-    setData(next);
-    rescheduleReminders(localizeMedications(next.medications, lang), next.doses, new Date(), lang);
-  };
-
-  /** Saves the changed dose and refreshes the screen and the reminders. */
-  const applyDoseChange = (doses: Dose[], id: string) => {
-    const changed = doses.find((d) => d.id === id);
-    if (changed) repository.updateDose(changed);
-    update({ ...data, doses });
-  };
-
-  const addMedication = (med: Medication) => {
-    const doses = buildSchedule(med, new Date());
-    repository.addMedication(med, doses);
-    update({ medications: [...data.medications, med], doses: [...data.doses, ...doses] });
-    goTo("today");
-  };
-
-  /** Fills the database with demo medicines; names already saved are not added again. */
-  const loadSamples = () => {
-    const sample = buildSampleData(new Date(), data.medications.map((m) => m.name));
-    for (const med of sample.medications) {
-      repository.addMedication(med, sample.doses.filter((d) => d.medicationId === med.id));
-    }
-    update({ medications: [...data.medications, ...sample.medications], doses: [...data.doses, ...sample.doses] });
-    setTab("today");
-  };
-
-  const logDose = (doseId: string, status: "taken" | "skipped") => {
-    applyDoseChange(logDoseById(data.doses, doseId, status), doseId);
-    setLastAction({ doseId, status });
-  };
-
-  const snooze = (doseId: string) => {
-    applyDoseChange(snoozeDoseById(data.doses, doseId, new Date()), doseId);
-    setLastAction(undefined);
-  };
-
-  const undo = (doseId: string) => {
-    applyDoseChange(undoDoseById(data.doses, doseId), doseId);
-    setLastAction(undefined);
-  };
-
-  const removeMedication = (id: string) => {
-    repository.removeMedication(id);
-    update({
-      medications: data.medications.filter((m) => m.id !== id),
-      doses: data.doses.filter((d) => d.medicationId !== id),
-    });
-  };
-
-  const goTo = (next: Tab) => {
-    setLastAction(undefined);
+  const go = (next: Tab, nextForm: Form = null) => {
     setTab(next);
+    setForm(nextForm);
+    scroll.current?.scrollTo({ y: 0, animated: false });
   };
+  const leaveIntro = (nextForm: Form) => {
+    go(nextForm ? "medicines" : "today", nextForm);
+    session.setPreferences({ introSeen: true });
+  };
+  const add = () => go("medicines", { editing: null });
 
+  const nav = (
+    <View role="navigation" aria-label={t.navigation} style={wide ? s.rail : s.bar} testID="tab-bar">
+      {wide && <View style={s.brand}><Wordmark /></View>}
+      {TABS.map((name) => <NavItem key={name} name={name} active={tab === name} wide={wide} onPress={() => go(name)} />)}
+    </View>
+  );
   return (
-    <View style={styles.root}>
-      <Header now={now} />
-      <ScrollView key={tab} style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        {tab === "today" && (
-          <TodayScreen medications={medications} doses={data.doses} now={now} lastAction={lastAction}
-            onLog={logDose} onSnooze={snooze} onUndo={undo} onAdd={() => goTo("add")} onLoadSamples={loadSamples} />
-        )}
-        {tab === "add" && <AddScreen onSave={addMedication} />}
-        {tab === "history" && (
-          <HistoryScreen medications={medications} doses={data.doses} now={now} onRemove={removeMedication}
-            onLoadSamples={loadSamples} onShowIntro={() => change({ introSeen: false })} onShare={shareText} />
-        )}
-      </ScrollView>
-      <TabBar tab={tab} onChange={goTo} />
+    <SafeAreaView style={s.app} edges={["top", "bottom"]}>
+      <StatusBar style={p.theme === "dark" ? "light" : "dark"} />
+      <View style={wide && p.introSeen ? s.wide : s.narrow}>
+        {wide && p.introSeen && nav}
+        <ScrollView ref={scroll} style={s.scroll} contentContainerStyle={[s.content, wide && s.contentWide]} keyboardShouldPersistTaps="handled">
+          <View role="main" style={s.main}>
+            {!p.introSeen ? <IntroScreen wide={wide} onAdd={() => leaveIntro({ editing: null })} onExplore={() => leaveIntro(null)} /> : (
+              <>
+                <Banners />
+                {tab === "today" && <TodayScreen wide={wide} onAdd={add} />}
+                {tab === "medicines" && !form && <MedicinesScreen onAdd={add} onEdit={(id) => go("medicines", { editing: id })} />}
+                {tab === "medicines" && form && (
+                  <MedicineForm key={form.editing ?? "new"} editing={data.medications.find((m) => m.id === form.editing)}
+                    onClose={(saved) => go(saved && form.editing === null ? "today" : "medicines")} />
+                )}
+                {tab === "progress" && <ProgressScreen wide={wide} />}
+                {tab === "settings" && <SettingsScreen />}
+              </>
+            )}
+          </View>
+        </ScrollView>
+        {!wide && p.introSeen && nav}
+      </View>
+    </SafeAreaView>
+  );
+}
+
+/** What the user must know on any section: a change that was not saved, sample data, reminders that will not sound. */
+function Banners() {
+  const { state: { saveFailed, sample, access, data }, t } = useUi();
+  const s = useStyles(makeStyles);
+  const silent = !sample && data.medications.length > 0 && (access === "unknown" || access === "denied");
+  if (!saveFailed && !sample && !silent) return null;
+  return (
+    <View style={s.banners}>
+      {saveFailed && <Notice tone="error" testID="save-failed">{t.failure}</Notice>}
+      {sample && (
+        <Notice tone="info" inline testID="sample-banner">
+          <Text style={s.bannerText}>{t.sample.banner}</Text>
+          <Button title={t.sample.clear} onPress={() => session.clear()} testID="clear-samples" />
+        </Notice>
+      )}
+      {silent && (
+        <Notice tone="info" inline testID="silent-banner">
+          <Text style={s.bannerText}>{t.access[access]}</Text>
+          {access === "unknown" && <Button title={t.access.ask} onPress={() => void session.askForReminders()} testID="banner-ask" />}
+        </Notice>
+      )}
     </View>
   );
 }
 
-function TabBar({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) => void }) {
-  const { t, colors } = useSettings();
-  const styles = useStyles(makeStyles);
+function NavItem({ name, active, wide, onPress }: { name: Tab; active: boolean; wide: boolean; onPress: () => void }) {
+  const { colors: c, t } = useUi();
+  const s = useStyles(makeStyles);
+  const color = active ? c.primary : c.muted;
   return (
-    <View style={styles.tabs} accessibilityRole="tablist" testID="tab-bar">
-      {TABS.map((key) => {
-        const active = key === tab;
-        return (
-          <Pressable key={key} accessibilityRole="tab" accessibilityState={{ selected: active }} aria-selected={active}
-            testID={`tab-${key}`} onPress={() => onChange(key)} style={[styles.tab, active && styles.tabActive]}>
-            <Icon name={key} size={22} color={active ? colors.accent : colors.muted} />
-            <Text style={[styles.tabText, active && styles.tabTextActive]}>{t.tabs[key]}</Text>
-          </Pressable>
-        );
-      })}
-    </View>
+    <Pressable onPress={onPress} role="link" aria-label={t.tabs[name]} aria-current={active ? "page" : undefined} testID={`tab-${name}`}
+      style={({ pressed }) => [wide ? s.railItem : s.barItem, active && s.active, pressed && s.pressed]}>
+      <Icon name={name} size={26} color={color} weight={active ? 2.6 : 2} />
+      <Text style={[wide ? s.railText : s.barText, { color }]}>{t.tabs[name]}</Text>
+    </Pressable>
   );
 }
 
-const makeStyles = (c: Palette) => StyleSheet.create({
-  root: { flex: 1 },
-  scroll: { flex: 1, backgroundColor: c.bg },
-  content: { padding: 16, paddingBottom: 32, flexGrow: 1 },
-  tabs: { flexDirection: "row", backgroundColor: c.card, borderTopWidth: 1, borderTopColor: c.line, padding: 8, gap: 8 },
-  tab: { flex: 1, paddingVertical: 8, borderRadius: 12, alignItems: "center", gap: 2 },
-  tabActive: { backgroundColor: c.accentSoft },
-  tabText: { fontSize: 14, fontWeight: "700", color: c.muted },
-  tabTextActive: { color: c.accent },
+const makeStyles = (c: Palette, f: Scale) => StyleSheet.create({
+  app: { flex: 1, backgroundColor: c.bg },
+  narrow: { flex: 1 },
+  wide: { flex: 1, flexDirection: "row" },
+  scroll: { flex: 1 },
+  content: { flexGrow: 1, padding: 18, paddingBottom: 40, alignItems: "center" },
+  contentWide: { paddingHorizontal: 48, paddingVertical: 36 },
+  main: { width: "100%", maxWidth: 1080, flexGrow: 1 },
+  banners: { gap: 10, marginBottom: 20 },
+  bannerText: { flexShrink: 1, fontFamily: FONT.regular, fontSize: f(17), lineHeight: f(25), color: c.ink },
+  bar: { flexDirection: "row", backgroundColor: c.surface, borderTopWidth: 1, borderTopColor: c.line, paddingHorizontal: 6, paddingVertical: 6, gap: 4 },
+  barItem: { flex: 1, minHeight: 58, alignItems: "center", justifyContent: "center", borderRadius: 12, gap: 2 },
+  barText: { fontFamily: FONT.semibold, fontSize: f(14) },
+  rail: { width: 248, backgroundColor: c.surface, borderRightWidth: 1, borderRightColor: c.line, padding: 18, gap: 6 },
+  brand: { marginBottom: 22 },
+  railItem: { minHeight: 54, flexDirection: "row", alignItems: "center", gap: 14, paddingHorizontal: 14, borderRadius: 12 },
+  railText: { fontFamily: FONT.semibold, fontSize: f(18) },
+  active: { backgroundColor: c.primarySoft },
+  pressed: { opacity: 0.7 },
 });
