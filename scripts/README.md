@@ -11,7 +11,9 @@
 | `npm run demo:defecto -- S-08` | Muestra en vivo qué prueba nota un fallo | Segundos |
 | `npm run build:web` | Compilación de producción instalable | 1 min |
 | `npm run serve` | La sirve con las cabeceras de seguridad reales | |
+| `npm run pictures` | Toma las capturas de los documentos en español e inglés | 2 min |
 | `npm run icons`, `sounds`, `video` | Generan íconos, sonidos y el video de ayuda | |
+| `node scripts/android-reminders.mjs` | Mide en un emulador cuánto tarda cada aviso, en cinco condiciones | 15 min |
 
 `check-permissions.mjs` revisa los permisos del paquete de Android en GitHub Actions.
 

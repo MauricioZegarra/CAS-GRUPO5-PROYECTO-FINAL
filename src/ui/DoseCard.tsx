@@ -1,6 +1,6 @@
 // The dose to take now, or the one chosen in the list, with everything that can be done with it (RF-04, RF-05, RF-06, RF-07, RF-13, RF-22)
 import React, { useEffect, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import type { Medication } from "../domain/medication.ts";
 import { FOLLOW_UP_MIN } from "../domain/reminders.ts";
 import type { Dose } from "../domain/scheduler.ts";
@@ -17,12 +17,12 @@ import { useStyles, useUi } from "./settings.tsx";
 import type { Palette } from "./theme.ts";
 import { FONT } from "./theme.ts";
 
-/** The hour in large digits, with the "a. m." beside it in a smaller size. */
+/** The hour in large digits, with the "a. m." beside it in a smaller size. It never breaks in two lines. */
 function Clock({ time }: { time: Date }) {
   const { t } = useUi();
   const s = useStyles(makeStyles);
   const [digits, ...half] = t.clock(time).split(" ");
-  return <Text style={s.time} testID="next-time" aria-label={t.clock(time)}>{digits}<Text style={s.half}>{` ${half.join(" ")}`}</Text></Text>;
+  return <Text style={[s.time, digits.length > 4 && s.timeLong]} testID="next-time" aria-label={t.clock(time)}>{digits}<Text style={s.half}>{`\u00a0${half.join("\u00a0")}`}</Text></Text>;
 }
 
 /** Hours and minutes to the dose, or minutes since it was due. */
@@ -52,6 +52,7 @@ export function DoseCard({ dose, med, onDone, onTaken }: { dose: Dose; med: Medi
   const { session, state, t } = useUi();
   const s = useStyles(makeStyles);
   const [asking, setAsking] = useState<"taken" | "skipped" | null>(null);
+  const { width } = useWindowDimensions();
   const { now, preferences: { lang, largeText } } = state;
   const status = viewStatus(dose, now);
   const pending = status === "pending";
@@ -70,7 +71,7 @@ export function DoseCard({ dose, med, onDone, onTaken }: { dose: Dose; med: Medi
     <Card testID="dose-panel" style={[s.dose, due && s.doseDue]}>
       <View style={s.doseTop}>
         <When dose={dose} due={due} />
-        <Pop on={dose.id}><MedicineTile med={med} size={largeText ? 104 : 128} /></Pop>
+        <Pop on={dose.id}><MedicineTile med={med} size={largeText || width < 385 ? 92 : 116} /></Pop>
       </View>
       <View>
         <Text style={s.name} testID="next-name">{neat(med.name)}</Text>
@@ -130,13 +131,14 @@ const makeStyles = (c: Palette, f: Scale) => StyleSheet.create({
   dose: { gap: 16, borderWidth: 2, borderColor: "transparent" },
   doseDue: { borderColor: c.primary },
   doseTop: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12 },
-  when: { flexGrow: 1, flexShrink: 1, flexBasis: 165 },
+  when: { flexGrow: 1, flexShrink: 1, flexBasis: 176 },
   pill: { alignSelf: "flex-start", backgroundColor: c.sunken, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 5 },
   pillDue: { backgroundColor: c.primary },
   pillText: { fontFamily: FONT.semibold, fontSize: f(16), color: c.ink },
   pillTextDue: { color: c.onPrimary },
-  time: { fontFamily: FONT.heavy, fontSize: Math.min(64, f(58)), lineHeight: 72, color: c.ink, fontVariant: ["tabular-nums"], letterSpacing: -1.5 },
-  half: { fontFamily: FONT.bold, fontSize: f(24), letterSpacing: 0 },
+  time: { fontFamily: FONT.heavy, fontSize: 58, lineHeight: 72, color: c.ink, fontVariant: ["tabular-nums"], letterSpacing: -1.5 },
+  timeLong: { fontSize: 45 },
+  half: { fontFamily: FONT.bold, fontSize: 24, letterSpacing: 0 },
   name: { fontFamily: FONT.heavy, fontSize: f(26), lineHeight: f(32), color: c.ink },
   amount: { fontFamily: FONT.semibold, fontSize: f(20), lineHeight: f(28), color: c.muted },
   actions: { flexDirection: "row", gap: 6 },

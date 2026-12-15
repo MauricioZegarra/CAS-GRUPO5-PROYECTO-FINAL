@@ -754,6 +754,20 @@
    ],
    "corregidoEn": "2.0.0",
    "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-52",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Revisión de capturas",
+   "causa": "Código",
+   "hallazgo": "En español, con letra grande o un teléfono angosto, «8:00 p. m.» se partía en dos líneas. La prueba solo miraba el inglés",
+   "correccion": "La hora no se parte y su tamaño se ajusta; la prueba la mide en español en cuatro anchos",
+   "verificadoPor": [
+    "E2E-45"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
   }
  ]
 }

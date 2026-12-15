@@ -33,6 +33,7 @@
     "research:ocr": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON research/exp-ocr.ts",
     "sounds": "node scripts/make-sounds.mjs",
     "video": "node scripts/make-video.mjs",
+    "pictures": "node scripts/make-pictures.mjs",
     "data:pills": "node --experimental-strip-types --disable-warning=ExperimentalWarning data/build-pills.mjs",
     "research:intents": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON research/train-intents.ts",
     "research:voice": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON research/exp-voice.ts",

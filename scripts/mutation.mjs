@@ -14,6 +14,8 @@ const ROOT = path.resolve(arg("root", path.join(import.meta.dirname, "..")));
 const OUT = path.resolve(arg("out", path.join(ROOT, "reports/quality/mutation.json")));
 const ONLY = arg("only", "");
 const TIMEOUT_MS = 20_000;
+/** Only read by the tests and never changed: each copy links to the original. */
+const LINKED = ["node_modules", "public", "assets", "server"];
 const ISOLATION = Number(process.versions.node.split(".")[0]) >= 24 ? "--test-isolation=none" : "--experimental-test-isolation=none";
 const NODE_ARGS = ["--experimental-strip-types", "--no-warnings", ISOLATION, "--test"];
 
@@ -53,8 +55,8 @@ try {
   const copies = Array.from({ length: Math.max(2, Math.min(12, os.cpus().length - 4)) }, (_, i) => {
     const dir = path.join(tmp, `w${i}`);
     for (const d of ["src", "test", "data"]) if (fs.existsSync(path.join(ROOT, d))) fs.cpSync(path.join(ROOT, d), path.join(dir, d), { recursive: true, filter: (f) => !/[\\/]data[\\/]raw/.test(f) });
-    for (const f of ["package.json", "tsconfig.json"]) fs.copyFileSync(path.join(ROOT, f), path.join(dir, f));
-    fs.symlinkSync(path.join(ROOT, "node_modules"), path.join(dir, "node_modules"), "junction");
+    for (const f of ["package.json", "tsconfig.json", "app.json"]) if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(dir, f));
+    for (const d of LINKED) if (fs.existsSync(path.join(ROOT, d))) fs.symlinkSync(path.join(ROOT, d), path.join(dir, d), "junction");
     return dir;
   });
 
@@ -94,7 +96,7 @@ try {
   console.table(report.byOperator);
   for (const s of report.survivors) console.log(`  not detected ${s.file}:${s.line}  ${s.from.split("\n")[0].slice(0, 90)} -> ${s.to}`);
 } finally {
-  // First the links: deleting through them would reach the real node_modules.
-  for (const d of fs.readdirSync(tmp)) fs.rmSync(path.join(tmp, d, "node_modules"), { force: true, recursive: false });
+  // First the links: deleting through them would reach the original folders.
+  for (const d of fs.readdirSync(tmp)) for (const l of LINKED) fs.rmSync(path.join(tmp, d, l), { force: true, recursive: false });
   fs.rmSync(tmp, { recursive: true, force: true });
 }

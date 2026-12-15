@@ -70,7 +70,8 @@ if (!audit) problems.push("npm audit gave no answer");
 console.log(`Known vulnerabilities: ${audit?.total ?? "unknown"}`);
 
 // Fault injection takes minutes: its result is valid only for the same code and tests, and that is checked with their hash.
-const hashOf = (...dirs) => crypto.createHash("sha256").update(dirs.flatMap(list).sort().map((f) => `${f}\n${fs.readFileSync(at(f), "utf8").replaceAll("\r", "")}`).join("\n")).digest("hex").slice(0, 16);
+const hashOf = (...dirs) => crypto.createHash("sha256").update(dirs.flatMap(list).filter((f) => !f.endsWith(".tsx")).sort().map((f) => `${f}\n${fs.readFileSync(at(f), "utf8").replaceAll("\r", "")}`).join("\n")).digest("hex").slice(0, 16);
+// Screens (.tsx) are left out: no unit test reads them, so they cannot change which defects are detected.
 const sources = hashOf("src", "test");
 const MUTATION = "quality/resultados/mutacion.json";
 const valid = () => fs.existsSync(at(MUTATION)) && json(MUTATION).fuentes === sources;

@@ -103,8 +103,15 @@ test.describe("Interaction capability: accessibility (RNF-05, WCAG 2.2 AA)", () 
       expect.soft(outside, name).toEqual([]);
     });
     await page.getByTestId("tab-today").click();
-    const time = page.getByTestId("next-time");
-    expect(await time.evaluate((e) => e.getClientRects().length && e.scrollHeight < 1.6 * parseFloat(getComputedStyle(e).lineHeight)), "the hour stays in one line").toBe(true);
+    const oneLine = () => page.getByTestId("next-time").evaluate((e) => e.scrollHeight < 1.6 * parseFloat(getComputedStyle(e).lineHeight) && e.scrollWidth <= e.clientWidth + 1);
+    expect(await oneLine(), "the hour stays in one line").toBe(true);
+    await open(page, "look");
+    await page.getByTestId("lang-es").click();
+    await page.getByTestId("tab-today").click();
+    for (const width of [320, 360, 390, 412]) {
+      await page.setViewportSize({ width, height: 800 });
+      expect(await oneLine(), `"a. m." beside the hour in Spanish, ${width} px`).toBe(true);
+    }
   });
 });
 
