@@ -210,7 +210,7 @@ ${table(["ID", "Riesgo", "Causas", "NPR inicial", "Control", "Evidencia", "NPR r
 
 // ---------------------------------------------------------------- Dashboard: one page without scripts, served with the app at /calidad/
 const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
-const DOCS = "https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/blob/feat/medifacil-2.0/docs/calidad";
+const DOCS = "https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/blob/main/docs/calidad";
 const mark = (ok, yes, no) => `<span class="mark ${ok ? "good" : "bad"}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ok ? "M3 8.5l3.2 3.2L13 5" : "M4 4l8 8M12 4l-8 8"}"/></svg>${ok ? yes : no}</span>`;
 
 /** Horizontal bars, one hue, with the value written at the end of each one. */

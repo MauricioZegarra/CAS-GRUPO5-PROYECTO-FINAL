@@ -14,9 +14,9 @@ La aplicación está en [medifacil-teal.vercel.app](https://medifacil-teal.verce
 
 ## PT-2. Revisión del cambio y protección de `main` (Mauricio, 60 minutos)
 
-1. Abrir la comparación entre `main` y `feat/medifacil-2.0` y revisar estas carpetas: `src/domain`, `src/storage`, `src/application`.
+1. Abrir la [comparación entre la versión 1.1.0 y `main`](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/compare/59d4b28...main) y revisar estas carpetas: `src/domain`, `src/storage`, `src/application`.
 2. Usar la lista: ¿hace lo que dice el requisito?, ¿qué pasa con datos vacíos o dañados?, ¿se entiende sin ayuda?, ¿hay algo que sobre?
-3. Dejar como mínimo cinco comentarios en el propio pull request, con su gravedad.
+3. Dejar como mínimo cinco comentarios en las confirmaciones de esa comparación, con su gravedad.
 4. En la configuración del repositorio, proteger `main`: exigir la comprobación **Puerta de calidad** y una aprobación.
 5. Abrir la versión 1.1.0 y la 2.0.0 con los mismos datos y comprobar que la actualización conserva todo.
 

@@ -265,7 +265,7 @@ async function deck(lang) {
   ], [
     ["Airplane mode", "It opens and saves with no internet"], ["Code of a pill: E46", "Official photo, and ask your pharmacist"], ["App closed", "The reminder is a real phone alarm"],
   ]), 0.6, 5.6);
-  box(s, [{ text: t("Instalar: paquete medifacil-android en GitHub Actions", "Install: package medifacil-android on GitHub Actions"), options: { hyperlink: { url: `${REPO}/actions/workflows/android.yml` }, color: COLOR.white } }], { x: 0.6, y: 5.85, w: 6.4, h: 0.45, fontSize: 16 });
+  box(s, [{ text: t("Instalar: descargar el APK 2.0.0", "Install: download APK 2.0.0"), options: { hyperlink: { url: `${REPO}/releases/download/v2.0.0/MediFacil-2.0.0.apk` }, color: COLOR.white } }], { x: 0.6, y: 5.85, w: 6.4, h: 0.45, fontSize: 16 });
   await phones(s, [["hoy", t("Pantalla de hoy", "Today screen")], ["pastillas", t("Buscar una pastilla", "Find a pill")]], { x: 7.35, y: 0.95, h: 5.5, gap: 0.2 });
 
   // 16. Límites

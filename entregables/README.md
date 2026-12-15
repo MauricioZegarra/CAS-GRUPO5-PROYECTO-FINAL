@@ -8,6 +8,7 @@ Documentos listos para descargar. Las cifras salen de la última ejecución de l
 | Guion | Qué dice cada integrante, al lado de su diapositiva. El inglés trae palabras sencillas, ayuda para pronunciar y su significado en español | Inglés: [Word](guion/MediFacil-Guion-EN.docx), [PDF](guion/MediFacil-Guion-EN.pdf). Español: [Word](guion/MediFacil-Guion-ES.docx), [PDF](guion/MediFacil-Guion-ES.pdf) |
 | Artículo | Formato IEEE a dos columnas | Inglés: [Word](articulo/MediFacil-IEEE-EN.docx), [PDF](articulo/MediFacil-IEEE-EN.pdf). Español: [Word](articulo/MediFacil-IEEE-ES.docx), [PDF](articulo/MediFacil-IEEE-ES.pdf) |
 | Informe completo | Formato de los informes de la escuela, en español | [Word](informe/MediFacil-Informe-UNSA.docx), [PDF](informe/MediFacil-Informe-UNSA.pdf) |
+| Aplicación para Android | Versión 2.0.0, para instalar en un teléfono | [APK](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/releases/download/v2.0.0/MediFacil-2.0.0.apk) |
 | Video | Presentación de un minuto de la web, la aplicación y su calidad | [Español](video/MediFacil-1min-ES.mp4), [inglés](video/MediFacil-1min-EN.mp4) |
 
 ## Quién responde por cada uno

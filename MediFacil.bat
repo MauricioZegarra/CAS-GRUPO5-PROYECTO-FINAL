@@ -12,7 +12,7 @@ rem El archivo esta solo: se usa, o se descarga, la copia de la carpeta del usua
 set "CASA=%USERPROFILE%\MediFacil"
 set "ZIP=%TEMP%\medifacil-%RANDOM%.zip"
 set "ORIGEN=https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/archive/refs/heads"
-for %%R in (feat/medifacil-2.0 main) do if not exist "%CASA%\scripts\menu.ps1" (
+for %%R in (main feat/medifacil-2.0) do if not exist "%CASA%\scripts\menu.ps1" (
   echo.
   echo   Descargando el proyecto en %CASA%
   if not exist "%CASA%" mkdir "%CASA%"

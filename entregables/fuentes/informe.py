@@ -379,7 +379,7 @@ T(("Entregable", "Responde", "Revisa", "Evidencia"), [
     ("Técnicas y plan de pruebas", "Daniel Chura", "Ower Lopez", "docs/calidad/05 y 12"), ("Puerta de calidad y fallos sembrados", "Ower Lopez", "Mauricio Zegarra", "quality/resultados"),
     ("Registro de defectos", "Daniel Chura", "Ower Lopez", "quality/defectos.json"), ("Riesgos para la persona", "Juan Manuel Cari", "Ower Lopez", "quality/riesgos.json"),
     ("Accesibilidad", "Daniel Chura", "Juan Manuel Cari", "docs/calidad/10"), ("Aplicación web y arquitectura", "Ower Lopez", "Mauricio Zegarra", "docs/arquitectura.md"),
-    ("Aplicación en Android y avisos", "Juan Manuel Cari", "Ower Lopez", "docs/publicacion-android.md"), ("Versión 1.1.0 y repositorio", "Mauricio Zegarra", "Ower Lopez", "Etiqueta v1.1.0"),
+    ("Aplicación en Android y avisos", "Juan Manuel Cari", "Ower Lopez", "docs/publicacion-android.md"), ("Versión 1.1.0 y repositorio", "Mauricio Zegarra", "Ower Lopez", "Confirmación 59d4b28"),
     ("Artículo", "Ower Lopez", "Mauricio Zegarra y Alejandro Phocco", "entregables/articulo"), ("Informe, diapositivas y video", "Ower Lopez", "Todo el equipo", "entregables"),
 ], (5.4, 3.4, 4.2, 4), "Trazabilidad de los entregables por integrante")
 P("Cada integrante tiene un paquete de trabajo con pasos y un formato para registrar lo que vio, con su nombre y fecha. Un paquete sin registro firmado se considera pendiente.")
@@ -390,7 +390,7 @@ T(("Paquete", "Responsable", "Qué comprueba", "Estado"), [("PT-1", "Ower", "Aud
 W.h(1, "11. Certificación, viabilidad y límites")
 W.h(2, "11.1 Camino a la certificación")
 P("**MediFácil no está certificado.** El certificado que corresponde es el de calidad del producto software ISO/IEC 25000, que emite AENOR {aenor} después de la evaluación de un laboratorio acreditado. La característica más preparada es la mantenibilidad. Hay un precedente universitario: la Universidad de Cádiz certificó su producto EvalCOMIX-FLOASS en 2024.")
-T(("Paso", "Estado"), [("Evidencia de mantenibilidad: capas, complejidad, cobertura, mutación", "Lista"), ("Registro de los cinco paquetes de trabajo", "Pendiente"), ("Versión 2.0.0 unida a main con aprobación", "Pendiente"), ("Cotización del laboratorio", "Pendiente"), ("Consulta a DIGEMID sobre si califica como dispositivo médico", "Pendiente")], (12.5, 4.5), "Pasos hacia la certificación")
+T(("Paso", "Estado"), [("Evidencia de mantenibilidad: capas, complejidad, cobertura, mutación", "Lista"), ("Registro de los cinco paquetes de trabajo", "Pendiente"), ("Versión 2.0.0 en la rama principal", "Lista"), ("Revisión de la versión 2.0.0 por otro integrante", "Pendiente"), ("Cotización del laboratorio", "Pendiente"), ("Consulta a DIGEMID sobre si califica como dispositivo médico", "Pendiente")], (12.5, 4.5), "Pasos hacia la certificación")
 W.h(2, "11.2 Viabilidad")
 P("La propuesta es que la persona no pague nunca y pague la institución que gana cuando el paciente cumple su tratamiento: una clínica, una aseguradora o una cadena de farmacias. Con **supuestos** de 57 359 soles para el primer año y 3 soles por paciente al mes, el punto de equilibrio sería de 1 594 pacientes activos. Son cifras para discutir: falta entrevistar a compradores.")
 P("Para publicar en Google Play hace falta una cuenta de desarrollador; las cuentas personales nuevas deben hacer una prueba cerrada con 12 personas durante 14 días {play}. El paquete cumple los requisitos técnicos revisados y la guía está en el repositorio.")
@@ -407,7 +407,7 @@ B([f"Un puntaje perfecto no probaba calidad: la puerta que decía 100 de 100 rec
    "La privacidad y el funcionamiento sin internet no fueron un costo: simplificaron la arquitectura y redujeron los riesgos.",
    "El siguiente avance no es técnico. Faltan personas, teléfonos reales y un químico farmacéutico."], numerada=True)
 W.h(2, "Recomendaciones")
-B(["Registrar los cinco paquetes de trabajo antes de unir la versión a la rama principal.", "Anotar horas estimadas y reales desde el próximo cambio.", "Probar con 5 a 8 personas mayores antes de agregar funciones nuevas.", "Archivar los datos y el código con un identificador permanente antes de enviar el artículo."])
+B(["Registrar los cinco paquetes de trabajo y corregir lo que encuentren.", "Anotar horas estimadas y reales desde el próximo cambio.", "Probar con 5 a 8 personas mayores antes de agregar funciones nuevas.", "Archivar los datos y el código con un identificador permanente antes de enviar el artículo."])
 
 W.h(1, "Declaración sobre el uso de inteligencia artificial")
 P("El código, las pruebas, los textos y este informe se elaboraron con ayuda de un asistente de inteligencia artificial. El equipo es responsable del contenido y debe revisarlo antes de entregarlo. Las cifras provienen de ejecuciones que se pueden repetir, no de texto generado.")
@@ -428,7 +428,7 @@ ANEXO("Anexo C. Cómo repetir las mediciones")
 P("Se necesita Node.js 22.13 o superior y unos 45 minutos de cómputo para la puerta completa.")
 T(("Qué", "Comando"), [("Instalar", "npm ci"), ("Navegador de las pruebas", "npx playwright install chromium"), ("Puerta completa", "npm run quality"), ("Puerta rápida", "npm run quality:fast"), ("Todo, con un menú (Windows)", "MediFacil.bat"), ("Mostrar que la puerta rechaza un fallo", "MediFacil.bat romper S-08"),
                        ("Documentos y tablero", "npm run quality:docs"), ("Experimentos", "npm run research:voice, research:pills, research:ocr, research:risk"), ("Abrir la aplicación", "npm run web")], (7, 10), "Comandos")
-P(f"Última medición: {Q['fecha'][:10]}, revisión {Q['commit']}, Node.js {Q['node']}. Los documentos completos de calidad están en la carpeta docs/calidad del [repositorio]({d.REPO}/tree/feat/medifacil-2.0/docs).")
+P(f"Última medición: {Q['fecha'][:10]}, revisión {Q['commit']}, Node.js {Q['node']}. Los documentos completos de calidad están en la carpeta docs/calidad del [repositorio]({d.REPO}/tree/main/docs).")
 
 W.propiedades("MediFácil: informe de proyecto final", "Calidad de Software, UNSA", "calidad de software; ISO/IEC 25010; pruebas; mutación")
 if __name__ == "__main__":

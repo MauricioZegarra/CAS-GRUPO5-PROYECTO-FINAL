@@ -2,9 +2,9 @@
 
 Recordatorio de medicinas para personas mayores. Se le puede hablar, reconoce pastillas con fotos oficiales y guarda los datos solo en el dispositivo.
 
-[Abrir la aplicación](https://medifacil-teal.vercel.app), [tablero de calidad](https://medifacil-teal.vercel.app/calidad/), [documentación](docs/README.md) y [documentos para descargar](entregables/README.md).
+[Abrir la aplicación](https://medifacil-teal.vercel.app), [tablero de calidad](https://medifacil-teal.vercel.app/calidad/), [documentación](docs/README.md) y [descargas](#descargas).
 
-[![Calidad](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/calidad.yml/badge.svg?branch=feat/medifacil-2.0)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/calidad.yml) [![Probar las pruebas](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/probar-las-pruebas.yml/badge.svg?branch=feat/medifacil-2.0)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/probar-las-pruebas.yml) [![Android](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/android.yml/badge.svg?branch=feat/medifacil-2.0)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/android.yml) [![Lanzador de Windows](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/lanzador.yml/badge.svg?branch=feat/medifacil-2.0)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/lanzador.yml) [![CodeQL](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/codeql.yml/badge.svg?branch=feat/medifacil-2.0)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/codeql.yml)
+[![Calidad](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/calidad.yml/badge.svg?branch=main)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/calidad.yml) [![Probar las pruebas](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/probar-las-pruebas.yml/badge.svg?branch=main)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/probar-las-pruebas.yml) [![Android](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/android.yml) [![Lanzador de Windows](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/lanzador.yml/badge.svg?branch=main)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/lanzador.yml) [![CodeQL](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/codeql.yml)
 
 ![Pantallas de MediFácil](docs/img/pantallas.png)
 
@@ -23,12 +23,25 @@ Proyecto final del Grupo 5, curso de Calidad de Software, Universidad Nacional d
 
 Funciona en español e inglés, de día y de noche, sin internet y sin cuenta. No diagnostica ni reemplaza al médico.
 
+## Descargas
+
+Cada enlace baja el archivo directamente, sin iniciar sesión.
+
+| Material | Inglés | Español |
+|---|---|---|
+| Diapositivas, 12 minutos | [PowerPoint](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/diapositivas/MediFacil-Expo-EN.pptx) | [PowerPoint](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/diapositivas/MediFacil-Expo-ES.pptx) |
+| Guion por integrante | [Word](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/guion/MediFacil-Guion-EN.docx), [PDF](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/guion/MediFacil-Guion-EN.pdf) | [Word](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/guion/MediFacil-Guion-ES.docx), [PDF](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/guion/MediFacil-Guion-ES.pdf) |
+| Artículo IEEE | [Word](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/articulo/MediFacil-IEEE-EN.docx), [PDF](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/articulo/MediFacil-IEEE-EN.pdf) | [Word](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/articulo/MediFacil-IEEE-ES.docx), [PDF](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/articulo/MediFacil-IEEE-ES.pdf) |
+| Informe completo | | [Word](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/informe/MediFacil-Informe-UNSA.docx), [PDF](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/informe/MediFacil-Informe-UNSA.pdf) |
+| Video, menos de un minuto | [MP4](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/video/MediFacil-1min-EN.mp4) | [MP4](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/raw/main/entregables/video/MediFacil-1min-ES.mp4) |
+| Aplicación para Android | [APK 2.0.0](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/releases/download/v2.0.0/MediFacil-2.0.0.apk) | El mismo archivo, en los dos idiomas |
+
 ## Probarla
 
 | Dónde | Cómo |
 |---|---|
-| Navegador o celular | [medifacil-teal.vercel.app](https://medifacil-teal.vercel.app); se instala desde el menú del navegador |
-| Android | Paquete `medifacil-android` de la última ejecución de [Android en Actions](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/android.yml) |
+| Celular o computadora, sin instalar | [medifacil-teal.vercel.app](https://medifacil-teal.vercel.app) o el código QR. También se instala desde el menú del navegador |
+| Android, con avisos aunque esté cerrada | [Descargar el APK](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/releases/download/v2.0.0/MediFacil-2.0.0.apk), abrirlo y aceptar la instalación desde el navegador. No está en Google Play |
 | Windows, sin instalar nada antes | Doble clic en [`MediFacil.bat`](MediFacil.bat): prepara la PC y abre un menú con todas las pruebas. También sirve si se copia solo ese archivo |
 | Otro sistema | Node 22.13 o superior y los comandos de abajo |
 
@@ -39,11 +52,23 @@ npm ci
 npm run web
 ```
 
-En la primera pantalla, **Mirar con medicinas de ejemplo** carga datos de muestra.
+<img src="docs/img/qr-aplicacion.png" width="180" alt="Código QR que abre la aplicación">
+
+En la primera pantalla, **Mirar con medicinas de ejemplo** carga datos de muestra. Los pasos para exponerla están en la [guía de demostración](docs/guia-de-demostracion.md).
 
 ## Calidad
 
 El producto se evalúa con **ISO/IEC 25010:2023**. Una versión se publica solo si cumple todas las metas: no hay promedios que escondan una parte débil.
+
+| Medida el 15 de diciembre de 2026 | Resultado |
+|---|---|
+| Requisitos aceptados | 43 de 43 |
+| Metas del modelo de calidad | 28 de 28 |
+| Pruebas unitarias y de contrato | 377 de 377 |
+| Pruebas de punta a punta, tres corridas sin reintentos | 80 de 80 en cada una |
+| Defectos inyectados en el código que las pruebas notan | 2 358 de 2 563 (92 %); la capa más baja, 87 % |
+| Fallos graves sembrados que la puerta rechaza | 24 de 24. La puerta de la versión 1.1.0, que marcaba 100 de 100, rechazaba 5 de 14 |
+| Defectos registrados | 57, todos cerrados y con su prueba |
 
 ```mermaid
 flowchart LR

@@ -18,7 +18,7 @@ De cada entregable se sabe quién responde, quién lo revisa, qué tramo expone 
 | Artículo (C4) | Ower Lopez | Mauricio Zegarra y Alejandro Phocco | [Artículo](../../entregables/articulo/) |
 | Aplicación web y arquitectura (C5) | Ower Lopez | Mauricio Zegarra | [Arquitectura](../arquitectura.md) |
 | Aplicación en Android y avisos (C5) | Juan Manuel Cari | Ower Lopez | [14](../calidad/14-pruebas-en-android.md), [guía de Android](../publicacion-android.md) |
-| Versión 1.1.0, repositorio y versiones (C5) | Mauricio Zegarra | Ower Lopez | Etiqueta `v1.1.0` e historial de Git |
+| Versión 1.1.0, repositorio y versiones (C5) | Mauricio Zegarra | Ower Lopez | [Confirmación `59d4b28`](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/commit/59d4b28) e historial de Git |
 | Informe completo | Ower Lopez | Todo el equipo | [Informe](../../entregables/informe/) |
 | Diapositivas, guion y video | Ower Lopez | Todo el equipo | [Entregables](../../entregables/README.md) |
 

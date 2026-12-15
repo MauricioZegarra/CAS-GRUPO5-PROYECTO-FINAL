@@ -13,6 +13,12 @@ El texto completo, por integrante y al lado de cada diapositiva, está en [entre
 - [ ] Tener el teléfono con el paquete de Android, o el emulador ya abierto.
 - [ ] Tener el video a mano por si falla la red o el proyector.
 
+Para mostrar un celular real en el proyector:
+
+1. Instalar el [APK](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/releases/download/v2.0.0/MediFacil-2.0.0.apk) o abrir [medifacil-teal.vercel.app](https://medifacil-teal.vercel.app).
+2. Entrar desde el celular a la reunión de Google Meet que se proyecta, y tocar **Compartir pantalla**. Silenciar el micrófono del celular para evitar el eco. Para hablarle a Medi puede hacer falta dejar de compartir el audio.
+3. Si no hay red, conectar el celular por USB y usar [scrcpy](https://github.com/Genymobile/scrcpy), que muestra su pantalla en la computadora.
+
 En una computadora, `MediFacil.bat exponer` muestra la aplicación dentro de un teléfono.
 
 ## Orden
