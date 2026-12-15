@@ -36,7 +36,17 @@ def escribir(L, carpeta):
     leer = lambda x: json.loads((d.RAIZ / f"reports/guion-{x}.json").read_text(encoding="utf8"))
     G, ES = leer(L), leer("es")
     fotos = miniaturas(d.SALIDA / f"diapositivas/MediFacil-Expo-{L.upper()}.pptx", carpeta)
-    assert len(fotos) == len(G["slides"]), "cada diapositiva necesita su texto"
+    assert len(fotos) == sum(not x.get("page") for x in G["slides"]), "cada diapositiva necesita su texto"
+    with pymupdf.open(d.SALIDA / f"articulo/MediFacil-IEEE-{L.upper()}.pdf") as articulo:
+        orden, vistas = iter(enumerate(fotos, 1)), []  # (nombre, imagen, ancho) de cada tramo
+        for x in G["slides"]:
+            if x.get("page"):
+                ruta = Path(carpeta) / f"articulo-{L}-{x['page']}.png"
+                articulo[x["page"] - 1].get_pixmap(dpi=130).save(ruta)
+                vistas.append((t(f"Artículo, página {x['page']}", f"Paper, page {x['page']}"), ruta, 3.5))
+            else:
+                i, foto = next(orden)
+                vistas.append((str(i), foto, 7.4))
     s = W.doc.sections[0]
     s.orientation, s.page_width, s.page_height = WD_ORIENT.LANDSCAPE, Cm(29.7), Cm(21)
     s.left_margin = s.right_margin = Cm(1.6)
@@ -49,53 +59,56 @@ def escribir(L, carpeta):
 
     total = sum(x["seconds"] for x in G["slides"])
     W.h(1, t("Guion de la exposición de MediFácil", "MediFácil presentation script"))
-    W.p(t(f"{len(fotos)} diapositivas, {reloj(total)} minutos, con la demostración de la web y de la aplicación. A la izquierda está la diapositiva; a la derecha, lo que se dice.",
-          f"{len(fotos)} slides, {reloj(total)} minutes, with the demo of the web system and the app. The slide is on the left. The words to say are on the right."))
+    W.p(t(f"{len(fotos)} diapositivas, {reloj(total)} minutos, con el artículo y la demostración de la web y de Android. A la izquierda está la diapositiva; a la derecha, lo que se dice.",
+          f"{len(fotos)} slides, {reloj(total)} minutes, with the paper and the demo of the web and Android. The slide is on the left. The words to say are on the right."))
     W.h(2, t("Quién habla y cuándo", "Who speaks and when"))
     turnos, inicio = {}, 0
-    for i, x in enumerate(G["slides"], 1):
+    for (i, _, _), x in zip(vistas, G["slides"]):
         turnos.setdefault(x["who"], []).append((i, inicio, x["seconds"]))
         inicio += x["seconds"]
-    W.tabla((t("Integrante", "Speaker"), t("Diapositivas (minuto en que empieza)", "Slides (start time)"), t("Tiempo total", "Total time")),
-            [(f"**{k}**", ", ".join(f"{i} ({reloj(a)})" for i, a, _ in v), reloj(sum(x[2] for x in v))) for k, v in turnos.items()], (6, 16, 4), tamano=10.5, alinear="llc")
+    W.tabla((t("Integrante", "Speaker"), t("Diapositivas (minuto en que empieza)", "Slides (start time)")),
+            [(f"**{k}**", ", ".join(f"{i} ({reloj(a)})" for i, a, _ in v)) for k, v in turnos.items()], (6, 20), tamano=10.5, alinear="ll")
     W.h(2, t("Antes de exponer", "Before the presentation"))
     W.lista(t([
         "Ensayar dos veces con reloj. Si alguien pasa su tiempo por más de 5 segundos, cortar una frase, no hablar más rápido.",
-        "Abrir la aplicación, el tablero y el repositorio en tres pestañas, y una terminal en la carpeta del proyecto.",
+        "Abrir la aplicación, el tablero y el artículo en PDF en tres pestañas, y una terminal en la carpeta del proyecto.",
         "Tener el teléfono o el emulador con la aplicación instalada y las medicinas de ejemplo.",
         "Copiar el video a la computadora, por si falla la red.",
+        "Aprender la **idea clave** de cada diapositiva. Si alguien se olvida del resto, con ella puede seguir.",
     ], [
         "Practice two times with a clock. If you are more than 5 seconds late, cut one sentence. Do not speak faster.",
-        "Open the app, the dashboard and the repository in three tabs, and a terminal in the project folder.",
+        "Open the app, the dashboard and the paper in PDF in three tabs, and a terminal in the project folder.",
         "Have the phone or the emulator ready, with the app and the sample medicines.",
         "Copy the video to the computer. You may need it if the network fails.",
+        "Learn the **key idea** of each slide. If you forget the rest, you can continue with it.",
         "Stop for one second at each period. Say the **bold sounds** in capital letters with more force: MÉ-di-sin.",
     ]))
     W.salto()
 
     inicio = 0
-    for i, (x, es, foto) in enumerate(zip(G["slides"], ES["slides"], fotos), 1):
+    for x, es, (i, foto, ancho_foto) in zip(G["slides"], ES["slides"], vistas):
         tono, fondo = COLOR[x["who"]], FONDO[x["who"]]
         tabla = W.doc.add_table(rows=1, cols=2)
         tabla.alignment, tabla.autofit = WD_TABLE_ALIGNMENT.CENTER, False
         tabla._tbl.tblPr.append(nodo("w:tblLayout", type="fixed"))
         tabla.rows[0]._tr.get_or_add_trPr().append(nodo("w:cantSplit"))
         izq, der = tabla.rows[0].cells
-        for c, ancho in ((izq, 11.2), (der, 15.2)):
+        for c, ancho in ((izq, 9.6), (der, 16.8)):
             c.width, c.vertical_alignment = Cm(ancho), WD_CELL_VERTICAL_ALIGNMENT.TOP
         izq.paragraphs[0].paragraph_format.space_after = Pt(6)
-        imagen = izq.paragraphs[0].add_run().add_picture(str(foto), width=Cm(10.7))
-        imagen._inline.docPr.set("descr", t(f"Diapositiva {i}", f"Slide {i}"))
+        imagen = izq.paragraphs[0].add_run().add_picture(str(foto), width=Cm(ancho_foto))
+        imagen._inline.docPr.set("descr", i if x.get("page") else t(f"Diapositiva {i}", f"Slide {i}"))
 
         def linea(celda, texto, **k):
             p = celda.add_paragraph()
-            p.paragraph_format.space_after, p.paragraph_format.line_spacing = Pt(k.pop("despues", 5)), k.pop("alto", 1.15)
+            p.paragraph_format.space_after, p.paragraph_format.line_spacing = Pt(k.pop("despues", 3)), k.pop("alto", 1.08)
             W.enriquecer(p, texto, **k)
             return p
-        linea(izq, f"**{t('Qué hacer', 'What to do')}.** {x['act']}", size=10)
+        linea(izq, f"**{t('Qué hacer', 'What to do')}.** {x['act']}", size=9.5)
+        linea(izq, f"**{t('Idea clave', 'Key idea')}.** {x['key']}", size=9.5)
         if L == "en":
             if x["words"]:
-                linea(izq, "**Pronunciation.** " + "; ".join(f"{a}: **{b}**" for a, b in x["words"]), size=10)
+                linea(izq, "**Pronunciation.** " + "; ".join(f"{a}: **{b}**" for a, b in x["words"]), size=9.5)
         p = der.paragraphs[0]
         p.paragraph_format.space_after = Pt(7)
         der._tc.get_or_add_tcPr().append(nodo("w:shd", val="clear", color="auto", fill=fondo))
@@ -106,12 +119,12 @@ def escribir(L, carpeta):
         W.enriquecer(p, f"**{i}. {x['who']}**", size=14, color=tono)
         W.enriquecer(p, t(f"     de {reloj(inicio)} a {reloj(inicio + x['seconds'])} ({x['seconds']} segundos)", f"     from {reloj(inicio)} to {reloj(inicio + x['seconds'])} ({x['seconds']} seconds)"), size=10)
         inicio += x["seconds"]
-        largo = len(x["say"]) > 620
+        largo = len(x["say"]) > 400
         linea(der, x["say"].replace("[", "*[").replace("]", "]*"), size=12 if largo else 13.5, alto=1.25 if largo else 1.35)
         if L == "en":
             linea(der, f"*{es['say'].replace('[', '(').replace(']', ')')}*", size=8.5 if largo else 9.5, color="4A5B66", alto=1.1)
         sep = W.doc.add_paragraph()
-        sep.paragraph_format.space_after, sep.paragraph_format.line_spacing = Pt(4), 1
+        sep.paragraph_format.space_after, sep.paragraph_format.line_spacing = Pt(0), 0.7
 
     W.salto()
     W.h(1, t("Preguntas probables", "Possible questions"))

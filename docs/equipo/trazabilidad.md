@@ -26,11 +26,11 @@ De cada entregable se sabe quién responde, quién lo revisa, qué tramo expone 
 
 | Integrante | Entregables por los que responde | Expone | Paquete de verificación |
 |---|---|---|---|
-| **Lopez Arela, Ower Frank** | Plan y modelo de calidad, puerta, aplicación web, artículo, informe y exposición | Pregunta, problema, puerta de 100, modelo, demostración web y cierre (4:20) | PT-1 |
-| **Zegarra Puma, Mauricio Eduardo** | Versión 1.1.0, repositorio, proceso y configuración | Proceso, puerta de calidad, cobertura y certificación (2:35) | PT-2 |
-| **Cari Quispe, Juan Manuel** | Aplicación en Android, avisos y riesgos | Producto, riesgos y demostración de Android (2:00) | PT-3 |
-| **Phocco Tapia, Alejandro Josue** | Requisitos y criterios de aceptación | Quejas y requisitos, niveles de prueba y límites (1:45) | PT-5 |
-| **Chura Monroy, Daniel Wilston** | Técnicas de prueba, defectos y accesibilidad | Técnicas y defectos (1:10) | PT-4 |
+| **Lopez Arela, Ower Frank** | Plan y modelo de calidad, puerta, aplicación web, artículo, informe y exposición | Pregunta, puerta de 100, modelo, demostración web, preguntas del artículo y cierre | PT-1 |
+| **Zegarra Puma, Mauricio Eduardo** | Versión 1.1.0, repositorio, proceso y configuración | Proceso, puerta de calidad, cobertura, resultados del artículo y certificación | PT-2 |
+| **Cari Quispe, Juan Manuel** | Aplicación en Android, avisos y riesgos | Producto, riesgos y demostración de Android | PT-3 |
+| **Phocco Tapia, Alejandro Josue** | Requisitos y criterios de aceptación | Quejas y requisitos, niveles de prueba y límites | PT-5 |
+| **Chura Monroy, Daniel Wilston** | Técnicas de prueba, defectos y accesibilidad | Problema, técnicas y defectos | PT-4 |
 
 ## Cómo se confirma
 

@@ -56,6 +56,7 @@ async function deck(lang) {
   const sections = { portada: t("El problema", "The problem"), quejas: t("Modelo y proceso", "Model and process"), pruebas: t("Pruebas y medición", "Tests and measurement"), web: t("Demostración", "Demonstration"), limites: t("Límites y cierre", "Limits and closing") };
   let section = "";
   const open = (id, text, master = "CONTENIDO") => {
+    while (talk[count].page) elapsed += talk[count++].seconds; // se explica en otra pantalla: no tiene diapositiva
     const item = talk[count++];
     if (item.id !== id) throw new Error(`${id}: the script expects ${item.id}`);
     if (sections[id]) { section = sections[id]; pres.addSection({ title: section }); }
@@ -318,7 +319,7 @@ async function deck(lang) {
   await pres.writeFile({ fileName: out });
   await paint(out);
   fs.mkdirSync(at("reports"), { recursive: true });
-  fs.writeFileSync(at(`reports/guion-${lang}.json`), JSON.stringify({ slides: talk.map(({ id, who, seconds, say, do: act, words }) => ({ id, who, seconds, say, act, words })), questions: questions(lang) }, null, 1));
+  fs.writeFileSync(at(`reports/guion-${lang}.json`), JSON.stringify({ slides: talk.map(({ id, page, who, seconds, say, do: act, key, words }) => ({ id, page, who, seconds, say, act, key, words })), questions: questions(lang) }, null, 1));
   console.log(path.relative(ROOT, out), count, clock(elapsed));
 }
 
