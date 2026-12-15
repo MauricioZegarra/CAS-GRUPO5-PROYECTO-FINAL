@@ -11,6 +11,7 @@ test("TC-377 the menu of Windows calls only commands that exist, and both files 
   assert.equal(menu.codePointAt(0), 0xfeff, "without this mark, PowerShell 5.1 breaks the accents");
   assert.match(bat, /^[\x00-\x7f]*$/, "the console can still be in another code page when it reads this file");
   assert.doesNotMatch(bat + menu, /Expand-Archive/, "its limit of long paths was the defect");
+  assert.match(bat, /set "PSModulePath="\r\npowershell /, "opened from PowerShell 7, PowerShell 5.1 would not find its own modules");
   const { scripts } = JSON.parse(read("package.json")) as { scripts: Record<string, string> };
   const options = menu.slice(menu.indexOf("$Opciones = @("), menu.indexOf("$EnTodo"));
   const called = [...menu.matchAll(/npm (?:run (?:-s )?)([\w:-]+)/g)].map((m) => m[1]);

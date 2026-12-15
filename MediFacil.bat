@@ -26,6 +26,8 @@ if "%~1"=="" pause
 exit /b 1
 
 :menu
+rem Abierto desde PowerShell 7, esta variable apunta a modulos que PowerShell 5.1 no puede cargar.
+set "PSModulePath="
 powershell -NoProfile -ExecutionPolicy Bypass -File "%CASA%\scripts\menu.ps1" %1 %2
 set "RESULTADO=%ERRORLEVEL%"
 if not "%RESULTADO%"=="0" if "%~1"=="" pause

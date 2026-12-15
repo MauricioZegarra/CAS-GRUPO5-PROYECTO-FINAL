@@ -241,6 +241,7 @@ function Show-Menu {
 
 # ------------------------------------------------------------------ inicio
 if ($Opcion) {
+  if ($Opcion -eq "menu") { Show-Menu; exit 0 }
   if ($Opcion -eq "lista") { $Opciones | ForEach-Object { "{0,-16} {1}" -f $_.Id, $_.Texto }; exit 0 }
   $o = $Opciones | Where-Object { $_.Id -eq $Opcion -or "$($_.N)" -eq $Opcion } | Select-Object -First 1
   if (-not $o) { Write-Mal "No existe la opción «$Opcion». Prueba: MediFacil.bat lista"; exit 2 }

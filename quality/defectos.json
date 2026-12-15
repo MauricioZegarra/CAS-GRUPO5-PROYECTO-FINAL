@@ -776,13 +776,14 @@
    "origen": "Inyección de fallos",
    "causa": "Pruebas",
    "hallazgo": "Con cobertura de más del 90 % en cada capa, las pruebas notaban solo el 61,8 % de los defectos del asistente, el 62,0 % de la imagen, el 68,5 % de los archivos, el 73,7 % del almacenamiento y el 77,2 % del catálogo",
-   "correccion": "36 pruebas de límites, escritas a partir de cada defecto no detectado; valores de referencia calculados con otro programa",
+   "correccion": "38 pruebas de límites, escritas a partir de cada defecto no detectado; valores de referencia calculados con otro programa",
    "verificadoPor": [
-    "TC-339..TC-374"
+    "TC-339..TC-376"
    ],
    "corregidoEn": "2.0.0",
    "estado": "Cerrado"
   },
-  { "id": "DEF-54", "severidad": "Media", "caracteristica": "Flexibilidad", "origen": "GitHub Actions, Windows limpio", "causa": "Configuración", "hallazgo": "MediFacil.bat, copiado solo en otra PC, no podía descomprimir el proyecto: las rutas pasaban del límite de PowerShell 5.1", "correccion": "Descarga y descompresión con curl y tar, que vienen con Windows; un flujo repite la prueba en una máquina sin Node.js ni Git", "verificadoPor": ["TC-377"], "corregidoEn": "2.0.0", "estado": "Cerrado" }
+  { "id": "DEF-54", "severidad": "Media", "caracteristica": "Flexibilidad", "origen": "GitHub Actions, Windows limpio", "causa": "Configuración", "hallazgo": "MediFacil.bat, copiado solo en otra PC, no podía descomprimir el proyecto: las rutas pasaban del límite de PowerShell 5.1", "correccion": "Descarga y descompresión con curl y tar, que vienen con Windows; un flujo repite la prueba en una máquina sin Node.js ni Git", "verificadoPor": ["TC-377"], "corregidoEn": "2.0.0", "estado": "Cerrado" },
+    { "id": "DEF-55", "severidad": "Media", "caracteristica": "Flexibilidad", "origen": "GitHub Actions, Windows limpio", "causa": "Configuración", "hallazgo": "El menú abierto desde PowerShell 7 no podía comprobar la huella de Node.js: PowerShell 5.1 recibía la ruta de módulos de la otra versión", "correccion": "El lanzador borra esa variable antes de abrir el menú", "verificadoPor": ["TC-377"], "corregidoEn": "2.0.0", "estado": "Cerrado" }
  ]
 }
