@@ -1,0 +1,436 @@
+{
+  "patients": 400,
+  "days": 90,
+  "seed": 1000000,
+  "data": "simulated",
+  "scenarios": {
+    "reference": {
+      "doses": 154690,
+      "missedRate": 0.268,
+      "methods": {
+        "cohortRate": {
+          "auc": {
+            "value": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "aucWithinPatient": {
+            "value": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "brier": {
+            "value": 0.196,
+            "low": 0.188,
+            "high": 0.206
+          },
+          "ece": 0.019
+        },
+        "lastOutcome": {
+          "auc": {
+            "value": 0.602,
+            "low": 0.593,
+            "high": 0.612
+          },
+          "aucWithinPatient": {
+            "value": 0.537,
+            "low": 0.532,
+            "high": 0.541
+          },
+          "brier": {
+            "value": 0.312,
+            "low": 0.301,
+            "high": 0.323
+          },
+          "ece": 0.3
+        },
+        "patientRate": {
+          "auc": {
+            "value": 0.704,
+            "low": 0.689,
+            "high": 0.72
+          },
+          "aucWithinPatient": {
+            "value": 0.478,
+            "low": 0.47,
+            "high": 0.484
+          },
+          "brier": {
+            "value": 0.174,
+            "low": 0.168,
+            "high": 0.181
+          },
+          "ece": 0.009
+        },
+        "fixedModel": {
+          "auc": {
+            "value": 0.727,
+            "low": 0.715,
+            "high": 0.74
+          },
+          "aucWithinPatient": {
+            "value": 0.6,
+            "low": 0.593,
+            "high": 0.607
+          },
+          "brier": {
+            "value": 0.168,
+            "low": 0.163,
+            "high": 0.174
+          },
+          "ece": 0.007
+        },
+        "onDevice": {
+          "auc": {
+            "value": 0.747,
+            "low": 0.735,
+            "high": 0.76
+          },
+          "aucWithinPatient": {
+            "value": 0.608,
+            "low": 0.6,
+            "high": 0.617
+          },
+          "brier": {
+            "value": 0.163,
+            "low": 0.158,
+            "high": 0.169
+          },
+          "ece": 0.014
+        }
+      },
+      "alert": {
+        "threshold": 0.35,
+        "flaggedShare": 0.275,
+        "precision": 0.511,
+        "recall": 0.526
+      },
+      "brierGainOfLearning": {
+        "value": 0.004749586114372789,
+        "low": 0.003955473522004066,
+        "high": 0.005551273828486275
+      }
+    },
+    "weakHabits": {
+      "doses": 154690,
+      "missedRate": 0.181,
+      "methods": {
+        "cohortRate": {
+          "auc": {
+            "value": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "aucWithinPatient": {
+            "value": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "brier": {
+            "value": 0.153,
+            "low": 0.147,
+            "high": 0.161
+          },
+          "ece": 0.072
+        },
+        "lastOutcome": {
+          "auc": {
+            "value": 0.56,
+            "low": 0.551,
+            "high": 0.568
+          },
+          "aucWithinPatient": {
+            "value": 0.507,
+            "low": 0.504,
+            "high": 0.51
+          },
+          "brier": {
+            "value": 0.26,
+            "low": 0.248,
+            "high": 0.273
+          },
+          "ece": 0.256
+        },
+        "patientRate": {
+          "auc": {
+            "value": 0.707,
+            "low": 0.691,
+            "high": 0.723
+          },
+          "aucWithinPatient": {
+            "value": 0.46,
+            "low": 0.452,
+            "high": 0.468
+          },
+          "brier": {
+            "value": 0.135,
+            "low": 0.128,
+            "high": 0.142
+          },
+          "ece": 0.005
+        },
+        "fixedModel": {
+          "auc": {
+            "value": 0.675,
+            "low": 0.658,
+            "high": 0.691
+          },
+          "aucWithinPatient": {
+            "value": 0.53,
+            "low": 0.523,
+            "high": 0.536
+          },
+          "brier": {
+            "value": 0.139,
+            "low": 0.133,
+            "high": 0.146
+          },
+          "ece": 0.032
+        },
+        "onDevice": {
+          "auc": {
+            "value": 0.704,
+            "low": 0.69,
+            "high": 0.72
+          },
+          "aucWithinPatient": {
+            "value": 0.522,
+            "low": 0.515,
+            "high": 0.529
+          },
+          "brier": {
+            "value": 0.136,
+            "low": 0.129,
+            "high": 0.143
+          },
+          "ece": 0.017
+        }
+      },
+      "alert": {
+        "threshold": 0.35,
+        "flaggedShare": 0.127,
+        "precision": 0.417,
+        "recall": 0.292
+      },
+      "brierGainOfLearning": {
+        "value": 0.0034676816944378963,
+        "low": 0.0031039025333505776,
+        "high": 0.003830527516427623
+      }
+    },
+    "strongDrift": {
+      "doses": 154690,
+      "missedRate": 0.274,
+      "methods": {
+        "cohortRate": {
+          "auc": {
+            "value": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "aucWithinPatient": {
+            "value": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "brier": {
+            "value": 0.2,
+            "low": 0.192,
+            "high": 0.209
+          },
+          "ece": 0.027
+        },
+        "lastOutcome": {
+          "auc": {
+            "value": 0.622,
+            "low": 0.614,
+            "high": 0.632
+          },
+          "aucWithinPatient": {
+            "value": 0.55,
+            "low": 0.545,
+            "high": 0.555
+          },
+          "brier": {
+            "value": 0.301,
+            "low": 0.289,
+            "high": 0.313
+          },
+          "ece": 0.292
+        },
+        "patientRate": {
+          "auc": {
+            "value": 0.716,
+            "low": 0.702,
+            "high": 0.733
+          },
+          "aucWithinPatient": {
+            "value": 0.533,
+            "low": 0.524,
+            "high": 0.541
+          },
+          "brier": {
+            "value": 0.175,
+            "low": 0.168,
+            "high": 0.182
+          },
+          "ece": 0.009
+        },
+        "fixedModel": {
+          "auc": {
+            "value": 0.755,
+            "low": 0.742,
+            "high": 0.767
+          },
+          "aucWithinPatient": {
+            "value": 0.633,
+            "low": 0.625,
+            "high": 0.642
+          },
+          "brier": {
+            "value": 0.164,
+            "low": 0.158,
+            "high": 0.17
+          },
+          "ece": 0.014
+        },
+        "onDevice": {
+          "auc": {
+            "value": 0.772,
+            "low": 0.759,
+            "high": 0.783
+          },
+          "aucWithinPatient": {
+            "value": 0.643,
+            "low": 0.634,
+            "high": 0.652
+          },
+          "brier": {
+            "value": 0.159,
+            "low": 0.154,
+            "high": 0.165
+          },
+          "ece": 0.01
+        }
+      },
+      "alert": {
+        "threshold": 0.35,
+        "flaggedShare": 0.294,
+        "precision": 0.535,
+        "recall": 0.574
+      },
+      "brierGainOfLearning": {
+        "value": 0.004461271577253817,
+        "low": 0.0037959745787668475,
+        "high": 0.005191678304587971
+      }
+    },
+    "pureChance": {
+      "doses": 154690,
+      "missedRate": 0.167,
+      "methods": {
+        "cohortRate": {
+          "auc": {
+            "value": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "aucWithinPatient": {
+            "value": 0.5,
+            "low": 0.5,
+            "high": 0.5
+          },
+          "brier": {
+            "value": 0.147,
+            "low": 0.146,
+            "high": 0.148
+          },
+          "ece": 0.086
+        },
+        "lastOutcome": {
+          "auc": {
+            "value": 0.5,
+            "low": 0.498,
+            "high": 0.503
+          },
+          "aucWithinPatient": {
+            "value": 0.497,
+            "low": 0.494,
+            "high": 0.5
+          },
+          "brier": {
+            "value": 0.278,
+            "low": 0.276,
+            "high": 0.281
+          },
+          "ece": 0.267
+        },
+        "patientRate": {
+          "auc": {
+            "value": 0.499,
+            "low": 0.496,
+            "high": 0.503
+          },
+          "aucWithinPatient": {
+            "value": 0.433,
+            "low": 0.428,
+            "high": 0.438
+          },
+          "brier": {
+            "value": 0.14,
+            "low": 0.139,
+            "high": 0.142
+          },
+          "ece": 0.023
+        },
+        "fixedModel": {
+          "auc": {
+            "value": 0.5,
+            "low": 0.497,
+            "high": 0.504
+          },
+          "aucWithinPatient": {
+            "value": 0.488,
+            "low": 0.483,
+            "high": 0.492
+          },
+          "brier": {
+            "value": 0.146,
+            "low": 0.145,
+            "high": 0.147
+          },
+          "ece": 0.058
+        },
+        "onDevice": {
+          "auc": {
+            "value": 0.499,
+            "low": 0.495,
+            "high": 0.502
+          },
+          "aucWithinPatient": {
+            "value": 0.476,
+            "low": 0.471,
+            "high": 0.481
+          },
+          "brier": {
+            "value": 0.144,
+            "low": 0.142,
+            "high": 0.145
+          },
+          "ece": 0.047
+        }
+      },
+      "alert": {
+        "threshold": 0.35,
+        "flaggedShare": 0.021,
+        "precision": 0.166,
+        "recall": 0.021
+      },
+      "brierGainOfLearning": {
+        "value": 0.002245570196566543,
+        "low": 0.002059572294234202,
+        "high": 0.0024211977856629374
+      }
+    }
+  }
+}
