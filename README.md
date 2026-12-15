@@ -49,6 +49,8 @@ flowchart LR
   B --> C["Causa: un promedio<br/>que medía una<br/>sola carpeta"]
   C --> D["Puerta nueva<br/><b>rechaza 22 de 24</b>"]
   D --> E["Dos puntos ciegos<br/>corregidos<br/><b>24 de 24</b>"]
+  E ~~~ Z[" "]
+  style Z fill:none,stroke:none
 ```
 
 <img src="entregables/fuentes/figuras/es-versiones.png" width="620" alt="La puerta anterior frente a la actual">
@@ -77,19 +79,9 @@ La tabla muestra una medida de cada característica. Todas, con su fórmula, est
 
 ## 3. Proceso y puerta de calidad
 
-```mermaid
-flowchart LR
-  C(["Cambio"]) --> E["Estático<br/>tipos, ESLint,<br/>complejidad, dependencias"]
-  E --> U["Unitarias<br/>reglas, contratos,<br/>propiedades"]
-  U --> M["Mutación<br/>¿las pruebas notan<br/>un cambio?"]
-  M --> X["Punta a punta<br/>tres corridas<br/>sin reintentos"]
-  X --> T["Trazabilidad<br/>requisito, prueba,<br/>defecto, riesgo"]
-  T --> G{"¿Se cumplen<br/>todas las metas?"}
-  G -->|sí| P(["Se publica"])
-  G -->|no| D["Defecto con causa<br/>y prueba que lo vigila"]
-  D --> C
-  S["Fallos sembrados<br/>a propósito"] -.->|prueban la puerta| G
-```
+![De un cambio a la publicación: cada comprobación y la decisión](entregables/fuentes/figuras/es-puerta.png)
+
+Una meta incumplida devuelve el cambio como defecto, con su causa y una prueba que lo vigila.
 
 | Momento | Qué se hace | Documento |
 |---|---|---|
@@ -171,6 +163,8 @@ La severidad, la ocurrencia y la detección son valores de juicio del equipo, no
 ```mermaid
 flowchart TB
   P(["git push"]) --> Q & M & A & L & S & V
+  P ~~~ Z[" "]
+  style Z fill:none,stroke:none
   Q["<b>Calidad</b><br/>estático, unitarias en Linux,<br/>Windows y macOS, cinco<br/>características y la puerta"]
   M["<b>Probar las pruebas</b><br/>mutación en 9 capas y<br/>24 fallos sembrados"]
   A["<b>Android</b><br/>APK, AAB y permisos"]
