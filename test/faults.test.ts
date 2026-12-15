@@ -1,6 +1,7 @@
 // Tests written because an injected defect went unnoticed (DEF-18). Each one names the change it catches.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { emptyJournal } from "../src/domain/journal.ts";
 import { PRIOR } from "../src/ai/prior.ts";
 import { FEATURES, trainRisk } from "../src/ai/risk.ts";
 import { createSession } from "../src/application/session.ts";
@@ -139,7 +140,7 @@ test("TC-265 a name of 60 letters is accepted, and one of 61 or without words is
 
 // ---- Files ----
 test("TC-266 a backup with one field out of place is refused", () => {
-  const good = { medications: [med()], doses: [dose("d", at(16, 8))] };
+  const good = { medications: [med()], doses: [dose("d", at(16, 8))], journal: emptyJournal() };
   const file = JSON.parse(buildBackup(good, at(16, 9))) as { medications: unknown[]; doses: Record<string, unknown>[] };
   assert.ok(readBackup(JSON.stringify(file)));
   const withMed = (part: object) => JSON.stringify({ ...file, medications: [{ ...med(), ...part }] });

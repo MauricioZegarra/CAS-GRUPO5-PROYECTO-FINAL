@@ -14,6 +14,8 @@ export interface Preferences {
   smartReminders: boolean;
   /** Short sounds when a dose is logged. */
   sounds: boolean;
+  /** The person accepted that the voice service of the browser or phone turns the voice into text when the device cannot do it alone (RF-32). */
+  onlineVoice: boolean;
   /** How the app greets the user. Optional, and never part of a report. */
   name: string;
 }
@@ -22,7 +24,7 @@ export const NAME_MAX = 24;
 
 /** First use: Spanish on a device set in Spanish, English on any other; day mode. */
 export function defaultPreferences(locale: string): Preferences {
-  return { lang: /^es\b/i.test(locale) ? "es" : "en", theme: "light", introSeen: false, largeText: false, smartReminders: true, sounds: true, name: "" };
+  return { lang: /^es\b/i.test(locale) ? "es" : "en", theme: "light", introSeen: false, largeText: false, smartReminders: true, sounds: true, onlineVoice: false, name: "" };
 }
 
 /**
@@ -37,7 +39,7 @@ export function parsePreferences(raw: string | null, locale: string): Preference
   } catch {
     return base;
   }
-  const flag = (key: "introSeen" | "largeText" | "smartReminders" | "sounds") => (typeof saved[key] === "boolean" ? saved[key] : base[key]);
+  const flag = (key: "introSeen" | "largeText" | "smartReminders" | "sounds" | "onlineVoice") => (typeof saved[key] === "boolean" ? saved[key] : base[key]);
   return {
     lang: saved.lang === "en" || saved.lang === "es" ? saved.lang : base.lang,
     theme: saved.theme === "light" || saved.theme === "dark" ? saved.theme : base.theme,
@@ -45,6 +47,7 @@ export function parsePreferences(raw: string | null, locale: string): Preference
     largeText: flag("largeText"),
     smartReminders: flag("smartReminders"),
     sounds: flag("sounds"),
+    onlineVoice: flag("onlineVoice"),
     name: typeof saved.name === "string" ? saved.name.slice(0, NAME_MAX) : base.name,
   };
 }

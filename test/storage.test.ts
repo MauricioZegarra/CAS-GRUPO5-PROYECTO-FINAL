@@ -126,7 +126,7 @@ test("TC-152 a database of v1.1.0 is upgraded without losing doses, only once", 
   assert.deepEqual(doses, [{ id: "a-1", medicationId: "a", time: new Date(1000), status: "taken", snoozes: 1 }], "a dose without medicine is cleaned");
   assert.equal(db.getFirstSync<{ user_version: number }>("PRAGMA user_version")!.user_version, SCHEMA_VERSION);
   migrate(db); // a second start does not repeat the upgrade
-  assert.equal(SCHEMA_VERSION, 5);
+  assert.equal(SCHEMA_VERSION, 6);
 });
 
 test("TC-153 medicines are read by name and doses by time", () => {

@@ -6,21 +6,21 @@ import { palettes, statusColors } from "../src/ui/theme.ts";
 import type { Palette } from "../src/ui/theme.ts";
 
 test("TC-95 first use: language of the device, day mode, introduction not seen", () => {
-  assert.deepEqual(defaultPreferences("es-PE"), { lang: "es", theme: "light", introSeen: false, largeText: false, smartReminders: true, sounds: true, name: "" });
+  assert.deepEqual(defaultPreferences("es-PE"), { lang: "es", theme: "light", introSeen: false, largeText: false, smartReminders: true, sounds: true, onlineVoice: false, name: "" });
   assert.equal(defaultPreferences("en-US").lang, "en");
   assert.equal(defaultPreferences("fr-FR").lang, "en");
   assert.deepEqual(parsePreferences(null, "es-PE"), defaultPreferences("es-PE"));
 });
 
 test("TC-96 saved preferences are read back and win over the device language", () => {
-  const saved = { lang: "en", theme: "dark", introSeen: true, largeText: true, smartReminders: false, sounds: false, name: "Rosa" };
+  const saved = { lang: "en", theme: "dark", introSeen: true, largeText: true, smartReminders: false, sounds: false, onlineVoice: true, name: "Rosa" };
   assert.deepEqual(parsePreferences(JSON.stringify(saved), "es-PE"), saved);
-  const other = { lang: "es", theme: "light", introSeen: false, largeText: false, smartReminders: true, sounds: true, name: "" };
+  const other = { lang: "es", theme: "light", introSeen: false, largeText: false, smartReminders: true, sounds: true, onlineVoice: false, name: "" };
   assert.deepEqual(parsePreferences(JSON.stringify(other), "en-US"), other);
 });
 
 test("TC-97 damaged or unknown preferences fall back to the default values", () => {
-  for (const raw of ["{not json", "null", "[]", '{"lang":"xx","theme":"pink","introSeen":"yes","largeText":1,"smartReminders":"no","sounds":1,"name":7}']) {
+  for (const raw of ["{not json", "null", "[]", '{"lang":"xx","theme":"pink","introSeen":"yes","largeText":1,"smartReminders":"no","sounds":1,"onlineVoice":"yes","name":7}']) {
     assert.deepEqual(parsePreferences(raw, "es-PE"), defaultPreferences("es-PE"), raw);
   }
 });

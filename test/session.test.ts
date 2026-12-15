@@ -167,7 +167,7 @@ test("TC-180 a backup is restored complete; another file changes nothing (RF-20)
   session.addMedication(med({ stock: 4 }));
   session.log("med-1-0", "taken");
   const { data } = session.state();
-  const file = buildBackup(data, at(16, 9));
+  const file = buildBackup({ ...data, journal: session.state().journal }, at(16, 9));
   assert.equal(session.clear(), true);
   assert.deepEqual(session.state().data, { medications: [], doses: [] });
   assert.equal(session.restore("not a backup"), false);

@@ -1,6 +1,6 @@
 // MediFácil - Reminder schedule and dose state changes (RF-02, RF-03, RF-04, RF-06, RF-07)
 import type { Medication } from "./medication.ts";
-import { validateMedication } from "./medication.ts";
+import { dosesPerDay, validateMedication } from "./medication.ts";
 
 export const MINUTE_MS = 60_000;
 export const HOUR_MS = 60 * MINUTE_MS;
@@ -28,6 +28,8 @@ export interface Dose {
   snoozes?: number;
   /** Moment the user logged the dose. Missing in data saved before v2.0. */
   loggedAt?: Date;
+  /** Taken only because it was needed (RF-27). Nothing was due, so it never counts for the adherence. */
+  extra?: boolean;
 }
 
 /**
@@ -38,7 +40,23 @@ export interface Dose {
 export function buildSchedule(med: Medication, startDate: Date): Dose[] {
   const errors = validateMedication(med);
   if (errors.length > 0) throw new Error(errors.join("; "));
+  if (med.asNeeded) return [];
+  const times = med.times ? fixedTimes(med, med.times, startDate) : rhythm(med, startDate);
+  return times.map((time, i) => ({ id: `${med.id}-${i}`, medicationId: med.id, time, status: "pending" as const, snoozes: 0 }));
+}
 
+/** Hours of the clock on the chosen days of the week, for the days of the treatment (RF-26). */
+function fixedTimes(med: Medication, times: string[], startDate: Date): Date[] {
+  const open = startDate.getTime() - DEFAULT_GRACE_MIN * MINUTE_MS;
+  const days = Array.from({ length: med.durationDays }, (_, i) => new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i));
+  return days.filter((d) => med.weekdays?.includes(d.getDay()) ?? true).flatMap((d) => times.map((clock) => {
+    const [hh, mm] = clock.split(":").map(Number);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh, mm);
+  })).filter((d) => d.getTime() >= open);
+}
+
+/** Every so many hours, counted from the first dose. */
+function rhythm(med: Medication, startDate: Date): Date[] {
   const [hh, mm] = med.firstDoseTime.split(":").map(Number);
   const slot = new Date(startDate);
   slot.setHours(hh, mm, 0, 0);
@@ -53,10 +71,53 @@ export function buildSchedule(med: Medication, startDate: Date): Dose[] {
     d.setHours(d.getHours() + i * med.everyHours);
     return d;
   };
-  return Array.from({ length: count }, (_, i) => ({
-    id: `${med.id}-${i}`, medicationId: med.id, time: at(i), status: "pending" as const, snoozes: 0,
-  }));
+  return Array.from({ length: count }, (_, i) => at(i));
 }
+
+/** Days planned ahead for a treatment without an end. */
+export const AHEAD_DAYS = 60;
+
+/**
+ * Adds doses to a treatment without an end when fewer than half of the planned days remain (RF-26).
+ * Returns null when nothing is missing, so nothing is written to the storage.
+ */
+export function extendSchedule(med: Medication, doses: Dose[], now: Date): Dose[] | null {
+  if (!med.ongoing || med.asNeeded) return null;
+  const last = Math.max(now.getTime(), ...doses.map((d) => d.time.getTime()));
+  if (last - now.getTime() > (AHEAD_DAYS / 2) * DAY_MS) return null;
+  const end = now.getTime() + AHEAD_DAYS * DAY_MS;
+  const added = buildSchedule({ ...med, durationDays: AHEAD_DAYS * 2 }, new Date(last))
+    .filter((d) => d.time.getTime() > last && d.time.getTime() < end)
+    .map((d) => ({ ...d, id: `${d.id}-x${last}` }));
+  return added.length > 0 ? added : null;
+}
+
+/** True when two versions of a medicine are taken at the same times, so its schedule does not change. */
+export function sameSchedule(a: Medication, b: Medication): boolean {
+  const key = (m: Medication) => JSON.stringify([m.firstDoseTime, m.everyHours, m.durationDays, m.times ?? null, m.weekdays ?? null, m.asNeeded !== undefined, m.ongoing ?? false]);
+  return key(a) === key(b);
+}
+
+/** Whether one more dose of a medicine taken when needed respects its limits (RF-27). */
+export type NeedCheck = { ok: true; left: number } | { ok: false; reason: "tooSoon" | "dayLimit"; next: Date };
+
+export function checkNeed(med: Medication, doses: Dose[], now: Date): NeedCheck {
+  const { minHours, maxPerDay } = med.asNeeded!;
+  const taken = doses.filter((d) => d.medicationId === med.id && d.status === "taken" && now.getTime() - d.time.getTime() < DAY_MS)
+    .map((d) => d.time.getTime()).sort((a, b) => a - b);
+  // The oldest of the last `maxPerDay` doses has to be a day old before another one fits.
+  if (taken.length >= maxPerDay) return { ok: false, reason: "dayLimit", next: new Date(taken[taken.length - maxPerDay] + DAY_MS) };
+  const next = (taken.at(-1) ?? -Infinity) + minHours * HOUR_MS;
+  if (next > now.getTime()) return { ok: false, reason: "tooSoon", next: new Date(next) };
+  return { ok: true, left: maxPerDay - taken.length };
+}
+
+/** Dose of a medicine taken when needed: it starts already taken, at the moment it is logged. */
+export const needDose = (med: Medication, now: Date): Dose =>
+  ({ id: `${med.id}-n${now.getTime()}`, medicationId: med.id, time: now, status: "taken", snoozes: 0, loggedAt: now, extra: true });
+
+/** Units needed for the planned doses of some days. */
+export const unitsFor = (med: Medication, days: number): number => dosesPerDay(med) * med.doseAmount * days;
 
 /**
  * New schedule after the user edits a medicine (RF-16). Logged and past doses are history and stay;
@@ -65,7 +126,7 @@ export function buildSchedule(med: Medication, startDate: Date): Dose[] {
 export function rebuildSchedule(med: Medication, doses: Dose[], now: Date): Dose[] {
   const kept = doses.filter((d) => d.status !== "pending" || d.time.getTime() <= now.getTime());
   const begin = Math.min(...doses.map((d) => d.time.getTime()), now.getTime());
-  const end = begin + med.durationDays * DAY_MS;
+  const end = med.ongoing ? Infinity : begin + med.durationDays * DAY_MS;
   const last = Math.max(0, ...kept.map((d) => d.time.getTime()));
   const next = buildSchedule(med, now)
     .filter((d) => d.time.getTime() > Math.max(now.getTime(), last) && d.time.getTime() < end)

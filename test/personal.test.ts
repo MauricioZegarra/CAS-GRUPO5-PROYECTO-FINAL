@@ -1,6 +1,7 @@
 // What makes the app personal: colour of each medicine (RF-21), greeting, plant and sounds (RF-22)
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { emptyJournal } from "../src/domain/journal.ts";
 import { EMPTY_FORM, formOf, parseMedicationForm } from "../src/domain/form.ts";
 import type { Medication } from "../src/domain/medication.ts";
 import { COLORS, freeColor, validateMedication } from "../src/domain/medication.ts";
@@ -31,7 +32,7 @@ test("TC-244 a new medicine gets the first free colour; with all taken, the leas
 test("TC-245 the colour goes through the form and the backup, and stays absent when it was never chosen", () => {
   for (const original of [med(3), med(0), med(undefined)]) {
     assert.deepEqual(parseMedicationForm(formOf(original), original.id), { ok: true, medication: original });
-    const copy = readBackup(buildBackup({ medications: [original], doses: [] }, new Date(0)));
+    const copy = readBackup(buildBackup({ medications: [original], doses: [], journal: emptyJournal() }, new Date(0)));
     assert.deepEqual(copy?.medications, [original]);
   }
   const typed = parseMedicationForm({ ...EMPTY_FORM, name: "Zinc" }, "z");

@@ -1,6 +1,7 @@
 // Files that leave or enter the app: calendar (RF-18), HL7 FHIR (RF-19) and backup (RF-20)
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { emptyJournal } from "../src/domain/journal.ts";
 import fs from "node:fs";
 import Ajv from "ajv";
 import fc from "fast-check";
@@ -95,12 +96,12 @@ test("TC-239 a medicine without doses or outside the catalogue is still a valid 
 // ---- Backup ----
 const data = () => {
   const doses = buildSchedule(med, utc(16, 0)).map((d, i) => (i === 0 ? logDose({ ...d, snoozes: 3 }, "taken", utc(16, 8)) : d));
-  return { medications: [{ ...med, stock: 4 }], doses };
+  return { medications: [{ ...med, stock: 4 }], doses, journal: emptyJournal() };
 };
 
 test("TC-240 a backup returns exactly the same data", () => {
   assert.deepEqual(readBackup(buildBackup(data(), utc(16, 9))), data());
-  assert.deepEqual(readBackup(buildBackup({ medications: [], doses: [] }, utc(16, 9))), { medications: [], doses: [] });
+  assert.deepEqual(readBackup(buildBackup({ medications: [], doses: [], journal: emptyJournal() }, utc(16, 9))), { medications: [], doses: [], journal: emptyJournal() });
 });
 
 test("TC-241 a damaged or foreign file is refused as a whole", () => {
@@ -108,7 +109,7 @@ test("TC-241 a damaged or foreign file is refused as a whole", () => {
   const change = (edit: (b: any) => void) => { const b = good(); edit(b); return JSON.stringify(b); };
   const bad: [string, string][] = [
     ["not JSON", "{"], ["a list", "[]"], ["null", "null"],
-    ["another format", change((b) => { b.format = "x"; })], ["a newer version", change((b) => { b.version = 2; })],
+    ["another format", change((b) => { b.format = "x"; })], ["a newer version", change((b) => { b.version = 3; })],
     ["no medicines", change((b) => { delete b.medications; })], ["doses that are not a list", change((b) => { b.doses = {}; })],
     ["a medicine that is not valid", change((b) => { b.medications[0].everyHours = 0; })],
     ["a medicine that is a list", change((b) => { b.medications[0] = []; })],
@@ -127,6 +128,7 @@ test("TC-241 a damaged or foreign file is refused as a whole", () => {
   ];
   for (const [name, file] of bad) assert.equal(readBackup(file), null, name);
   assert.ok(readBackup(change((b) => { b.doses[0].id = "x".repeat(200); })));
+  assert.deepEqual(readBackup(change((b) => { b.version = 1; delete b.journal; })), data(), "a copy of version 1 is still read");
   assert.ok(readBackup(change((b) => { delete b.doses[0].snoozes; delete b.doses[0].loggedAt; })));
 });
 

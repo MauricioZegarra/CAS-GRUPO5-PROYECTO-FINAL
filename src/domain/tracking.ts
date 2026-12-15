@@ -1,5 +1,6 @@
 // MediFácil - Daily tracking rules used by the screens (RF-04, RF-05, RF-06, RF-07)
 import type { Medication } from "./medication.ts";
+import { dosesPerDay } from "./medication.ts";
 import type { Dose, DoseStatus } from "./scheduler.ts";
 import { DEFAULT_GRACE_MIN, logDose, snoozeDose, undoLog } from "./scheduler.ts";
 
@@ -46,7 +47,7 @@ export interface DoseSummary { taken: number; skipped: number; missed: number; p
 /** Counts doses by the status shown to the user. */
 export function summarize(doses: Dose[], now: Date, graceMin = DEFAULT_GRACE_MIN): DoseSummary {
   const s: DoseSummary = { taken: 0, skipped: 0, missed: 0, pending: 0 };
-  for (const d of doses) s[viewStatus(d, now, graceMin)]++;
+  for (const d of doses) if (!d.extra) s[viewStatus(d, now, graceMin)]++;
   return s;
 }
 
@@ -120,7 +121,7 @@ export function currentStreak(doses: Dose[], now: Date): number {
   for (const d of doses) {
     const status = viewStatus(d, now);
     const day = startOfDay(d.time);
-    if (status === "pending" || day > now.getTime()) continue;
+    if (d.extra || status === "pending" || day > now.getTime()) continue;
     if (status === "taken") complete.add(day);
     else failed = Math.max(failed, day);
   }
@@ -130,7 +131,8 @@ export function currentStreak(doses: Dose[], now: Date): number {
 /** Days of treatment covered by the units left at home; null when the user does not track them (RF-17). */
 export function daysOfStock(med: Medication): number | null {
   if (med.stock === undefined) return null;
-  return Math.floor((med.stock / med.doseAmount) * (med.everyHours / 24));
+  const perDay = dosesPerDay(med) * med.doseAmount;
+  return perDay === 0 ? null : Math.floor(med.stock / perDay + 1e-9);
 }
 
 /** Units left after a dose is taken (-1) or undone (+1); never below zero. */

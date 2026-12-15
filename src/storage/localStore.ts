@@ -4,6 +4,7 @@ import type { AppData, Repository } from "./types.ts";
 
 export const DATA_KEY = "medifacil-data-v1";
 export const PREFERENCES_KEY = "medifacil-preferences-v1";
+export const JOURNAL_KEY = "medifacil-journal-v1";
 export type KeyValueStore = Pick<Storage, "getItem" | "setItem">;
 
 type StoredDose = Omit<Dose, "time" | "loggedAt"> & { time: number; loggedAt?: number };
@@ -43,6 +44,14 @@ export function createLocalRepository(store: KeyValueStore | undefined): Reposit
       const data = read();
       write({ medications: med ? swap(data, med) : data.medications, doses: data.doses.map((d) => (d.id === dose.id ? dose : d)) });
     },
+    addDoses(doses, med) {
+      const data = read();
+      write({ medications: med ? swap(data, med) : data.medications, doses: [...data.doses, ...doses] });
+    },
+    removeDose(id, med) {
+      const data = read();
+      write({ medications: med ? swap(data, med) : data.medications, doses: data.doses.filter((d) => d.id !== id) });
+    },
     removeMedication(id) {
       const data = read();
       write({ medications: data.medications.filter((m) => m.id !== id), doses: data.doses.filter((d) => d.medicationId !== id) });
@@ -53,6 +62,13 @@ export function createLocalRepository(store: KeyValueStore | undefined): Reposit
     },
     savePreferences(json) {
       try { store?.setItem(PREFERENCES_KEY, json); } catch { /* only the appearance is lost, not health data */ }
+    },
+    loadJournal() {
+      try { return store?.getItem(JOURNAL_KEY) ?? null; } catch { return null; }
+    },
+    saveJournal(json) {
+      if (!store) throw new Error("Storage is not available");
+      store.setItem(JOURNAL_KEY, json);
     },
   };
 }

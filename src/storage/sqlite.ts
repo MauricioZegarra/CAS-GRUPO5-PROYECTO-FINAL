@@ -18,18 +18,25 @@ export interface SqliteDb {
 
 interface MedRow {
   id: string; name: string; dose_amount: number; dose_unit: string; first_dose_time: string;
-  every_hours: number; duration_days: number; stock: number | null; color: number | null;
+  every_hours: number; duration_days: number; stock: number | null; color: number | null; options: string | null;
 }
-interface DoseRow { id: string; medication_id: string; time: number; status: DoseStatus; snoozes: number; logged_at: number | null }
+interface DoseRow { id: string; medication_id: string; time: number; status: DoseStatus; snoozes: number; logged_at: number | null; extra: number }
+
+/** Optional parts of a medicine, saved together in one column. Undefined ones are left out by JSON. */
+const optionsOf = ({ times, weekdays, asNeeded, ongoing, meal, photo, look }: Medication): string | null => {
+  const json = JSON.stringify({ times, weekdays, asNeeded, ongoing, meal, photo, look });
+  return json === "{}" ? null : json;
+};
 
 const toMedication = (m: MedRow): Medication => ({
   id: m.id, name: m.name, doseAmount: m.dose_amount, doseUnit: m.dose_unit,
   firstDoseTime: m.first_dose_time, everyHours: m.every_hours, durationDays: m.duration_days,
   ...(m.stock === null ? {} : { stock: m.stock }), ...(m.color === null ? {} : { color: m.color }),
+  ...(m.options === null ? {} : JSON.parse(m.options) as Partial<Medication>),
 });
 const toDose = (d: DoseRow): Dose => ({
   id: d.id, medicationId: d.medication_id, time: new Date(d.time), status: d.status, snoozes: d.snoozes,
-  ...(d.logged_at === null ? {} : { loggedAt: new Date(d.logged_at) }),
+  ...(d.logged_at === null ? {} : { loggedAt: new Date(d.logged_at) }), ...(d.extra === 0 ? {} : { extra: true }),
 });
 
 /** Brings a database of any older version to the current schema, one transaction per step. */
@@ -48,15 +55,18 @@ export function createSqliteRepository(db: SqliteDb): Repository {
   migrate(db);
 
   const insertMedication = (m: Medication) => db.runSync(
-    "INSERT INTO medications (id, name, dose_amount, dose_unit, first_dose_time, every_hours, duration_days, stock, color) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-    m.id, m.name, m.doseAmount, m.doseUnit, m.firstDoseTime, m.everyHours, m.durationDays, m.stock ?? null, m.color ?? null);
+    "INSERT INTO medications (id, name, dose_amount, dose_unit, first_dose_time, every_hours, duration_days, stock, color, options) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    m.id, m.name, m.doseAmount, m.doseUnit, m.firstDoseTime, m.everyHours, m.durationDays, m.stock ?? null, m.color ?? null, optionsOf(m));
   const insertDose = (d: Dose) => db.runSync(
-    "INSERT INTO doses (id, medication_id, time, status, snoozes, logged_at) VALUES (?, ?, ?, ?, ?, ?)",
-    d.id, d.medicationId, d.time.getTime(), d.status, d.snoozes ?? 0, d.loggedAt?.getTime() ?? null);
+    "INSERT INTO doses (id, medication_id, time, status, snoozes, logged_at, extra) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    d.id, d.medicationId, d.time.getTime(), d.status, d.snoozes ?? 0, d.loggedAt?.getTime() ?? null, d.extra ? 1 : 0);
   const saveMedication = (m: Medication) => db.runSync(
-    "UPDATE medications SET name = ?, dose_amount = ?, dose_unit = ?, first_dose_time = ?, every_hours = ?, duration_days = ?, stock = ?, color = ? WHERE id = ?",
-    m.name, m.doseAmount, m.doseUnit, m.firstDoseTime, m.everyHours, m.durationDays, m.stock ?? null, m.color ?? null, m.id);
+    "UPDATE medications SET name = ?, dose_amount = ?, dose_unit = ?, first_dose_time = ?, every_hours = ?, duration_days = ?, stock = ?, color = ?, options = ? WHERE id = ?",
+    m.name, m.doseAmount, m.doseUnit, m.firstDoseTime, m.everyHours, m.durationDays, m.stock ?? null, m.color ?? null, optionsOf(m), m.id);
   const deleteDosesOf = (id: string) => db.runSync("DELETE FROM doses WHERE medication_id = ?", id);
+
+  const readSetting = (key: string) => db.getFirstSync<{ value: string }>("SELECT value FROM settings WHERE key = ?", key)?.value ?? null;
+  const writeSetting = (key: string, value: string) => { db.runSync("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", key, value); };
 
   return {
     load: () => ({
@@ -78,6 +88,14 @@ export function createSqliteRepository(db: SqliteDb): Repository {
         dose.status, dose.time.getTime(), dose.snoozes ?? 0, dose.loggedAt?.getTime() ?? null, dose.id);
       if (med) saveMedication(med);
     }),
+    addDoses: (doses, med) => db.withTransactionSync(() => {
+      doses.forEach(insertDose);
+      if (med) saveMedication(med);
+    }),
+    removeDose: (id, med) => db.withTransactionSync(() => {
+      db.runSync("DELETE FROM doses WHERE id = ?", id);
+      if (med) saveMedication(med);
+    }),
     removeMedication: (id) => db.withTransactionSync(() => {
       deleteDosesOf(id);
       db.runSync("DELETE FROM medications WHERE id = ?", id);
@@ -87,7 +105,9 @@ export function createSqliteRepository(db: SqliteDb): Repository {
       data.medications.forEach(insertMedication);
       data.doses.forEach(insertDose);
     }),
-    loadPreferences: () => db.getFirstSync<{ value: string }>("SELECT value FROM settings WHERE key = 'preferences'")?.value ?? null,
-    savePreferences: (json) => { db.runSync("INSERT OR REPLACE INTO settings (key, value) VALUES ('preferences', ?)", json); },
+    loadPreferences: () => readSetting("preferences"),
+    savePreferences: (json) => writeSetting("preferences", json),
+    loadJournal: () => readSetting("journal"),
+    saveJournal: (json) => writeSetting("journal", json),
   };
 }
