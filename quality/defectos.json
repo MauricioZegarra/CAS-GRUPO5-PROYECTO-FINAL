@@ -768,6 +768,20 @@
    ],
    "corregidoEn": "2.0.0",
    "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-53",
+   "severidad": "Alta",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Inyección de fallos",
+   "causa": "Pruebas",
+   "hallazgo": "Con cobertura de más del 90 % en cada capa, las pruebas notaban solo el 61,8 % de los defectos del asistente, el 62,0 % de la imagen, el 68,5 % de los archivos, el 73,7 % del almacenamiento y el 77,2 % del catálogo",
+   "correccion": "36 pruebas de límites, escritas a partir de cada defecto no detectado; valores de referencia calculados con otro programa",
+   "verificadoPor": [
+    "TC-339..TC-374"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
   }
  ]
 }

@@ -39,7 +39,7 @@ El momento importa: la ficha de Medisafe en [Google Play](https://play.google.co
 | Cobro por lo básico | Todas las funciones de la persona son gratuitas, sin anuncios ni límite de medicinas | Código abierto a revisión |
 | Se cierra o falla | Puerta de calidad que detiene la versión ante un solo fallo | [Informe de pruebas](calidad/06-informe-de-pruebas.md) |
 | El aviso no llega | Entrega como despertador en Android, segundo aviso y archivo de calendario en la web | RF-03, riesgo RI-01, [protocolo en teléfonos](calidad/05-plan-de-pruebas.md) |
-| Horarios rígidos | Horas propias, días alternos, días de la semana, cuando haga falta, dosis que cambian | RF-24 a RF-26 |
+| Horarios rígidos | Horas propias, días de la semana, sin fecha de fin y «solo cuando la necesito» | RF-26, RF-27 |
 | Pantallas difíciles | Una pregunta por pantalla, o una sola frase dicha a Medi | RNF-01: 3 toques con una frase |
 | Cuenta obligada | Sin cuenta ni servidor: los datos se quedan en el teléfono | E2E-50 falla si sale una sola petición |
 
@@ -50,7 +50,7 @@ El detalle está en [usuario objetivo](usuario-objetivo.md). Los perfiles son hi
 | Usuario | Necesidad | Valor práctico |
 |---|---|---|
 | Persona con tratamiento largo | Saber qué toca ahora sin pensar | La primera pantalla responde eso, con la foto de su pastilla |
-| Familiar o cuidador | Dejar todo listo y ver cómo va | Perfiles por persona y enlace del día que no pasa por un servidor |
+| Familiar o cuidador | Dejar todo listo y ver cómo va | Enlace del día que no pasa por un servidor, sin crear una cuenta |
 | Médico o farmacéutico | Saber qué tomó de verdad | Reporte con adherencia por medicina y archivo FHIR R4 |
 
 ## 5. Qué la hace distinta

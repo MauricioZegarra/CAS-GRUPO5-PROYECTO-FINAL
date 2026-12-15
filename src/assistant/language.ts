@@ -174,7 +174,7 @@ export function momentIn(text: string, now: Date): Moment {
   if (!clock) return { at: null, missing: "hour" };
   const at = (base: Date, hour: number) => new Date(base.getFullYear(), base.getMonth(), base.getDate(), hour, clock.minute);
   if (day) return { at: at(day, usualHour(clock)) };
-  const options = clock.sure ? [clock.hour] : [clock.hour, (clock.hour + 12) % 24];
+  const options = clock.sure ? [clock.hour] : [clock.hour, clock.hour + 12];
   const times = options.flatMap((h) => [at(now, h), at(dayAfter(now, 1), h)]).filter((d) => d.getTime() > now.getTime() && (clock.sure || d.getHours() >= 6));
   return { at: times.sort((a, b) => a.getTime() - b.getTime())[0] };
 }

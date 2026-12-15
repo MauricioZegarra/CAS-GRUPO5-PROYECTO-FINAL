@@ -1,0 +1,132 @@
+{
+ "pregunta": "¿La cobertura de ramas avisa de que las pruebas no notan los defectos?",
+ "revision": "abf8ec3",
+ "nota": "Primera medición completa, antes de las 36 pruebas de límites (DEF-53)",
+ "total": 2579,
+ "detectados": 1920,
+ "porcentaje": 74.4,
+ "capas": [
+  {
+   "capa": "ai",
+   "lineas": 100,
+   "ramas": 100,
+   "defectos": 107,
+   "detectados": 105,
+   "porcentaje": 98.1
+  },
+  {
+   "capa": "application",
+   "lineas": 100,
+   "ramas": 96,
+   "defectos": 114,
+   "detectados": 97,
+   "porcentaje": 85.1
+  },
+  {
+   "capa": "assistant",
+   "lineas": 100,
+   "ramas": 95.5,
+   "defectos": 534,
+   "detectados": 330,
+   "porcentaje": 61.8
+  },
+  {
+   "capa": "domain",
+   "lineas": 100,
+   "ramas": 98.5,
+   "defectos": 633,
+   "detectados": 577,
+   "porcentaje": 91.2
+  },
+  {
+   "capa": "interop",
+   "lineas": 100,
+   "ramas": 97.9,
+   "defectos": 222,
+   "detectados": 152,
+   "porcentaje": 68.5
+  },
+  {
+   "capa": "knowledge",
+   "lineas": 100,
+   "ramas": 97.3,
+   "defectos": 180,
+   "detectados": 139,
+   "porcentaje": 77.2
+  },
+  {
+   "capa": "notifications",
+   "lineas": 100,
+   "ramas": 100,
+   "defectos": 68,
+   "detectados": 66,
+   "porcentaje": 97.1
+  },
+  {
+   "capa": "storage",
+   "lineas": 97.9,
+   "ramas": 90.5,
+   "defectos": 57,
+   "detectados": 42,
+   "porcentaje": 73.7
+  },
+  {
+   "capa": "vision",
+   "lineas": 98,
+   "ramas": 93.3,
+   "defectos": 664,
+   "detectados": 412,
+   "porcentaje": 62
+  }
+ ],
+ "porOperador": [
+  {
+   "name": "arithmetic",
+   "total": 552,
+   "killed": 438,
+   "score": 79.3
+  },
+  {
+   "name": "constant",
+   "total": 968,
+   "killed": 622,
+   "score": 64.3
+  },
+  {
+   "name": "logical",
+   "total": 222,
+   "killed": 178,
+   "score": 80.2
+  },
+  {
+   "name": "relational",
+   "total": 197,
+   "killed": 105,
+   "score": 53.3
+  },
+  {
+   "name": "equality",
+   "total": 287,
+   "killed": 268,
+   "score": 93.4
+  },
+  {
+   "name": "call",
+   "total": 180,
+   "killed": 153,
+   "score": 85
+  },
+  {
+   "name": "negation",
+   "total": 114,
+   "killed": 109,
+   "score": 95.6
+  },
+  {
+   "name": "boolean",
+   "total": 59,
+   "killed": 47,
+   "score": 79.7
+  }
+ ]
+}

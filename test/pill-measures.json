@@ -1,0 +1,247 @@
+{
+ "round white on wood": {
+  "ok": true,
+  "look": {
+   "colors": [
+    [
+     91.700523,
+     -0.36761,
+     3.012649
+    ],
+    [
+     91.669907,
+     -0.208871,
+     3.034211
+    ]
+   ],
+   "elongation": 1,
+   "fullness": 0.95082
+  },
+  "box": {
+   "x": 0.33,
+   "y": 0.306667,
+   "width": 0.245,
+   "height": 0.326667
+  }
+ },
+ "oval with letters and shadow": {
+  "ok": true,
+  "look": {
+   "colors": [
+    [
+     63.452225,
+     36.991974,
+     10.548522
+    ],
+    [
+     61.981361,
+     35.863781,
+     10.319495
+    ]
+   ],
+   "elongation": 2.046906,
+   "fullness": 0.962492
+  },
+  "box": {
+   "x": 0.365,
+   "y": 0.373333,
+   "width": 0.405,
+   "height": 0.366667
+  }
+ },
+ "capsule of two colours, almost vertical": {
+  "ok": true,
+  "look": {
+   "colors": [
+    [
+     90.137032,
+     -0.376855,
+     3.045596
+    ],
+    [
+     40.225796,
+     55.409389,
+     33.095936
+    ]
+   ],
+   "elongation": 2.529624,
+   "fullness": 1.076668
+  },
+  "box": {
+   "x": 0.405,
+   "y": 0.226667,
+   "width": 0.215,
+   "height": 0.58
+  }
+ },
+ "diamond": {
+  "ok": true,
+  "look": {
+   "colors": [
+    [
+     76.617676,
+     -0.66458,
+     65.265854
+    ],
+    [
+     76.461464,
+     -0.535261,
+     65.180283
+    ]
+   ],
+   "elongation": 1.383163,
+   "fullness": 0.827648
+  },
+  "box": {
+   "x": 0.325,
+   "y": 0.333333,
+   "width": 0.355,
+   "height": 0.34
+  }
+ },
+ "dark pill on dark blue, strong lamp": {
+  "ok": true,
+  "look": {
+   "colors": [
+    [
+     47.59911,
+     -32.759022,
+     19.864227
+    ],
+    [
+     47.567787,
+     -32.977753,
+     19.909351
+    ]
+   ],
+   "elongation": 1.2973,
+   "fullness": 0.967565
+  },
+  "box": {
+   "x": 0.245,
+   "y": 0.44,
+   "width": 0.215,
+   "height": 0.326667
+  }
+ },
+ "little contrast": {
+  "ok": true,
+  "look": {
+   "colors": [
+    [
+     92.823044,
+     -0.376421,
+     3.140622
+    ],
+    [
+     91.947372,
+     -0.20847,
+     3.023113
+    ]
+   ],
+   "elongation": 1.34212,
+   "fullness": 0.953892
+  },
+  "box": {
+   "x": 0.365,
+   "y": 0.38,
+   "width": 0.255,
+   "height": 0.253333
+  }
+ },
+ "the large one and a small one": {
+  "ok": true,
+  "look": {
+   "colors": [
+    [
+     91.672516,
+     -0.208435,
+     3.164938
+    ],
+    [
+     91.620918,
+     -0.2084,
+     3.041602
+    ]
+   ],
+   "elongation": 1.487805,
+   "fullness": 0.957602
+  },
+  "box": {
+   "x": 0.2,
+   "y": 0.333333,
+   "width": 0.305,
+   "height": 0.273333
+  }
+ },
+ "two of similar size": {
+  "ok": false,
+  "problem": "several"
+ },
+ "half a pill": {
+  "ok": false,
+  "problem": "unclear"
+ },
+ "cut on the right": {
+  "ok": false,
+  "problem": "cut"
+ },
+ "cut below, with another inside": {
+  "ok": true,
+  "look": {
+   "colors": [
+    [
+     63.661423,
+     36.716904,
+     10.547245
+    ],
+    [
+     63.629814,
+     36.810421,
+     10.433111
+    ]
+   ],
+   "elongation": 1,
+   "fullness": 0.953829
+  },
+  "box": {
+   "x": 0.54,
+   "y": 0.253333,
+   "width": 0.225,
+   "height": 0.3
+  }
+ },
+ "empty table": {
+  "ok": false,
+  "problem": "notFound"
+ },
+ "very small": {
+  "ok": false,
+  "problem": "tooSmall"
+ },
+ "large photo": {
+  "ok": true,
+  "look": {
+   "colors": [
+    [
+     90.540886,
+     -0.376637,
+     3.045596
+    ],
+    [
+     63.875751,
+     36.895821,
+     10.417592
+    ]
+   ],
+   "elongation": 1.685113,
+   "fullness": 0.982127
+  },
+  "box": {
+   "x": 0.45,
+   "y": 0.281879,
+   "width": 0.22619,
+   "height": 0.399329
+  }
+ }
+}

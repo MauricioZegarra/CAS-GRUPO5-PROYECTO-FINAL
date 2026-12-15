@@ -31,9 +31,21 @@ const list = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true
   .flatMap((e) => (e.isDirectory() ? list(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
 const FILES = list("src").filter((f) => /\.ts$/.test(f) && !(ONLY === "" && (EVERYTHING ? NEVER : OUT_OF_SCOPE).test(f)) && f.includes(ONLY));
 
-function runTests(dir) {
+/** Files that each test reaches through its imports. A test that never loads a file cannot notice a defect in it, so it is not run. */
+const IMPORTS = /(?:from|import)\s*\(?\s*["'](\.[^"']+)["']/g;
+const reached = (file, seen = new Set()) => {
+  if (seen.has(file) || !fs.existsSync(path.join(ROOT, file))) return seen;
+  seen.add(file);
+  if (/\.(m?[jt]s|tsx)$/.test(file)) for (const [, to] of fs.readFileSync(path.join(ROOT, file), "utf8").matchAll(IMPORTS)) reached(path.posix.join(path.posix.dirname(file), to), seen);
+  return seen;
+};
+const TESTS = fs.readdirSync(path.join(ROOT, "test")).filter((f) => f.endsWith(".test.ts")).map((f) => `test/${f}`).map((name) => ({ name, files: reached(name) }));
+/** Tests of one source file; all of them without a file, or when it is loaded in a way that the imports do not show. */
+const testsOf = (file) => { const own = TESTS.filter((t) => t.files.has(file)); return (own.length > 0 ? own : TESTS).map((t) => t.name); };
+
+function runTests(dir, file) {
   return new Promise((resolve, reject) => {
-    const tests = fs.readdirSync(path.join(dir, "test")).filter((f) => f.endsWith(".test.ts")).map((f) => `test/${f}`);
+    const tests = testsOf(file);
     const p = spawn(process.execPath, [...NODE_ARGS, ...tests], { cwd: dir, stdio: "ignore" });
     const timer = setTimeout(() => { p.kill(); resolve(false); }, TIMEOUT_MS); // an endless loop is a detected defect
     p.on("error", reject);
@@ -41,9 +53,9 @@ function runTests(dir) {
   });
 }
 /** The system may refuse to start a process under load: that is retried, never counted as a detected defect. */
-async function testsPass(dir) {
+async function testsPass(dir, file) {
   for (let attempt = 1; ; attempt++) {
-    try { return await runTests(dir); } catch (e) {
+    try { return await runTests(dir, file); } catch (e) {
       if (attempt === 5) throw e;
       await new Promise((r) => setTimeout(r, 1000 * attempt));
     }
@@ -69,7 +81,7 @@ try {
       const target = path.join(dir, m.file);
       const original = fs.readFileSync(target, "utf8");
       fs.writeFileSync(target, m.code);
-      m.killed = !(await testsPass(dir));
+      m.killed = !(await testsPass(dir, m.file));
       fs.writeFileSync(target, original);
     }
   }));
