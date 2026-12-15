@@ -45,16 +45,13 @@ La versión 1.1.0 tenía una puerta de calidad que marcaba **100 de 100**. Para 
 
 ```mermaid
 flowchart LR
-  A["Versión 1.1.0<br/>100 de 100"] --> B["Sembrar 14<br/>fallos graves"]
-  B --> C["Rechaza 5<br/>deja pasar 9"]
-  C --> D["Causa: era un promedio<br/>y medía una sola carpeta"]
-  D --> E["Puerta nueva: metas<br/>obligatorias y peor capa"]
-  E --> F["Sembrar 24<br/>rechaza 22"]
-  F --> G["Corregir dos<br/>puntos ciegos"]
-  G --> H["Rechaza<br/>24 de 24"]
+  A["Versión 1.1.0<br/><b>100 de 100</b>"] --> B["Fallos sembrados<br/><b>rechaza 5 de 14</b>"]
+  B --> C["Causa: un promedio<br/>que medía una<br/>sola carpeta"]
+  C --> D["Puerta nueva<br/><b>rechaza 22 de 24</b>"]
+  D --> E["Dos puntos ciegos<br/>corregidos<br/><b>24 de 24</b>"]
 ```
 
-![La puerta anterior frente a la actual](entregables/fuentes/figuras/es-versiones.png)
+<img src="entregables/fuentes/figuras/es-versiones.png" width="620" alt="La puerta anterior frente a la actual">
 
 El análisis de los cinco porqués está en [técnicas del curso](docs/calidad/12-tecnicas-del-curso.md#4-un-ejemplo-completo-cinco-porqués-de-def-18).
 
@@ -107,7 +104,7 @@ flowchart LR
 
 ![Cantidad de comprobaciones por nivel](entregables/fuentes/figuras/es-niveles.png)
 
-| Técnica (ISO/IEC/IEEE 29119-4) | Ejemplo en MediFácil | Prueba |
+| Técnica | Ejemplo en MediFácil | Prueba |
 |---|---|---|
 | Partición de equivalencia | Hora válida, mal escrita y fuera de rango | TC-01 a TC-05 |
 | Valores límite | A los 60 minutos exactos está pendiente; un milisegundo después, perdida | TC-108 |
@@ -165,7 +162,7 @@ Las pruebas automáticas hallaron un tercio. **Ninguna técnica bastó sola.** C
 
 Aquí un error puede hacer que alguien omita o repita una dosis. Los riesgos siguen el ciclo de ISO 14971, y cada control tiene una prueba.
 
-![Prioridad de cada riesgo antes y después de sus controles](entregables/fuentes/figuras/es-riesgos.png)
+<img src="entregables/fuentes/figuras/es-riesgos.png" width="640" alt="Prioridad de cada riesgo antes y después de sus controles">
 
 La severidad, la ocurrencia y la detección son valores de juicio del equipo, no estadísticas. El detalle está en [riesgos](docs/calidad/08-riesgos.md) y en [seguridad y privacidad](docs/calidad/11-seguridad-y-privacidad.md).
 
