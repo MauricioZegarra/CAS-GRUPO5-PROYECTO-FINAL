@@ -303,7 +303,7 @@ En la primera pantalla, **Mirar con medicinas de ejemplo** carga datos de muestr
 | Chura Monroy, Daniel Wilston | Técnicas de prueba, defectos, accesibilidad y prueba con personas |
 | Phocco Tapia, Alejandro Josue | Requisitos, criterios de aceptación y reseñas |
 
-El detalle, con quién revisa cada entregable y su evidencia, está en la [trazabilidad por integrante](docs/equipo/trazabilidad.md). Para proponer un cambio, lee [cómo contribuir](CONTRIBUTING.md).
+El detalle, con quién revisa cada entregable y su evidencia, está en la [trazabilidad por integrante](docs/equipo/trazabilidad.md). Qué documento responde a cada criterio del curso está en la [evidencia para la rúbrica](docs/equipo/rubrica.md). Para proponer un cambio, lee [cómo contribuir](CONTRIBUTING.md).
 
 ## Licencia
 
