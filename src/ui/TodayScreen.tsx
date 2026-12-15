@@ -1,75 +1,131 @@
-// What to take now (RF-04, RF-05, RF-06, RF-07, RF-13)
-import React, { useEffect, useRef, useState } from "react";
-import { AccessibilityInfo, Animated, Platform, StyleSheet, Text, View } from "react-native";
+// What to take now (RF-04, RF-05, RF-06, RF-07, RF-13, RF-22)
+import React, { useEffect, useState } from "react";
+import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
+import Svg, { Circle } from "react-native-svg";
 import { formatTime } from "../domain/form.ts";
 import type { Medication } from "../domain/medication.ts";
 import { FOLLOW_UP_MIN } from "../domain/reminders.ts";
 import type { Dose } from "../domain/scheduler.ts";
 import { canSnooze, logTiming, MAX_SNOOZES, MINUTE_MS, SNOOZE_MIN, snoozeCount } from "../domain/scheduler.ts";
-import { dosesForDay, nextDose, viewStatus } from "../domain/tracking.ts";
-import { Cavity, DayStrip } from "./Blister.tsx";
-import { Body, Button, Confirm, Heading, Notice, Section, StatusTag } from "./components.tsx";
+import type { DayPart } from "../domain/tracking.ts";
+import { currentStreak, dosesForDay, nextDose, partOfDay, viewStatus } from "../domain/tracking.ts";
+import { formatAmount } from "../i18n/texts.ts";
+import { buzz, play, speak, watchVoice } from "../platform/feedback";
+import { PLANT_STEPS, plantStep } from "./art/things.ts";
+import { Leaves, MedicineTile, PillBox, Plant } from "./Art.tsx";
+import { Body, Button, Card, Confirm, Heading, Hero, IconButton, Notice, StatusTag, useWide } from "./components.tsx";
+import { DayArc } from "./DayArc.tsx";
+import type { IconName } from "./icons.tsx";
+import { Icon } from "./icons.tsx";
+import { Confetti, Pop, useEntrance } from "./motion.tsx";
 import type { Scale } from "./settings.tsx";
 import { useStyles, useUi } from "./settings.tsx";
-import { formatAmount } from "../i18n/texts.ts";
 import type { Palette } from "./theme.ts";
-import { FONT } from "./theme.ts";
+import { FONT, TOUCH } from "./theme.ts";
 
 const UNDO_SECONDS = 12;
+const PART_ICON: Record<DayPart, IconName> = { morning: "sun", afternoon: "cloud", night: "moon" };
 
-export function TodayScreen({ onAdd, wide }: { onAdd: () => void; wide: boolean }) {
+export function TodayScreen({ onAdd, banners }: { onAdd: () => void; banners: React.ReactNode }) {
   const { session, state, medications, t } = useUi();
   const s = useStyles(makeStyles);
-  /** Dose chosen in the strip; without one, the next dose is shown. */
+  const wide = useWide();
+  /** Dose chosen in the list; without one, the next dose is shown. */
   const [chosen, setChosen] = useState<string | null>(null);
-  const { data, now } = state;
+  const [parties, setParties] = useState(0);
+  const { data, now, preferences: p } = state;
   const byId = new Map(medications.map((m) => [m.id, m]));
   const today = dosesForDay(data.doses, now);
-  const next = nextDose(data.doses, now);
-  const focus = data.doses.find((d) => d.id === chosen) ?? next;
-  const taken = today.filter((d) => d.status === "taken").length;
+  const focus = data.doses.find((d) => d.id === chosen) ?? nextDose(data.doses, now);
+  const count = (status: string) => today.filter((d) => viewStatus(d, now) === status).length;
+  const taken = count("taken");
   const date = now.toLocaleDateString(t.locale, { weekday: "long", day: "numeric", month: "long" });
+  const hello = `${t.today.hello[partOfDay(now)]}${p.name.trim() ? `, ${p.name.trim()}` : ""}`;
+  const last = taken + 1 === today.length;
+
+  const celebrate = () => {
+    buzz();
+    if (p.sounds) play(last ? "complete" : "taken");
+    if (last) setParties((n) => n + 1);
+  };
 
   if (medications.length === 0) {
     return (
-      <View style={s.empty} testID="empty">
-        <View style={s.emptyPack}>{[0, 1, 2].map((i) => <Cavity key={i} status="pending" size={84} turned={i === 1} />)}</View>
-        <Heading level={1}>{t.today.emptyTitle}</Heading>
-        <Body>{t.today.emptyText}</Body>
-        <Button title={t.medicines.add} kind="primary" icon="plus" onPress={onAdd} testID="empty-add" />
-        <Button title={t.sample.load} kind="quiet" onPress={() => session.loadSamples()} testID="load-samples" />
-        <Body muted small>{t.disclaimer}</Body>
+      <View testID="empty">
+        <Hero>
+          <View style={s.emptyHero}>
+            <Heading level={1} onHero>{hello}</Heading>
+            <PillBox width={280} />
+          </View>
+        </Hero>
+        <View style={s.page}>
+          {banners}
+          <Card>
+            <Heading>{t.today.emptyTitle}</Heading>
+            <Body>{t.today.emptyText}</Body>
+            <Button title={t.medicines.add} kind="primary" icon="plus" big onPress={onAdd} testID="empty-add" />
+            <Button title={t.sample.load} onPress={() => session.loadSamples()} testID="load-samples" />
+          </Card>
+          <Body muted small>{t.disclaimer}</Body>
+        </View>
       </View>
     );
   }
 
   return (
     <View>
-      <View style={s.head}>
-        <Heading level={1}>{date.charAt(0).toUpperCase() + date.slice(1)}</Heading>
-        {today.length > 0 && <Body muted testID="today-count">{t.today.count(taken, today.length)}</Body>}
-      </View>
-      <UndoBanner byId={byId} />
-      <View style={wide ? s.columns : undefined}>
-        <View style={wide ? s.column : undefined}>
-          {focus ? <DosePanel key={focus.id} dose={focus} med={byId.get(focus.medicationId)!} onDone={() => setChosen(null)} />
-            : <View style={s.panel} testID="all-done"><Heading>{t.today.allDone}</Heading></View>}
+      <Confetti run={parties} />
+      <Hero style={s.hero}>
+        <Leaves width={96} tone="mint" style={s.heroLeaf} />
+        <View style={s.heroTop}>
+          <View style={s.flex}>
+            <Heading level={1} onHero>{hello}</Heading>
+            <Body onHero>{date.charAt(0).toUpperCase() + date.slice(1)}</Body>
+          </View>
+          {today.length > 0 && <DayRing taken={taken} total={today.length} />}
         </View>
-        <View style={wide ? s.column : s.side}>
-          {today.length === 0 ? <Body muted>{t.today.none}</Body> : (
-            <>
-              <DayStrip label={t.today.list} onPress={setChosen} doses={today.map((d) => {
-                const status = viewStatus(d, now);
-                return { id: d.id, time: formatTime(d.time), name: byId.get(d.medicationId)!.name, status, statusText: t.status[status], current: d.id === focus?.id };
-              })} />
-              <Section title={t.today.list}>
-                {today.map((d) => <DoseRow key={d.id} dose={d} med={byId.get(d.medicationId)!} />)}
-              </Section>
-            </>
-          )}
+        {today.length > 0 && <DayArc doses={today} label={t.today.arc(taken, count("pending"), count("missed"))} />}
+      </Hero>
+      <View style={[s.page, s.lifted]}>
+        {banners}
+        <UndoBanner byId={byId} />
+        <View style={wide ? s.columns : s.stack}>
+          <View style={[s.stack, wide && s.mainColumn]}>
+            {focus ? <DoseCard key={focus.id} dose={focus} med={byId.get(focus.medicationId)!} onDone={() => setChosen(null)} onTaken={celebrate} /> : (
+              <Card testID="all-done" style={s.center}>
+                <Plant step={4} width={170} />
+                <Heading>{t.today.allDone}</Heading>
+                <Body muted>{t.today.allDoneText}</Body>
+              </Card>
+            )}
+            <PlantCard />
+          </View>
+          <View style={wide ? s.sideColumn : undefined}>
+            {today.length === 0 ? <Card><Body muted>{t.today.none}</Body></Card>
+              : <Timeline doses={today} byId={byId} focus={focus?.id} onChoose={setChosen} onTaken={celebrate} />}
+          </View>
         </View>
+        <Body muted small>{t.disclaimer}</Body>
       </View>
-      <View style={s.foot}><Body muted small>{t.disclaimer}</Body></View>
+    </View>
+  );
+}
+
+const RING = 2 * Math.PI * 34;
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+
+function DayRing({ taken, total }: { taken: number; total: number }) {
+  const { colors: c, t } = useUi();
+  const s = useStyles(makeStyles);
+  const value = useEntrance(taken, 800);
+  return (
+    <View style={s.ring}>
+      <Svg width={84} height={84} viewBox="0 0 84 84" aria-hidden style={s.ringArt}>
+        <Circle cx={42} cy={42} r={34} stroke={c.onHeroMuted} strokeOpacity={0.3} strokeWidth={9} fill="none" />
+        <AnimatedCircle cx={42} cy={42} r={34} stroke={c.sun} strokeWidth={9} strokeLinecap="round" fill="none" strokeDasharray={`${RING}`}
+          strokeDashoffset={value.interpolate({ inputRange: [0, 1], outputRange: [RING, RING * (1 - taken / total)] })} opacity={taken === 0 ? 0 : 1} />
+      </Svg>
+      <View role="img" aria-label={t.today.count(taken, total)}><Text style={s.ringText} testID="today-count">{`${taken}/${total}`}</Text></View>
     </View>
   );
 }
@@ -82,137 +138,204 @@ function relative(dose: Dose, now: Date, t: ReturnType<typeof useUi>["t"]): stri
 }
 
 /** One dose with everything that can be done with it. */
-function DosePanel({ dose, med, onDone }: { dose: Dose; med: Medication; onDone: () => void }) {
+function DoseCard({ dose, med, onDone, onTaken }: { dose: Dose; med: Medication; onDone: () => void; onTaken: () => void }) {
   const { session, state, t } = useUi();
   const s = useStyles(makeStyles);
   const [asking, setAsking] = useState<"taken" | "skipped" | null>(null);
-  const { now, risk } = state;
+  const [voice, setVoice] = useState(false);
+  const { now, risk, preferences: { lang, smartReminders, largeText } } = state;
+  useEffect(() => watchVoice(lang, setVoice), [lang]);
   const status = viewStatus(dose, now);
   const pending = status === "pending";
   const due = pending && dose.time.getTime() <= now.getTime();
   const estimate = pending ? risk.doses.get(dose.id) : undefined;
   const tomorrow = dose.time.toDateString() !== now.toDateString() && pending;
+  const amount = formatAmount(med.doseAmount, med.doseUnit, lang);
 
   const log = (value: "taken" | "skipped", confirmed = false) => {
     const result = session.log(dose.id, value, confirmed);
-    if (result === "confirm") setAsking(value); else { setAsking(null); onDone(); }
+    if (result === "confirm") { setAsking(value); return; }
+    if (result === "done" && value === "taken") onTaken();
+    setAsking(null);
+    onDone();
   };
 
   return (
-    <View style={s.panel} testID="dose-panel">
-      <View style={s.panelTop}>
-        <View style={s.panelText}>
-          <Text style={[s.label, due && s.labelDue]} testID="next-label">{due ? t.today.due : pending ? t.today.next : t.status[status]}</Text>
+    <Card testID="dose-panel" style={[s.dose, due && s.doseDue]}>
+      <View style={s.doseTop}>
+        <View style={s.when}>
+          <View style={[s.pill, due && s.pillDue]}><Text style={[s.pillText, due && s.pillTextDue]} testID="next-label">{due ? t.today.due : pending ? t.today.next : t.status[status]}</Text></View>
           <Text style={s.time} testID="next-time">{formatTime(dose.time)}</Text>
           {pending && <Body muted>{tomorrow ? `${t.today.tomorrow}, ${relative(dose, now, t)}` : relative(dose, now, t)}</Body>}
         </View>
-        <Cavity status={status} size={116} />
+        <Pop on={dose.id}><MedicineTile med={med} size={largeText ? 104 : 128} /></Pop>
       </View>
       <View>
         <Text style={s.name} testID="next-name">{med.name}</Text>
-        <Body testID="next-amount">{formatAmount(med.doseAmount, med.doseUnit, state.preferences.lang)}</Body>
+        <Text style={s.amount} testID="next-amount">{amount}</Text>
       </View>
-
-      {estimate?.high && (
-        <Notice tone="warning" testID="risk-notice">
-          <Heading level={3}>{t.today.risk.title}</Heading>
-          <Body small>{[t.today.risk.percent(Math.round(estimate.risk * 100)), ...estimate.reasons.slice(0, 2).map((r) => t.today.risk.reasons[r.feature])].join(" ")}</Body>
-          {state.preferences.smartReminders && <Body small>{t.today.risk.again(FOLLOW_UP_MIN)}</Body>}
-        </Notice>
-      )}
 
       {asking && (
         <Confirm question={t.today.earlyTitle(formatTime(dose.time))} text={t.today.earlyText} yes={asking === "taken" ? t.today.earlyYes : t.today.earlySkip} danger={false}
           onYes={() => log(asking, true)} onNo={() => setAsking(null)} testID="confirm-early" />
       )}
       {pending && !asking && (
-        <View style={s.actions}>
-          <Button title={t.today.take} kind="primary" icon="check" onPress={() => log("taken")} testID="take" />
-          <View style={s.secondary}>
-            {canSnooze(dose) && <Button title={t.today.snooze(SNOOZE_MIN)} icon="bell" onPress={() => session.snooze(dose.id)} testID="snooze" style={s.grow} />}
-            <Button title={t.today.skip} onPress={() => log("skipped")} testID="skip" style={s.grow} />
+        <>
+          <Button title={t.today.take} kind="primary" icon="check" big onPress={() => log("taken")} testID="take" />
+          <View style={s.actions}>
+            {canSnooze(dose) && <IconButton title={t.today.snoozeShort(SNOOZE_MIN)} label={t.today.snooze(SNOOZE_MIN)} icon="bell" onPress={() => session.snooze(dose.id)} testID="snooze" />}
+            {voice && <IconButton title={t.today.listen} icon="speaker" onPress={() => speak(t.today.spoken(med.name, amount, formatTime(dose.time)), lang)} testID="listen" />}
+            <IconButton title={t.today.skipShort} label={t.today.skip} icon="cross" onPress={() => log("skipped")} testID="skip" />
           </View>
           {snoozeCount(dose) > 0 && <Body muted small>{t.today.postponed(snoozeCount(dose), MAX_SNOOZES)}</Body>}
-        </View>
+        </>
       )}
-      {status === "missed" && logTiming(dose, now) === "late" && <Button title={t.today.tookLate} kind="primary" icon="check" onPress={() => log("taken")} testID="take-late" />}
+      {status === "missed" && logTiming(dose, now) === "late" && <Button title={t.today.tookLate} kind="primary" icon="check" big onPress={() => log("taken")} testID="take-late" />}
       {(status === "taken" || status === "skipped") && <Button title={t.today.undo} icon="undo" hint={t.today.undoHint} onPress={() => session.undo(dose.id)} testID="undo-chosen" />}
-    </View>
+
+      {estimate?.high && (
+        <Notice tone="warning" testID="risk-notice">
+          <Heading level={3}>{t.today.risk.title}</Heading>
+          <Body small>{[t.today.risk.percent(Math.round(estimate.risk * 100)), ...estimate.reasons.slice(0, 2).map((r) => t.today.risk.reasons[r.feature])].join(" ")}</Body>
+          {smartReminders && <Body small>{t.today.risk.again(FOLLOW_UP_MIN)}</Body>}
+        </Notice>
+      )}
+    </Card>
   );
 }
 
-/** One dose of the list. A dose missed by accident can be corrected here too (DEF-12). */
-export function DoseRow({ dose, med, date }: { dose: Dose; med: Medication; date?: string }) {
+/** The plant that grows with the complete days in a row. It never shrinks on screen with a scolding text: it just starts again. */
+export function PlantCard() {
+  const { state, t } = useUi();
+  const s = useStyles(makeStyles);
+  const days = currentStreak(state.data.doses, state.now);
+  const step = plantStep(days);
+  const next = PLANT_STEPS[step + 1];
+  return (
+    <Card testID="plant" style={s.plant}>
+      <Plant step={step} width={118} />
+      <View style={s.plantText}>
+        <Heading>{t.plant.stages[step]}</Heading>
+        {days > 0 && <Text style={s.streak} testID="streak">{t.progress.complete(days)}</Text>}
+        <Body muted small>{next === undefined ? t.plant.top : t.plant.next(next - days)}</Body>
+      </View>
+    </Card>
+  );
+}
+
+/** Doses of the day grouped by morning, afternoon and night. */
+function Timeline({ doses, byId, focus, onChoose, onTaken }: { doses: Dose[]; byId: Map<string, Medication>; focus?: string; onChoose: (id: string) => void; onTaken: () => void }) {
+  const { t, colors: c } = useUi();
+  const s = useStyles(makeStyles);
+  const groups: { part: DayPart; doses: Dose[] }[] = [];
+  for (const d of doses) {
+    const part = partOfDay(d.time);
+    const last = groups.at(-1);
+    if (last && last.part === part) last.doses.push(d); else groups.push({ part, doses: [d] });
+  }
+  return (
+    <Card title={t.today.list} icon="clock">
+      {groups.map((g) => (
+        <View key={g.doses[0].id} style={s.group}>
+          <View style={s.groupHead}><Icon name={PART_ICON[g.part]} size={20} color={c.muted} /><Text style={s.groupText}>{t.today.parts[g.part]}</Text></View>
+          {g.doses.map((d) => <DoseRow key={d.id} dose={d} med={byId.get(d.medicationId)!} current={d.id === focus} onPress={() => onChoose(d.id)} onTaken={onTaken} />)}
+        </View>
+      ))}
+    </Card>
+  );
+}
+
+/** One dose of a list. A dose missed by accident can be corrected here too (DEF-12). */
+export function DoseRow({ dose, med, date, current = false, onPress, onTaken }: { dose: Dose; med: Medication; date?: string; current?: boolean; onPress?: () => void; onTaken?: () => void }) {
   const { session, state, t } = useUi();
   const s = useStyles(makeStyles);
   const status = viewStatus(dose, state.now);
   const late = status === "missed" && logTiming(dose, state.now) === "late";
-  return (
-    <View style={s.row} testID={`row-${dose.id}`}>
-      <View style={s.rowTime}>
-        <Text style={s.rowClock}>{formatTime(dose.time)}</Text>
-        {date !== undefined && <Body muted small>{date}</Body>}
-      </View>
+  const time = formatTime(dose.time);
+  const content = (
+    <>
+      <MedicineTile med={med} size={48} />
       <View style={s.rowText}>
-        <Body>{med.name}</Body>
-        <Body muted small>{formatAmount(med.doseAmount, med.doseUnit, state.preferences.lang)}{status === "taken" && dose.loggedAt && logTiming(dose, dose.loggedAt) === "late" ? `, ${t.progress.late}` : ""}</Body>
+        <Text style={s.rowName}>{med.name}</Text>
+        <Body muted small>{`${date === undefined ? "" : `${date}, `}${time}, ${formatAmount(med.doseAmount, med.doseUnit, state.preferences.lang)}${status === "taken" && dose.loggedAt && logTiming(dose, dose.loggedAt) === "late" ? `, ${t.progress.late}` : ""}`}</Body>
       </View>
       <StatusTag status={status} />
-      {late && <Button title={t.today.tookLate} label={`${t.today.tookLate}: ${med.name}, ${formatTime(dose.time)}`} onPress={() => session.log(dose.id, "taken")} testID={`late-${dose.id}`} />}
+    </>
+  );
+  return (
+    <View testID={`row-${dose.id}`} style={[s.row, current && s.rowCurrent]}>
+      {onPress
+        ? <Pressable onPress={onPress} role="button" aria-label={`${med.name}, ${time}, ${t.status[status]}`} aria-current={current ? "true" : undefined} testID={`choose-${dose.id}`} style={({ pressed }) => [s.rowMain, pressed && s.pressed]}>{content}</Pressable>
+        : <View style={s.rowMain}>{content}</View>}
+      {late && <Button title={t.today.tookLate} label={`${t.today.tookLate}: ${med.name}, ${time}`} onPress={() => { if (session.log(dose.id, "taken") === "done") onTaken?.(); }} testID={`late-${dose.id}`} style={s.late} />}
     </View>
   );
 }
 
 /** Confirms the logged dose and lets the user correct a wrong tap. */
 function UndoBanner({ byId }: { byId: Map<string, Medication> }) {
-  const { session, state, t } = useUi();
+  const { session, state, t, colors: c } = useUi();
   const s = useStyles(makeStyles);
-  const size = useRef(new Animated.Value(1)).current;
   const action = state.lastAction;
-
   useEffect(() => {
     if (!action) return;
-    void AccessibilityInfo.isReduceMotionEnabled().then((reduced) => {
-      if (reduced) return;
-      size.setValue(0.6);
-      Animated.spring(size, { toValue: 1, friction: 4, tension: 120, useNativeDriver: Platform.OS !== "web" }).start();
-    });
     const timer = setTimeout(session.forgetLastAction, UNDO_SECONDS * 1000);
     return () => clearTimeout(timer);
-  }, [action, session, size]);
-
+  }, [action, session]);
   if (!action) return null;
   const med = byId.get(state.data.doses.find((d) => d.id === action.doseId)!.medicationId)!;
+  const taken = action.status === "taken";
   return (
-    <View role="status" style={s.undo} testID="undo-banner">
-      <Animated.View style={{ transform: [{ scale: size }] }}><Cavity status={action.status} size={44} /></Animated.View>
-      <View style={s.grow}><Body>{t.today.marked(med.name, action.status)}</Body></View>
-      <Button title={t.today.undo} icon="undo" hint={t.today.undoHint} onPress={() => session.undo(action.doseId)} testID="undo" />
+    <View role="status" style={[s.undo, !taken && s.undoSkipped]} testID="undo-banner">
+      <Pop on={action} style={[s.undoIcon, { backgroundColor: taken ? c.taken : c.skipped }]}><Icon name={taken ? "check" : "dash"} size={26} color={c.surface} weight={3.4} /></Pop>
+      <View style={s.flex}><Text style={s.rowName}>{t.today.marked(med.name, action.status)}</Text></View>
+      <Button title={t.today.undo} icon="undo" kind="quiet" hint={t.today.undoHint} onPress={() => session.undo(action.doseId)} testID="undo" />
     </View>
   );
 }
 
 const makeStyles = (c: Palette, f: Scale) => StyleSheet.create({
-  empty: { gap: 16, paddingTop: 24, maxWidth: 520 },
-  emptyPack: { flexDirection: "row", backgroundColor: c.foil, borderRadius: 24, padding: 16, gap: 8, alignSelf: "flex-start" },
-  head: { gap: 2, marginBottom: 16 },
-  columns: { flexDirection: "row", gap: 36, alignItems: "flex-start" },
-  column: { flex: 1 },
-  side: { marginTop: 20 },
-  panel: { backgroundColor: c.surface, borderRadius: 22, padding: 20, gap: 18, borderWidth: 1, borderColor: c.line },
-  panelTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  panelText: { flex: 1 },
-  label: { fontFamily: FONT.semibold, fontSize: f(18), color: c.muted },
-  labelDue: { color: c.primary },
-  time: { fontFamily: FONT.heavy, fontSize: f(64), lineHeight: f(70), color: c.ink, fontVariant: ["tabular-nums"], letterSpacing: -1 },
+  flex: { flex: 1 },
+  page: { padding: 16, gap: 16, width: "100%", maxWidth: 1120, alignSelf: "center" },
+  lifted: { marginTop: -30 },
+  stack: { gap: 16 },
+  columns: { flexDirection: "row", gap: 20, alignItems: "flex-start" },
+  mainColumn: { flex: 1.08 },
+  sideColumn: { flex: 1 },
+  center: { alignItems: "center" },
+  emptyHero: { alignItems: "center", gap: 12, paddingBottom: 8 },
+  hero: { paddingBottom: 46, gap: 6 },
+  heroLeaf: { position: "absolute", right: 96, top: -44, opacity: 0.16 },
+  heroTop: { flexDirection: "row", alignItems: "center", gap: 14 },
+  ring: { width: 84, height: 84, alignItems: "center", justifyContent: "center" },
+  ringArt: { position: "absolute", transform: [{ rotate: "-90deg" }] },
+  ringText: { fontFamily: FONT.heavy, fontSize: Math.min(24, f(21)), color: c.onHero },
+  dose: { gap: 16, borderWidth: 2, borderColor: "transparent" },
+  doseDue: { borderColor: c.primary },
+  doseTop: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12 },
+  when: { flexGrow: 1, flexShrink: 1, flexBasis: 165 },
+  pill: { alignSelf: "flex-start", backgroundColor: c.sunken, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 5 },
+  pillDue: { backgroundColor: c.primary },
+  pillText: { fontFamily: FONT.semibold, fontSize: f(16), color: c.ink },
+  pillTextDue: { color: c.onPrimary },
+  time: { fontFamily: FONT.heavy, fontSize: Math.min(64, f(58)), lineHeight: 72, color: c.ink, fontVariant: ["tabular-nums"], letterSpacing: -1.5 },
   name: { fontFamily: FONT.heavy, fontSize: f(26), lineHeight: f(32), color: c.ink },
-  actions: { gap: 12 },
-  secondary: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  grow: { flexGrow: 1, flexShrink: 1 },
-  row: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: c.line },
-  rowTime: { minWidth: 64 },
-  rowClock: { fontFamily: FONT.heavy, fontSize: f(19), color: c.ink, fontVariant: ["tabular-nums"] },
-  rowText: { flex: 1, minWidth: 130 },
-  undo: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: c.takenSoft, borderRadius: 14, padding: 10, marginBottom: 16 },
-  foot: { marginTop: 32 },
+  amount: { fontFamily: FONT.semibold, fontSize: f(20), lineHeight: f(28), color: c.muted },
+  actions: { flexDirection: "row", gap: 6 },
+  plant: { flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 12 },
+  plantText: { flex: 1, gap: 2 },
+  streak: { fontFamily: FONT.heavy, fontSize: f(18), lineHeight: f(25), color: c.taken },
+  group: { gap: 4 },
+  groupHead: { flexDirection: "row", alignItems: "center", gap: 8, paddingTop: 6 },
+  groupText: { fontFamily: FONT.semibold, fontSize: f(16), color: c.muted },
+  row: { gap: 8, borderRadius: 18, padding: 8, marginHorizontal: -8 },
+  rowCurrent: { backgroundColor: c.sunken },
+  rowMain: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12, minHeight: TOUCH, borderRadius: 14 },
+  late: { alignSelf: "flex-start", marginLeft: 60 },
+  rowText: { flex: 1, minWidth: 120 },
+  rowName: { fontFamily: FONT.bold, fontSize: f(17), lineHeight: f(23), color: c.ink },
+  pressed: { opacity: 0.7 },
+  undo: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: c.takenSoft, borderRadius: 20, padding: 12 },
+  undoSkipped: { backgroundColor: c.skippedSoft },
+  undoIcon: { width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center" },
 });

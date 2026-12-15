@@ -11,6 +11,7 @@ const HOST = process.env.HOST ?? "127.0.0.1";
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".webmanifest": "application/manifest+json", ".ico": "image/x-icon", ".png": "image/png", ".ttf": "font/ttf", ".gz": "application/gzip",
+  ".wav": "audio/wav", ".mp4": "video/mp4", ".jpg": "image/jpeg",
 };
 const COMPRESSED = new Set([".html", ".js", ".css", ".json", ".webmanifest", ".ttf"]);
 const config = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "..", "vercel.json"), "utf8"));
