@@ -10,9 +10,10 @@ const DATA = "medifacil-data-v1";
  * the app promises that the data never leaves the device (RNF-04).
  */
 export const test = base.extend<{ watch: void }>({
-  watch: [async ({ context }, use) => {
+  watch: [async ({ context, baseURL }, use) => {
     const problems: string[] = [];
-    context.on("request", (r) => { if (!/^(blob:|data:|https?:\/\/localhost[:/])/.test(r.url())) problems.push(`request to ${r.url()}`); });
+    const own = (url: string) => /^(blob|data):/.test(url) || new URL(url).origin === new URL(baseURL!).origin;
+    context.on("request", (r) => { if (!own(r.url())) problems.push(`request to ${r.url()}`); });
     context.on("response", (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
     context.on("weberror", (e) => problems.push(`exception: ${e.error().message}`));
     context.on("console", (m) => { if (m.type() === "error" && !m.text().includes("ERR_INTERNET_DISCONNECTED")) problems.push(`console: ${m.text()}`); });

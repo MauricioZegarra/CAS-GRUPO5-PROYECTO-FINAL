@@ -134,10 +134,10 @@ test.describe("Security", () => {
     for (const path of ["/../package.json", "/%2e%2e/package.json", "/..%5cpackage.json"]) expect((await request.get(path)).status(), path).not.toBe(200);
   });
 
-  test("E2E-50 the browser refuses to send the data to another server, even if the code tried (RNF-04)", async ({ browser }) => {
+  test("E2E-50 the browser refuses to send the data to another server, even if the code tried (RNF-04)", async ({ browser, baseURL }) => {
     const context = await browser.newContext(); // without the general watch: here the refused request is the expected result
     const page = await context.newPage();
-    await page.goto("http://localhost:4183/");
+    await page.goto(baseURL!);
     const sent = await page.evaluate(() => fetch("https://example.com/", { method: "POST", body: "data" }).then(() => "sent", () => "refused"));
     expect(sent).toBe("refused");
     await context.close();
