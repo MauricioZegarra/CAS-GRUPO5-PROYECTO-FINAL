@@ -61,7 +61,7 @@ Quien escribe un cambio no lo aprueba.
 2. **Prueba.** Se escribe antes o junto con el código y se cita en el requisito. La puerta falla con una prueba sin dueño.
 3. **Código.** Tipos estrictos y ESLint sin hallazgos.
 4. **Revisión.** Corrección, claridad, arquitectura, seguridad y rendimiento.
-5. **Puerta rápida** en cada envío (GitHub Actions): `npm run quality:fast`.
+5. **Puerta rápida** en cada envío (GitHub Actions): `npm run quality:fast`. Los demás flujos están en [15](15-automatizacion.md).
 6. **Puerta completa** antes de publicar: `npm run quality`.
 7. **Despliegue y comprobación** de la dirección publicada.
 

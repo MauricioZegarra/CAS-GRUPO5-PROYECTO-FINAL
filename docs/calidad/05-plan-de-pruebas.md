@@ -52,6 +52,8 @@ Además de su propia comprobación, cada prueba de punta a punta falla si hay un
 
 ## 5. Cómo repetirlas
 
+En Windows basta con `MediFacil.bat`, que instala lo que falte y muestra un menú ([15](15-automatizacion.md)). Con comandos:
+
 ```powershell
 npm ci
 ```

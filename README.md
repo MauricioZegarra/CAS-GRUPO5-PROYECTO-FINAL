@@ -4,6 +4,8 @@ Recordatorio de medicinas para personas mayores. Se le puede hablar, reconoce pa
 
 [Abrir la aplicación](https://medifacil-teal.vercel.app), [tablero de calidad](https://medifacil-teal.vercel.app/calidad/), [documentación](docs/README.md) y [documentos para descargar](entregables/README.md).
 
+[![Calidad](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/calidad.yml/badge.svg?branch=feat/medifacil-2.0)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/calidad.yml) [![Probar las pruebas](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/probar-las-pruebas.yml/badge.svg?branch=feat/medifacil-2.0)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/probar-las-pruebas.yml) [![Android](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/android.yml/badge.svg?branch=feat/medifacil-2.0)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/android.yml) [![Lanzador de Windows](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/lanzador.yml/badge.svg?branch=feat/medifacil-2.0)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/lanzador.yml) [![CodeQL](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/codeql.yml/badge.svg?branch=feat/medifacil-2.0)](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/codeql.yml)
+
 ![Pantallas de MediFácil](docs/img/pantallas.png)
 
 Proyecto final del Grupo 5, curso de Calidad de Software, Universidad Nacional de San Agustín de Arequipa, 2026. Docente: Jesús Martín Silva Fernández.
@@ -27,7 +29,8 @@ Funciona en español e inglés, de día y de noche, sin internet y sin cuenta. N
 |---|---|
 | Navegador o celular | [medifacil-teal.vercel.app](https://medifacil-teal.vercel.app); se instala desde el menú del navegador |
 | Android | Paquete `medifacil-android` de la última ejecución de [Android en Actions](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/actions/workflows/android.yml) |
-| Tu computadora | Node 22.13 o superior y los comandos de abajo |
+| Windows, sin instalar nada antes | Doble clic en [`MediFacil.bat`](MediFacil.bat): prepara la PC y abre un menú con todas las pruebas. También sirve si se copia solo ese archivo |
+| Otro sistema | Node 22.13 o superior y los comandos de abajo |
 
 ```powershell
 npm ci
@@ -57,6 +60,7 @@ flowchart LR
 | Plan y reporte de pruebas | [Plan](docs/calidad/05-plan-de-pruebas.md) e [informe](docs/calidad/06-informe-de-pruebas.md) |
 | Registro de defectos | [Defectos con causa y corrección](docs/calidad/07-registro-de-defectos.md) |
 | Métricas y tablero | [Tablero publicado](https://medifacil-teal.vercel.app/calidad/) |
+| Automatización | [Menú de pruebas y GitHub Actions](docs/calidad/15-automatizacion.md) |
 | Certificación | [Preevaluación y camino](docs/calidad/13-certificacion.md). **El producto no está certificado** |
 | Técnicas del curso | [Cada técnica con su evidencia](docs/calidad/12-tecnicas-del-curso.md) |
 

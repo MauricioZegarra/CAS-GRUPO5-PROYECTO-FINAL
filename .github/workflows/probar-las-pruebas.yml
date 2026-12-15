@@ -1,0 +1,87 @@
+# ¿Las pruebas notarían un error? Inyecta defectos pequeños en cada capa y fallos graves en una copia del producto.
+# Los defectos se repiten cuando cambian el código o las pruebas. Los fallos graves tardan más: cada semana, a mano,
+# o cuando cambian los fallos o el programa que los siembra.
+name: Probar las pruebas
+on:
+  push:
+    branches: [main, "feat/**"]
+    paths: ["src/**", "test/**", "scripts/mutation.mjs", "scripts/mutants.mjs", "scripts/gate-sensitivity.mjs", "quality/fallos-sembrados.json", ".github/workflows/probar-las-pruebas.yml"]
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: probar-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  alcance:
+    name: Qué repetir
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sembrar: ${{ steps.ver.outputs.sembrar }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 2 }
+      - id: ver
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != push ] || git diff --name-only HEAD~1 | grep -qE 'gate-sensitivity|fallos-sembrados|probar-las-pruebas'; then
+            echo "sembrar=si" >> "$GITHUB_OUTPUT"
+          else
+            echo "sembrar=no" >> "$GITHUB_OUTPUT"
+          fi
+  defectos:
+    name: Defectos en ${{ matrix.capa }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        capa: [ai, application, assistant, domain, interop, knowledge, notifications, storage, vision]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node scripts/mutation.mjs --only=src/${{ matrix.capa }}/ --min=85 --out=reports/mutacion-${{ matrix.capa }}.json
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: mutacion-${{ matrix.capa }}
+          path: reports/mutacion-${{ matrix.capa }}.json
+  fallos:
+    name: Fallos graves, parte ${{ matrix.parte }} de 6
+    needs: alcance
+    if: needs.alcance.outputs.sembrar == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - name: Copia del producto, para no romper el original
+        run: git clone -q . ../copia && npm ci --prefix ../copia
+      - run: npx playwright install --with-deps chromium
+        working-directory: ../copia
+      - run: node scripts/gate-sensitivity.mjs --dir=../copia --shard=${{ matrix.parte }}/6 --out=reports/sensibilidad-${{ matrix.parte }}.json
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: sensibilidad-${{ matrix.parte }}
+          path: reports/sensibilidad-${{ matrix.parte }}.json
+  resultado:
+    name: Resultado
+    needs: [defectos, fallos]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { path: partes }
+      - run: node scripts/ci-summary.mjs partes

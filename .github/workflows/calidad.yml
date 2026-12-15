@@ -1,4 +1,5 @@
-# The same checks as the local gate, on a clean machine, for every change.
+# Comprueba cada cambio en máquinas limpias. Primero las pruebas rápidas por técnica; al final decide la puerta de calidad,
+# que es la misma del proyecto (npm run quality:fast) y la misma del menú (MediFacil.bat puerta).
 name: Calidad
 on:
   push:
@@ -11,21 +12,79 @@ concurrency:
   group: calidad-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  estatico:
+    name: Análisis estático
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run metrics
+  unitarias:
+    name: Unitarias en ${{ matrix.sistema }}
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+  dependencias:
+    name: Vulnerabilidades conocidas
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm audit
+  caracteristicas:
+    name: ${{ matrix.nombre }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nombre: Accesibilidad, pruebas: "40|41|42|43|44|45|54|85" }
+          - { nombre: Seguridad, pruebas: "49|50|51|77|78" }
+          - { nombre: Rendimiento, pruebas: "52|53|56" }
+          - { nombre: Fiabilidad, pruebas: "22|33|46|47|48|64" }
+          - { nombre: Protección de la persona, pruebas: "03|07|08|13|58|65|66|67|71|81" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:web
+      - run: npx playwright test -g "E2E-(${{ matrix.pruebas }}) "
   puerta:
     name: Puerta de calidad
+    needs: [estatico, unitarias, dependencias, caracteristicas]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
+        with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run quality:fast
+      - name: Resultado en la página de la ejecución
+        if: ${{ !cancelled() }}
+        run: node scripts/ci-summary.mjs
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: evidencias
           path: |

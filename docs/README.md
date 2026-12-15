@@ -29,6 +29,8 @@
 | 11 | [Seguridad y privacidad](calidad/11-seguridad-y-privacidad.md) | A mano |
 | 12 | [Técnicas del curso y su evidencia](calidad/12-tecnicas-del-curso.md) | A mano |
 | 13 | [Camino a la certificación](calidad/13-certificacion.md) | A mano |
+| 14 | [Pruebas en Android](calidad/14-pruebas-en-android.md) | A mano |
+| 15 | [Automatización: menú de pruebas y GitHub Actions](calidad/15-automatizacion.md) | A mano |
 
 **Generado** quiere decir que `npm run quality:docs` lo escribe con los resultados de la última ejecución. Editarlo a mano no sirve: la próxima vez se reemplaza.
 

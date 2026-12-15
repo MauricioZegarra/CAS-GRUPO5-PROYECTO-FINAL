@@ -1,0 +1,46 @@
+# El archivo MediFacil.bat debe servir en otra computadora. Se prueba en un Windows limpio, de dos formas:
+# dentro del proyecto, y solo, en una carpeta vacía y sin Node.js ni Git a la vista.
+name: Lanzador de Windows
+on:
+  push:
+    branches: [main, "feat/**"]
+    paths: ["MediFacil.bat", "scripts/menu.ps1", "scripts/demo-defect.mjs", "package-lock.json", ".github/workflows/lanzador.yml"]
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proyecto:
+    name: Dentro del proyecto
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults: { run: { shell: cmd } }
+    steps:
+      - uses: actions/checkout@v7
+      - run: MediFacil.bat verificar
+      - run: MediFacil.bat estatico
+      - run: MediFacil.bat unitarias
+      - run: MediFacil.bat fiabilidad
+      - run: MediFacil.bat romper S-08
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with: { name: registros-del-menu, path: reports/menu/ }
+  otra-pc:
+    name: En otra PC, solo el archivo
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Copiar solo el archivo, quitar Node.js y Git de la ruta y ejecutar
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory "$env:RUNNER_TEMP\solo", "$env:RUNNER_TEMP\persona" | Out-Null
+          Copy-Item MediFacil.bat "$env:RUNNER_TEMP\solo"
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\WindowsPowerShell\v1.0"
+          $env:USERPROFILE = "$env:RUNNER_TEMP\persona"
+          Set-Location "$env:RUNNER_TEMP\solo"
+          foreach ($opcion in "verificar", "unitarias", "proteccion") {
+            & cmd.exe /c ".\MediFacil.bat $opcion"
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }

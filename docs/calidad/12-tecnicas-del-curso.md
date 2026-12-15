@@ -45,7 +45,7 @@ Cada fila dice qué técnica se usó, dónde se ve y cómo comprobarlo. La últi
 | Pruebas basadas en propiedades | Guardar y recuperar devuelve lo mismo con miles de casos | `fast-check` | Hecho |
 | Pruebas de contrato | El mismo conjunto para SQLite y el navegador; FHIR contra el esquema oficial | TC-139 a TC-157, TC-237 | Hecho |
 | Pruebas de punta a punta | Recorridos completos en un navegador real | `e2e/` | Hecho |
-| Regresión automatizada | Todo se repite en cada envío | `.github/workflows/calidad.yml` | Hecho |
+| Regresión automatizada | Todo se repite en cada envío, en Linux, Windows y macOS | [15](15-automatizacion.md) | Hecho |
 | Accesibilidad | axe-core en día, noche, texto grande y escritorio | E2E-40 a E2E-45 | Automática hecha; con personas, pendiente |
 | Rendimiento y volumen | Un año de historial: 8 760 dosis | E2E-52, E2E-53 | Hecho |
 | Seguridad | Código en un nombre, archivo ajeno, petición no permitida | E2E-49 a E2E-51 | Hecho |

@@ -1,0 +1,26 @@
+# La versión publicada: ¿abre, protege, cambia de idioma y funciona sin internet?
+# Solo cuatro pruebas, porque el alojamiento toma la batería completa por un ataque.
+name: Versión publicada
+on:
+  push:
+    branches: [main, "feat/**"]
+    paths: ["e2e/**", "vercel.json", ".github/workflows/publicado.yml"]
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  humo:
+    name: Prueba de humo
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+        env:
+          E2E_URL: https://medifacil-teal.vercel.app
