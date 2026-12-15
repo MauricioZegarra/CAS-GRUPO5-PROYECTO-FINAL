@@ -1,197 +1,238 @@
 {
-  "nota": "Análisis de modos de falla. NPR = severidad × ocurrencia × detección, de 1 a 5 cada uno (5 = peor). Valores propuestos en el análisis, sin datos de campo: el equipo debe revisarlos.",
-  "riesgos": [
-    {
-      "id": "RI-01",
-      "riesgo": "Un aviso no llega a su hora",
-      "causa": "Ahorro de batería, límite de avisos del sistema, permiso negado",
-      "severidad": 5,
-      "ocurrencia": 4,
-      "deteccion": 4,
-      "control": "Alarma exacta, aviso de renovación, estado del permiso visible en Hoy",
-      "evidencia": [
-        "TC-118..TC-120",
-        "TC-163",
-        "TC-165",
-        "E2E-31",
-        "E2E-32"
-      ],
-      "ocurrenciaResidual": 2,
-      "deteccionResidual": 3,
-      "residual": "Algunos fabricantes cierran apps en segundo plano: falta medir en teléfonos reales."
-    },
-    {
-      "id": "RI-02",
-      "riesgo": "La persona toma una dosis doble",
-      "causa": "Registro adelantado o toque repetido; la app no recuerda lo ya tomado",
-      "severidad": 5,
-      "ocurrencia": 3,
-      "deteccion": 3,
-      "control": "Confirmación antes de una dosis adelantada, un registro por toque, deshacer",
-      "evidencia": [
-        "TC-173",
-        "E2E-07",
-        "E2E-08"
-      ],
-      "ocurrenciaResidual": 1,
-      "deteccionResidual": 2,
-      "residual": "La app registra lo que la persona dice, no lo que toma."
-    },
-    {
-      "id": "RI-03",
-      "riesgo": "El médico decide con una adherencia falsa",
-      "causa": "Dosis perdidas que no existieron, muestra mezclada, registros tardíos",
-      "severidad": 4,
-      "ocurrencia": 4,
-      "deteccion": 4,
-      "control": "Definición única de adherencia, muestra declarada, registros tardíos contados aparte",
-      "evidencia": [
-        "TC-67..TC-70",
-        "TC-113..TC-115",
-        "TC-122..TC-124",
-        "E2E-17"
-      ],
-      "ocurrenciaResidual": 1,
-      "deteccionResidual": 2,
-      "residual": "El autorreporte sobreestima la adherencia; el reporte lo advierte."
-    },
-    {
-      "id": "RI-04",
-      "riesgo": "La foto se lee mal y se registra otra medicina",
-      "causa": "Reflejos, letra pequeña, nombres parecidos",
-      "severidad": 5,
-      "ocurrencia": 3,
-      "deteccion": 3,
-      "control": "Solo nombres del catálogo oficial, nada se guarda sin revisión, nombres cortos sin tolerancia a errores",
-      "evidencia": [
-        "TC-214..TC-217",
-        "TC-226",
-        "TC-227",
-        "E2E-10",
-        "E2E-11"
-      ],
-      "ocurrenciaResidual": 2,
-      "deteccionResidual": 2,
-      "residual": "La concentración puede leerse mal: por eso la persona revisa siempre."
-    },
-    {
-      "id": "RI-05",
-      "riesgo": "La persona cree que no hay interacción porque la app no avisó",
-      "causa": "Catálogo limitado a 105 principios activos",
-      "severidad": 5,
-      "ocurrencia": 3,
-      "deteccion": 4,
-      "control": "Lo que no está en el catálogo se muestra como no revisado; el texto pide consultar",
-      "evidencia": [
-        "TC-233",
-        "E2E-15"
-      ],
-      "ocurrenciaResidual": 2,
-      "deteccionResidual": 2,
-      "residual": "Falta la revisión de un químico farmacéutico."
-    },
-    {
-      "id": "RI-06",
-      "riesgo": "La persona suspende un tratamiento por un aviso",
-      "causa": "Texto alarmante o sin contexto",
-      "severidad": 5,
-      "ocurrencia": 2,
-      "deteccion": 3,
-      "control": "Se cita la etiqueta, se pide consultar al médico y nunca se ordena suspender",
-      "evidencia": [
-        "E2E-14"
-      ],
-      "ocurrenciaResidual": 1,
-      "deteccionResidual": 2,
-      "residual": "Falta probar la comprensión con usuarios."
-    },
-    {
-      "id": "RI-07",
-      "riesgo": "Se pierden registros",
-      "causa": "Almacenamiento lleno o bloqueado, actualización, cambio de teléfono",
-      "severidad": 4,
-      "ocurrencia": 3,
-      "deteccion": 4,
-      "control": "Guardar antes de mostrar, migraciones probadas, copia que se comprueba al recuperar",
-      "evidencia": [
-        "TC-139..TC-157",
-        "TC-177",
-        "TC-240",
-        "E2E-22",
-        "E2E-47"
-      ],
-      "ocurrenciaResidual": 1,
-      "deteccionResidual": 2,
-      "residual": "Sin copia, perder el teléfono es perder los datos."
-    },
-    {
-      "id": "RI-08",
-      "riesgo": "Salen datos de salud del dispositivo",
-      "causa": "Servicios de terceros, código malicioso, voces en línea",
-      "severidad": 4,
-      "ocurrencia": 2,
-      "deteccion": 3,
-      "control": "Sin servidor propio ni de terceros, política de contenido que bloquea el envío, voces locales",
-      "evidencia": [
-        "TC-236",
-        "E2E-28",
-        "E2E-49..E2E-51"
-      ],
-      "ocurrenciaResidual": 1,
-      "deteccionResidual": 1,
-      "residual": "Quien tenga el teléfono desbloqueado puede ver los datos."
-    },
-    {
-      "id": "RI-09",
-      "riesgo": "La estimación de olvidos da confianza falsa o alarma de más",
-      "causa": "Modelo entrenado con pacientes simulados, poco historial",
-      "severidad": 3,
-      "ocurrencia": 3,
-      "deteccion": 3,
-      "control": "Sin estimación con menos de 14 dosis, razones visibles, error medido, se puede apagar; nunca quita avisos",
-      "evidencia": [
-        "TC-182",
-        "TC-194",
-        "TC-197",
-        "E2E-19",
-        "E2E-20"
-      ],
-      "ocurrenciaResidual": 2,
-      "deteccionResidual": 2,
-      "residual": "Falta validar con pacientes reales."
-    },
-    {
-      "id": "RI-10",
-      "riesgo": "Un adulto mayor no logra usar la app",
-      "causa": "Letra pequeña, controles juntos, palabras técnicas",
-      "severidad": 3,
-      "ocurrencia": 3,
-      "deteccion": 3,
-      "control": "WCAG 2.2 AA, texto grande, voz, color y forma por medicina, video de ayuda",
-      "evidencia": [
-        "E2E-40..E2E-45",
-        "E2E-24",
-        "E2E-30"
-      ],
-      "ocurrenciaResidual": 2,
-      "deteccionResidual": 2,
-      "residual": "Las pruebas automáticas no reemplazan a personas: ver el plan de usabilidad."
-    },
-    {
-      "id": "RI-11",
-      "riesgo": "La puerta de calidad aprueba un producto roto",
-      "causa": "Pruebas solo del dominio, métricas fáciles de cumplir",
-      "severidad": 4,
-      "ocurrencia": 4,
-      "deteccion": 5,
-      "control": "Mutación en todas las capas y defectos sembrados que la puerta debe rechazar",
-      "evidencia": [
-        "MA-2",
-        "MA-5"
-      ],
-      "ocurrenciaResidual": 1,
-      "deteccionResidual": 2,
-      "residual": "Lo que solo ocurre en un teléfono real sigue fuera de la puerta."
-    }
-  ]
+ "nota": "Análisis de modos de falla. NPR = severidad × ocurrencia × detección, de 1 a 5 cada uno (5 = peor). Valores propuestos en el análisis, sin datos de campo: el equipo debe revisarlos.",
+ "riesgos": [
+  {
+   "id": "RI-01",
+   "riesgo": "Un aviso no llega a su hora",
+   "causa": "Ahorro de batería, límite de avisos del sistema, permiso negado",
+   "severidad": 5,
+   "ocurrencia": 4,
+   "deteccion": 4,
+   "control": "Alarma exacta, aviso de renovación, estado del permiso visible en Hoy",
+   "evidencia": [
+    "TC-118..TC-120",
+    "TC-163",
+    "TC-165",
+    "E2E-31",
+    "E2E-32"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 3,
+   "residual": "Algunos fabricantes cierran apps en segundo plano: falta medir en teléfonos reales."
+  },
+  {
+   "id": "RI-02",
+   "riesgo": "La persona toma una dosis doble",
+   "causa": "Registro adelantado o toque repetido; la app no recuerda lo ya tomado",
+   "severidad": 5,
+   "ocurrencia": 3,
+   "deteccion": 3,
+   "control": "Confirmación antes de una dosis adelantada, un registro por toque, deshacer",
+   "evidencia": [
+    "TC-173",
+    "E2E-07",
+    "E2E-08"
+   ],
+   "ocurrenciaResidual": 1,
+   "deteccionResidual": 2,
+   "residual": "La app registra lo que la persona dice, no lo que toma."
+  },
+  {
+   "id": "RI-03",
+   "riesgo": "El médico decide con una adherencia falsa",
+   "causa": "Dosis perdidas que no existieron, muestra mezclada, registros tardíos",
+   "severidad": 4,
+   "ocurrencia": 4,
+   "deteccion": 4,
+   "control": "Definición única de adherencia, muestra declarada, registros tardíos contados aparte",
+   "evidencia": [
+    "TC-67..TC-70",
+    "TC-113..TC-115",
+    "TC-122..TC-124",
+    "E2E-17"
+   ],
+   "ocurrenciaResidual": 1,
+   "deteccionResidual": 2,
+   "residual": "El autorreporte sobreestima la adherencia; el reporte lo advierte."
+  },
+  {
+   "id": "RI-04",
+   "riesgo": "La foto se lee mal y se registra otra medicina",
+   "causa": "Reflejos, letra pequeña, nombres parecidos",
+   "severidad": 5,
+   "ocurrencia": 3,
+   "deteccion": 3,
+   "control": "Solo nombres del catálogo oficial, nada se guarda sin revisión, nombres cortos sin tolerancia a errores",
+   "evidencia": [
+    "TC-214..TC-217",
+    "TC-226",
+    "TC-227",
+    "E2E-10",
+    "E2E-11"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 2,
+   "residual": "La concentración puede leerse mal: por eso la persona revisa siempre."
+  },
+  {
+   "id": "RI-05",
+   "riesgo": "La persona cree que no hay interacción porque la app no avisó",
+   "causa": "Catálogo limitado a 105 principios activos",
+   "severidad": 5,
+   "ocurrencia": 3,
+   "deteccion": 4,
+   "control": "Lo que no está en el catálogo se muestra como no revisado; el texto pide consultar",
+   "evidencia": [
+    "TC-233",
+    "E2E-15"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 2,
+   "residual": "Falta la revisión de un químico farmacéutico."
+  },
+  {
+   "id": "RI-06",
+   "riesgo": "La persona suspende un tratamiento por un aviso",
+   "causa": "Texto alarmante o sin contexto",
+   "severidad": 5,
+   "ocurrencia": 2,
+   "deteccion": 3,
+   "control": "Se cita la etiqueta, se pide consultar al médico y nunca se ordena suspender",
+   "evidencia": [
+    "E2E-14"
+   ],
+   "ocurrenciaResidual": 1,
+   "deteccionResidual": 2,
+   "residual": "Falta probar la comprensión con usuarios."
+  },
+  {
+   "id": "RI-07",
+   "riesgo": "Se pierden registros",
+   "causa": "Almacenamiento lleno o bloqueado, actualización, cambio de teléfono",
+   "severidad": 4,
+   "ocurrencia": 3,
+   "deteccion": 4,
+   "control": "Guardar antes de mostrar, migraciones probadas, copia que se comprueba al recuperar",
+   "evidencia": [
+    "TC-139..TC-157",
+    "TC-177",
+    "TC-240",
+    "E2E-22",
+    "E2E-47"
+   ],
+   "ocurrenciaResidual": 1,
+   "deteccionResidual": 2,
+   "residual": "Sin copia, perder el teléfono es perder los datos."
+  },
+  {
+   "id": "RI-08",
+   "riesgo": "Salen datos de salud del dispositivo",
+   "causa": "Servicios de terceros, código malicioso, voces en línea",
+   "severidad": 4,
+   "ocurrencia": 2,
+   "deteccion": 3,
+   "control": "Sin servidor propio ni de terceros, política de contenido que bloquea el envío, voces locales",
+   "evidencia": [
+    "TC-236",
+    "E2E-28",
+    "E2E-49..E2E-51"
+   ],
+   "ocurrenciaResidual": 1,
+   "deteccionResidual": 1,
+   "residual": "Quien tenga el teléfono desbloqueado puede ver los datos."
+  },
+  {
+   "id": "RI-09",
+   "riesgo": "La estimación de olvidos da confianza falsa o alarma de más",
+   "causa": "Modelo entrenado con pacientes simulados, poco historial",
+   "severidad": 3,
+   "ocurrencia": 3,
+   "deteccion": 3,
+   "control": "Sin estimación con menos de 14 dosis, razones visibles, error medido, se puede apagar; nunca quita avisos",
+   "evidencia": [
+    "TC-182",
+    "TC-194",
+    "TC-197",
+    "E2E-19",
+    "E2E-20"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 2,
+   "residual": "Falta validar con pacientes reales."
+  },
+  {
+   "id": "RI-10",
+   "riesgo": "Un adulto mayor no logra usar la app",
+   "causa": "Letra pequeña, controles juntos, palabras técnicas",
+   "severidad": 3,
+   "ocurrencia": 3,
+   "deteccion": 3,
+   "control": "WCAG 2.2 AA, texto grande, voz, color y forma por medicina, video de ayuda",
+   "evidencia": [
+    "E2E-40..E2E-45",
+    "E2E-24",
+    "E2E-30"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 2,
+   "residual": "Las pruebas automáticas no reemplazan a personas: ver el plan de usabilidad."
+  },
+  {
+   "id": "RI-11",
+   "riesgo": "La puerta de calidad aprueba un producto roto",
+   "causa": "Pruebas solo del dominio, métricas fáciles de cumplir",
+   "severidad": 4,
+   "ocurrencia": 4,
+   "deteccion": 5,
+   "control": "Mutación en todas las capas y defectos sembrados que la puerta debe rechazar",
+   "evidencia": [
+    "MA-2",
+    "MA-5"
+   ],
+   "ocurrenciaResidual": 1,
+   "deteccionResidual": 2,
+   "residual": "Lo que solo ocurre en un teléfono real sigue fuera de la puerta."
+  },
+  {
+   "id": "RI-12",
+   "riesgo": "Medi entiende otra cosa y guarda un dato clínico equivocado",
+   "causa": "Ruido, acento, nombres parecidos, números dichos con palabras",
+   "severidad": 5,
+   "ocurrencia": 4,
+   "deteccion": 4,
+   "control": "Repite el cambio exacto y espera el «sí», compara varias versiones de lo oído, pregunta lo que falta, límites de cada valor y deshacer",
+   "evidencia": [
+    "TC-305",
+    "TC-307",
+    "TC-308",
+    "TC-311",
+    "TC-314",
+    "TC-328",
+    "E2E-58",
+    "E2E-67",
+    "E2E-68"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 2,
+   "residual": "Una persona puede decir «sí» sin leer ni escuchar: falta medirlo con adultos mayores."
+  },
+  {
+   "id": "RI-13",
+   "riesgo": "Una persona toma una pastilla equivocada porque la app dijo que se parece",
+   "causa": "Muchas pastillas son blancas y redondas; las fotos son de productos de Estados Unidos",
+   "severidad": 5,
+   "ocurrencia": 3,
+   "deteccion": 4,
+   "control": "Siempre «se parece», advertencia visible, el código impreso como vía principal y nunca una identificación",
+   "evidencia": [
+    "TC-318",
+    "TC-322",
+    "E2E-81",
+    "E2E-82"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 3,
+   "residual": "Por el aspecto solo, la pastilla correcta queda primera en 6,6 % de las fotos: la función orienta, no identifica."
+  }
+ ]
 }

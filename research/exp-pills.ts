@@ -13,7 +13,7 @@ import { lookDistance, matchPills, PILLS, plainCode } from "../src/knowledge/pil
 import type { PillLook } from "../src/vision/pill.ts";
 import { readPill } from "../src/vision/pill.ts";
 import { random } from "./simulate.ts";
-import { wilson } from "./stats.ts";
+import { grouped } from "./stats.ts";
 
 const DIR = path.join(import.meta.dirname, "cache", "pills"), OUT = path.join(import.meta.dirname, "out", "pills.json"), READ = path.join(DIR, "readings.json");
 interface Photo { ndc: string; file: string; camera: string; background: string }
@@ -59,35 +59,38 @@ function ranks(rows: typeof test, s: Spread) {
     return 1 + PILLS.filter((p) => p.id !== right.id && lookDistance(r.look, p.look, s) < own).length;
   });
 }
-const share = (v: number[], top: number) => wilson(v.filter((x) => x <= top).length, v.length);
-const look = ranks(test, fitted);
+/** Intervals resample whole pills: two photos, or twenty rounds, of one pill are not independent. */
+interface Ranked { ndc: string; rank: number }
+const share = (v: Ranked[], top: number) => grouped(v, (x) => x.ndc, (x) => x.rank <= top);
+const look: Ranked[] = ranks(test, fitted).map((rank, i) => ({ ndc: test[i].ndc, rank }));
 const coded = test.filter((r) => plainCode(byId.get(r.ndc)!.imprint) !== "").map((r) => {
   const pill = byId.get(r.ndc)!, code = pill.imprint.split(";").find((p) => plainCode(p).length > 1) ?? pill.imprint;
-  return { onlyCode: matchPills(null, code).length, rank: 1 + matchPills(r.look, code).findIndex((m) => m.pill.id === pill.id) };
+  return { ndc: r.ndc, onlyCode: matchPills(null, code).length, rank: 1 + matchPills(r.look, code).findIndex((m) => m.pill.id === pill.id) };
 });
 
 // ------------------------------------------------------------ five medicines of a person
 const next = random(2026), pick = <T>(list: T[]) => list[Math.floor(next() * list.length)];
-interface Trial { right: boolean; nearest: number; own: boolean }
+interface Trial { ndc: string; right: boolean; nearest: number; own: boolean }
 /** `own`: the pill of the photo is one of the five. */
 function trials(rows: typeof test, own: boolean, rounds: number): Trial[] {
   return rows.flatMap((r) => Array.from({ length: rounds }, () => {
     const right = byId.get(r.ndc)!, five = own ? [right] : [];
     while (five.length < 5) { const p = pick(PILLS); if (p.rxcui !== right.rxcui && !five.some((x) => x.rxcui === p.rxcui)) five.push(p); }
     const [best] = five.map((p) => ({ id: p.id, d: lookDistance(r.look, p.look, fitted) })).sort((a, b) => a.d - b.d);
-    return { right: best.id === right.id, nearest: best.d, own };
+    return { ndc: r.ndc, right: best.id === right.id, nearest: best.d, own };
   }));
 }
 /** Highest distance that accepts at most 5 % of the pills of somebody else, chosen with the first half. */
 const strangers = trials(fit, false, 4).map((x) => x.nearest).sort((a, b) => a - b);
 const limit = strangers[Math.floor(strangers.length * 0.05)];
 const mine = trials(test, true, 4), others = trials(test, false, 4);
+const of = (rows: Trial[], hit: (x: Trial) => boolean) => grouped(rows, (x) => x.ndc, hit);
 const five = {
   limit,
-  nearestIsRight: wilson(mine.filter((x) => x.right).length, mine.length),
-  saysTheRightOne: wilson(mine.filter((x) => x.right && x.nearest <= limit).length, mine.length),
-  saysAnotherOfMine: wilson(mine.filter((x) => !x.right && x.nearest <= limit).length, mine.length),
-  acceptsAStranger: wilson(others.filter((x) => x.nearest <= limit).length, others.length),
+  nearestIsRight: of(mine, (x) => x.right),
+  saysTheRightOne: of(mine, (x) => x.right && x.nearest <= limit),
+  saysAnotherOfMine: of(mine, (x) => !x.right && x.nearest <= limit),
+  acceptsAStranger: of(others, (x) => x.nearest <= limit),
 };
 
 // ------------------------------------------------------------ the same, when the person photographed the own pills before (phone against phone)
@@ -98,7 +101,7 @@ function ownTrials(rows: ReturnType<typeof pairs>, own: boolean, rounds: number)
     const five = own ? [r] : [];
     while (five.length < 5) { const p = pick(rows); if (p.rxcui !== r.rxcui && !five.some((x) => x.rxcui === p.rxcui)) five.push(p); }
     const [best] = five.map((p) => ({ id: p.ndc, d: lookDistance(r.seen, p.saved, fitted) })).sort((a, b) => a.d - b.d);
-    return { right: best.id === r.ndc, nearest: best.d, own };
+    return { ndc: r.ndc, right: best.id === r.ndc, nearest: best.d, own };
   }));
 }
 const ownStrangers = ownTrials(pairs(fit), false, 20).map((x) => x.nearest).sort((a, b) => a - b);
@@ -106,17 +109,17 @@ const ownLimit = ownStrangers[Math.floor(ownStrangers.length * 0.05)];
 const ownMine = ownTrials(pairs(test), true, 20), ownOthers = ownTrials(pairs(test), false, 20);
 const fiveOwnPhotos = {
   pills: { fit: pairs(fit).length, test: pairs(test).length }, limit: ownLimit,
-  nearestIsRight: wilson(ownMine.filter((x) => x.right).length, ownMine.length), saysTheRightOne: wilson(ownMine.filter((x) => x.right && x.nearest <= ownLimit).length, ownMine.length),
-  saysAnotherOfMine: wilson(ownMine.filter((x) => !x.right && x.nearest <= ownLimit).length, ownMine.length), acceptsAStranger: wilson(ownOthers.filter((x) => x.nearest <= ownLimit).length, ownOthers.length),
+  nearestIsRight: of(ownMine, (x) => x.right), saysTheRightOne: of(ownMine, (x) => x.right && x.nearest <= ownLimit),
+  saysAnotherOfMine: of(ownMine, (x) => !x.right && x.nearest <= ownLimit), acceptsAStranger: of(ownOthers, (x) => x.nearest <= ownLimit),
 };
 
 const reasons = Object.fromEntries(Map.groupBy(reads, (r) => r.problem ?? "measured").entries().map(([k, v]) => [k, v.length]));
 const ms = reads.map((r) => r.ms).sort((a, b) => a - b);
 const out = {
-  photos: reads.length, pills: new Set(reads.map((r) => r.ndc)).size, catalogue: PILLS.length, reasons, measured: wilson(measured.length, reads.length), milliseconds: { median: median(ms), p95: ms[Math.floor(ms.length * 0.95)] },
+  photos: reads.length, pills: new Set(reads.map((r) => r.ndc)).size, catalogue: PILLS.length, reasons, measured: grouped(reads, (r) => r.ndc, (r) => r.look !== null), milliseconds: { median: median(ms), p95: ms[Math.floor(ms.length * 0.95)] },
   split: { fit: fit.length, test: test.length }, spread: fitted,
-  byLook: { top1: share(look, 1), top5: share(look, 5), top10: share(look, 10), top50: share(look, 50), medianRank: median(look) },
-  withCode: { photos: coded.length, top1: share(coded.map((c) => c.rank), 1), top5: share(coded.map((c) => c.rank), 5), candidatesOfTheCodeAlone: median(coded.map((c) => c.onlyCode)) },
+  byLook: { top1: share(look, 1), top5: share(look, 5), top10: share(look, 10), top50: share(look, 50), medianRank: median(look.map((x) => x.rank)) },
+  withCode: { photos: coded.length, top1: share(coded, 1), top5: share(coded, 5), candidatesOfTheCodeAlone: median(coded.map((c) => c.onlyCode)) },
   fiveMedicines: five, fiveOwnPhotos,
 };
 fs.writeFileSync(OUT, JSON.stringify(out, null, 1));

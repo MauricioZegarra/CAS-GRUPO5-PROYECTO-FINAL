@@ -1,381 +1,794 @@
 {
-  "nota": "Fuente única de los requisitos. La puerta de calidad comprueba que cada prueba citada existe y pasa, y que ninguna prueba queda sin requisito. Prioridad MoSCoW: M = debe, S = debería, C = podría.",
-  "requisitos": [
-    {
-      "id": "RF-01",
-      "nombre": "Registrar un medicamento con datos validados",
-      "prioridad": "M",
-      "caracteristica": "Adecuación funcional",
-      "origen": "Alcance inicial (v0.2)",
-      "criterios": [
-        "Dado un formulario con datos válidos, cuando se guarda, entonces la medicina aparece en Hoy con su próxima dosis.",
-        "Dado un dato fuera de sus límites, cuando se guarda, entonces se explica el error en palabras, se marca el campo y no se guarda nada.",
-        "Dado un doble toque rápido en Guardar, entonces se crea una sola medicina."
-      ],
-      "pruebas": ["TC-01..TC-05", "TC-08", "TC-11..TC-20", "TC-46..TC-56", "TC-90", "TC-169", "TC-256", "E2E-01", "E2E-02", "E2E-08"]
-    },
-    {
-      "id": "RF-02",
-      "nombre": "Generar el calendario de todo el tratamiento",
-      "prioridad": "M",
-      "caracteristica": "Adecuación funcional",
-      "origen": "Alcance inicial (v0.2)",
-      "criterios": [
-        "Dado un tratamiento válido, entonces el número de dosis es días × 24 / frecuencia, redondeado hacia arriba, y todas están al mismo intervalo.",
-        "Dado un registro hecho después de la primera hora, entonces el calendario empieza en la próxima dosis y ninguna nace perdida.",
-        "Dado un cambio de hora de verano, entonces la dosis de las 08:00 sigue a las 08:00."
-      ],
-      "pruebas": ["TC-06", "TC-07", "TC-21..TC-29", "TC-122..TC-125", "E2E-01", "E2E-06"]
-    },
-    {
-      "id": "RF-03",
-      "nombre": "Recordar cada dosis con una notificación local",
-      "prioridad": "M",
-      "caracteristica": "Fiabilidad",
-      "origen": "Alcance inicial (v0.2)",
-      "criterios": [
-        "Dadas dosis pendientes futuras, entonces el teléfono recibe un aviso por hora, con nombre y cantidad, sin pasar del límite del sistema.",
-        "Dado un tratamiento más largo que el límite, entonces el último aviso pide abrir la app: los avisos nunca terminan en silencio.",
-        "Dados varios cambios seguidos, entonces solo queda programado el último plan, sin avisos duplicados.",
-        "Dado un permiso negado, entonces la app lo dice en vez de prometer una alarma que no sonará."
-      ],
-      "pruebas": ["TC-83..TC-86", "TC-92", "TC-101", "TC-102", "TC-116", "TC-118..TC-121", "TC-158..TC-168", "TC-170", "TC-183", "TC-185", "TC-273", "TC-274", "E2E-31", "E2E-32"]
-    },
-    {
-      "id": "RF-04",
-      "nombre": "Registrar cada dosis como tomada u omitida",
-      "prioridad": "M",
-      "caracteristica": "Adecuación funcional",
-      "origen": "Alcance inicial (v0.2)",
-      "criterios": [
-        "Dada una dosis que toca ahora, cuando se pulsa Ya la tomé, entonces queda registrada con un toque y se muestra la siguiente.",
-        "Dada una dosis de más tarde, entonces la app pregunta antes de registrarla.",
-        "Dada una dosis olvidada de las últimas 48 horas, entonces se puede corregir y queda marcada como registrada tarde."
-      ],
-      "pruebas": ["TC-09", "TC-30", "TC-34..TC-42", "TC-44", "TC-45", "TC-103", "TC-109", "TC-111", "TC-123", "TC-126", "TC-127", "TC-173", "TC-174", "TC-251", "TC-261", "E2E-03", "E2E-05", "E2E-07"]
-    },
-    {
-      "id": "RF-05",
-      "nombre": "Mostrar historial, dosis perdidas y adherencia",
-      "prioridad": "M",
-      "caracteristica": "Adecuación funcional",
-      "origen": "Alcance inicial (v0.2)",
-      "criterios": [
-        "Dada una dosis sin registrar, cuando pasan más de 60 minutos, entonces se cuenta como perdida.",
-        "La adherencia es tomadas / (tomadas + omitidas + perdidas); sin dosis vencidas no hay porcentaje, ni siquiera 0 %."
-      ],
-      "pruebas": ["TC-10", "TC-31..TC-33", "TC-43", "TC-67..TC-72", "TC-81", "TC-87", "TC-108", "E2E-05"]
-    },
-    {
-      "id": "RF-06",
-      "nombre": "Posponer un recordatorio 10 minutos, hasta 3 veces",
-      "prioridad": "M",
-      "caracteristica": "Protección",
-      "origen": "Análisis de riesgos (v1.0)",
-      "criterios": [
-        "Cada posposición mueve la dosis 10 minutos desde ahora o desde su hora, la que sea más tarde; después de la tercera la opción desaparece."
-      ],
-      "pruebas": ["TC-57..TC-62", "TC-85", "TC-175", "TC-252", "E2E-04"]
-    },
-    {
-      "id": "RF-07",
-      "nombre": "Corregir errores: deshacer y confirmar lo que borra",
-      "prioridad": "M",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "DEF-02 y DEF-03 (v1.0)",
-      "criterios": [
-        "Deshacer devuelve la dosis a pendiente y la unidad al stock.",
-        "Quitar una medicina pide confirmación y borra también sus dosis y avisos."
-      ],
-      "pruebas": ["TC-63..TC-66", "TC-127", "TC-171", "TC-172", "TC-179", "TC-184", "E2E-03", "E2E-13"]
-    },
-    {
-      "id": "RF-08",
-      "nombre": "Compartir un reporte de adherencia con el médico",
-      "prioridad": "M",
-      "caracteristica": "Compatibilidad",
-      "origen": "v1.0",
-      "criterios": [
-        "El reporte de 7 días es texto plano con adherencia general y por medicina, dosis no tomadas, registros tardíos y aviso de salud.",
-        "Si los datos son de muestra, la primera línea lo dice."
-      ],
-      "pruebas": ["TC-73..TC-78", "TC-82", "TC-91", "TC-104..TC-107", "TC-113..TC-115", "TC-259", "E2E-17"]
-    },
-    {
-      "id": "RF-09",
-      "nombre": "Usar la app en español o inglés",
-      "prioridad": "S",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "v1.1",
-      "criterios": [
-        "Un toque cambia todas las pantallas, el reporte y los avisos; la elección se conserva al reabrir."
-      ],
-      "pruebas": ["TC-88..TC-94", "TC-97", "TC-181", "E2E-23"]
-    },
-    {
-      "id": "RF-10",
-      "nombre": "Cambiar entre día y noche, y agrandar el texto",
-      "prioridad": "S",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "v1.1; texto grande en v2.0",
-      "criterios": [
-        "Un toque cambia todas las pantallas; el contraste se mantiene en ambos modos y la elección se conserva."
-      ],
-      "pruebas": ["TC-95..TC-99", "E2E-24"]
-    },
-    {
-      "id": "RF-11",
-      "nombre": "Introducción en el primer uso",
-      "prioridad": "S",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "v1.1",
-      "criterios": [
-        "Aparece solo la primera vez y se puede volver a ver desde Ajustes."
-      ],
-      "pruebas": ["TC-95", "E2E-25"]
-    },
-    {
-      "id": "RF-12",
-      "nombre": "Llenar el formulario con la foto de la caja o el texto de la receta",
-      "prioridad": "S",
-      "caracteristica": "Adecuación funcional",
-      "origen": "v2.0: escribir es la parte más difícil del registro",
-      "criterios": [
-        "Dada la foto de una caja con un principio activo del catálogo, entonces se llenan nombre y concentración, y la persona revisa antes de guardar.",
-        "Dado un texto que no se entiende, entonces no se inventa ningún dato: el campo queda vacío y la app lo dice.",
-        "La foto se lee en el dispositivo y no se guarda ni se envía."
-      ],
-      "pruebas": ["TC-201..TC-222", "TC-264", "TC-265", "TC-268", "TC-270..TC-272", "TC-275", "E2E-09", "E2E-10", "E2E-11"]
-    },
-    {
-      "id": "RF-13",
-      "nombre": "Estimar qué dosis puede olvidarse y reforzar su aviso",
-      "prioridad": "S",
-      "caracteristica": "Adecuación funcional",
-      "origen": "v2.0",
-      "criterios": [
-        "Con menos de 14 dosis vencidas no se muestra ninguna estimación.",
-        "Dado un riesgo alto, entonces la app dice por qué y envía un segundo aviso a los 20 minutos, que se puede desactivar.",
-        "La estimación de una dosis usa solo lo ocurrido antes de ella y se calcula en el dispositivo."
-      ],
-      "pruebas": ["TC-117", "TC-182", "TC-186..TC-200", "TC-254", "TC-255", "TC-258", "E2E-19", "E2E-20"]
-    },
-    {
-      "id": "RF-14",
-      "nombre": "Avisar cuando la etiqueta oficial de una medicina menciona otra",
-      "prioridad": "S",
-      "caracteristica": "Protección",
-      "origen": "v2.0",
-      "criterios": [
-        "El aviso cita la frase de la etiqueta de la FDA y su fuente, y pide consultar al médico; nunca ordena suspender.",
-        "Una medicina fuera del catálogo se muestra como no revisada, nunca como segura."
-      ],
-      "pruebas": ["TC-223..TC-233", "TC-268", "TC-269", "E2E-14", "E2E-15"]
-    },
-    {
-      "id": "RF-15",
-      "nombre": "Ver la evolución de la adherencia",
-      "prioridad": "S",
-      "caracteristica": "Adecuación funcional",
-      "origen": "v2.0",
-      "criterios": [
-        "Calendario y curva por día, racha de días completos y lo mismo en texto; un día sin dosis no cuenta como falla."
-      ],
-      "pruebas": ["TC-133..TC-135", "TC-247", "TC-262", "TC-263", "E2E-18"]
-    },
-    {
-      "id": "RF-16",
-      "nombre": "Editar un medicamento sin perder su historial",
-      "prioridad": "M",
-      "caracteristica": "Adecuación funcional",
-      "origen": "v2.0: antes había que borrar y perder todo",
-      "criterios": [
-        "Lo ya registrado no cambia; solo se reemplazan las dosis futuras y una dosis adelantada no se pide otra vez."
-      ],
-      "pruebas": ["TC-128..TC-132", "TC-178", "TC-257", "E2E-12"]
-    },
-    {
-      "id": "RF-17",
-      "nombre": "Llevar la cuenta de las unidades que quedan",
-      "prioridad": "C",
-      "caracteristica": "Adecuación funcional",
-      "origen": "v2.0",
-      "criterios": [
-        "Cada toma resta una unidad de dosis y deshacer la devuelve; la cuenta nunca baja de cero y avisa cuando quedan pocos días."
-      ],
-      "pruebas": ["TC-136..TC-138", "TC-171", "TC-172", "E2E-12"]
-    },
-    {
-      "id": "RF-18",
-      "nombre": "Llevar los avisos al calendario del teléfono",
-      "prioridad": "C",
-      "caracteristica": "Compatibilidad",
-      "origen": "v2.0",
-      "criterios": [
-        "El archivo cumple RFC 5545, con una alarma por dosis futura, y lo abre cualquier calendario."
-      ],
-      "pruebas": ["TC-234..TC-236", "TC-267", "E2E-21"]
-    },
-    {
-      "id": "RF-19",
-      "nombre": "Entregar el historial en el estándar clínico HL7 FHIR R4",
-      "prioridad": "C",
-      "caracteristica": "Compatibilidad",
-      "origen": "v2.0",
-      "criterios": [
-        "El archivo valida contra el esquema oficial de HL7, usa códigos RxNorm y no identifica a la persona."
-      ],
-      "pruebas": ["TC-237..TC-239", "E2E-21"]
-    },
-    {
-      "id": "RF-20",
-      "nombre": "Guardar, recuperar y borrar los datos propios",
-      "prioridad": "M",
-      "caracteristica": "Seguridad",
-      "origen": "v2.0: los datos solo están en el teléfono",
-      "criterios": [
-        "La copia recupera exactamente lo mismo.",
-        "Un archivo dañado o ajeno se rechaza entero y no cambia nada.",
-        "Borrar todo pide confirmación."
-      ],
-      "pruebas": ["TC-180", "TC-240..TC-242", "TC-266", "E2E-22"]
-    },
-    {
-      "id": "RF-21",
-      "nombre": "Reconocer cada medicina por su color y su forma",
-      "prioridad": "S",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "v2.0: usuarios que no leen bien un nombre largo",
-      "criterios": [
-        "Cada medicina nueva recibe un color libre y el dibujo de su forma; el nombre siempre acompaña al color."
-      ],
-      "pruebas": ["TC-243..TC-245", "TC-248", "TC-249", "E2E-12"]
-    },
-    {
-      "id": "RF-22",
-      "nombre": "Acompañar: saludo, voz, sonidos, planta y video de ayuda",
-      "prioridad": "C",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "v2.0",
-      "criterios": [
-        "El nombre es opcional y no sale en el reporte.",
-        "Los sonidos se pueden apagar y con movimiento reducido no hay confeti.",
-        "La voz solo usa voces instaladas en el dispositivo."
-      ],
-      "pruebas": ["TC-246", "TC-247", "TC-250", "TC-260", "E2E-26..E2E-30"]
-    },
-    {
-      "id": "RF-23",
-      "nombre": "Conocer la app con datos de muestra",
-      "prioridad": "S",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "v1.0; separado de los datos propios en v2.0",
-      "criterios": [
-        "La muestra está señalada, no hace sonar avisos y se retira sola con la primera medicina propia."
-      ],
-      "pruebas": ["TC-79", "TC-80", "TC-112", "TC-176", "E2E-16"]
-    },
-    {
-      "id": "RNF-01",
-      "nombre": "Tarea principal en 3 toques o menos",
-      "prioridad": "M",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "Alcance inicial",
-      "criterios": [
-        "Registrar una medicina con los valores propuestos: 3 toques o menos, sin contar la escritura. Registrar una dosis: 1 toque."
-      ],
-      "pruebas": ["E2E-01", "E2E-03"]
-    },
-    {
-      "id": "RNF-02",
-      "nombre": "Aviso a la hora de la dosis",
-      "prioridad": "M",
-      "caracteristica": "Fiabilidad",
-      "origen": "Alcance inicial",
-      "criterios": [
-        "El aviso se programa en el minuto exacto y en Android se entrega como despertador. La entrega real en un teléfono se mide aparte: ver el plan de pruebas, sección 7."
-      ],
-      "pruebas": ["TC-84", "TC-163..TC-165", "TC-167", "E2E-31"]
-    },
-    {
-      "id": "RNF-03",
-      "nombre": "Cada respuesta en 2 segundos o menos",
-      "prioridad": "M",
-      "caracteristica": "Eficiencia de desempeño",
-      "origen": "Alcance inicial",
-      "criterios": [
-        "Abrir, cambiar de sección y registrar: 2 000 ms o menos, también con un año de historial y ocho medicinas.",
-        "Primera visita menor que 1 MB."
-      ],
-      "pruebas": ["E2E-52", "E2E-53", "E2E-56"]
-    },
-    {
-      "id": "RNF-04",
-      "nombre": "Los datos de salud no salen del dispositivo",
-      "prioridad": "M",
-      "caracteristica": "Seguridad",
-      "origen": "Alcance inicial",
-      "criterios": [
-        "Cero peticiones a otros servidores en todas las pruebas de punta a punta, y el navegador las bloquea aunque el código lo intentara."
-      ],
-      "pruebas": ["TC-236", "E2E-10", "E2E-28", "E2E-49", "E2E-50"]
-    },
-    {
-      "id": "RNF-05",
-      "nombre": "Accesibilidad WCAG 2.2 nivel AA",
-      "prioridad": "M",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "v2.0: la persona usuaria es un adulto mayor",
-      "criterios": [
-        "Sin hallazgos automáticos de axe en cuatro aspectos, contraste de 4,5:1, controles de 44 px o más, uso completo con teclado y sin desplazamiento lateral a 320 px."
-      ],
-      "pruebas": ["TC-98", "TC-99", "E2E-40..E2E-45", "E2E-54"]
-    },
-    {
-      "id": "RNF-06",
-      "nombre": "Ningún registro se pierde en silencio",
-      "prioridad": "M",
-      "caracteristica": "Fiabilidad",
-      "origen": "DEF-16 (v2.0)",
-      "criterios": [
-        "Si el almacenamiento falla, la pantalla muestra lo que de verdad está guardado y lo avisa.",
-        "Los datos se conservan al cerrar, sin internet y al actualizar desde versiones anteriores."
-      ],
-      "pruebas": ["TC-110", "TC-139..TC-157", "TC-177", "TC-251", "TC-253", "E2E-33", "E2E-46..E2E-48"]
-    },
-    {
-      "id": "RNF-07",
-      "nombre": "Resistir contenido malicioso",
-      "prioridad": "M",
-      "caracteristica": "Seguridad",
-      "origen": "v2.0",
-      "criterios": [
-        "Cabeceras de seguridad en la versión publicada; un nombre con código se muestra como texto; un archivo ajeno no se carga."
-      ],
-      "pruebas": ["TC-236", "TC-241", "TC-242", "E2E-49", "E2E-51"]
-    },
-    {
-      "id": "RNF-08",
-      "nombre": "El mismo producto en teléfono, tableta, computadora e instalado",
-      "prioridad": "S",
-      "caracteristica": "Flexibilidad",
-      "origen": "v2.0",
-      "criterios": [
-        "Las mismas tareas en 320 px y en escritorio; se instala y abre sin internet."
-      ],
-      "pruebas": ["TC-157", "TC-163", "TC-164", "TC-166", "E2E-45", "E2E-46", "E2E-54", "E2E-55"]
-    },
-    {
-      "id": "RNF-09",
-      "nombre": "Cambiar sin romper",
-      "prioridad": "M",
-      "caracteristica": "Mantenibilidad",
-      "origen": "Era RNF-05 hasta v1.1, limitado al dominio",
-      "criterios": [
-        "Cobertura de ramas de 90 % o más y 85 % o más de defectos inyectados detectados en cada capa con lógica; cero hallazgos de análisis estático."
-      ],
-      "pruebas": [],
-      "metricas": ["MA-1", "MA-2", "MA-3", "MA-4"]
-    }
-  ]
+ "nota": "Fuente única de los requisitos. La puerta de calidad comprueba que cada prueba citada existe y pasa, y que ninguna prueba queda sin requisito. Prioridad MoSCoW: M = debe, S = debería, C = podría.",
+ "requisitos": [
+  {
+   "id": "RF-01",
+   "nombre": "Registrar un medicamento con datos validados",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Alcance inicial (v0.2)",
+   "criterios": [
+    "Dado un nombre, cuando se responde cada pregunta o se acepta lo propuesto, entonces la medicina aparece en Hoy con su próxima dosis.",
+    "Dada una respuesta fuera de sus límites, entonces se explica el error en palabras, no se pasa a la siguiente pregunta y no se guarda nada.",
+    "Dado un doble toque rápido en Guardar, entonces se crea una sola medicina."
+   ],
+   "pruebas": [
+    "TC-01..TC-05",
+    "TC-08",
+    "TC-11..TC-20",
+    "TC-46..TC-56",
+    "TC-90",
+    "TC-169",
+    "TC-256",
+    "E2E-01",
+    "E2E-02",
+    "E2E-08",
+    "E2E-84"
+   ]
+  },
+  {
+   "id": "RF-02",
+   "nombre": "Generar el calendario de todo el tratamiento",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Alcance inicial (v0.2)",
+   "criterios": [
+    "Dado un tratamiento válido, entonces el número de dosis es días × 24 / frecuencia, redondeado hacia arriba, y todas están al mismo intervalo.",
+    "Dado un registro hecho después de la primera hora, entonces el calendario empieza en la próxima dosis y ninguna nace perdida.",
+    "Dado un cambio de hora de verano, entonces la dosis de las 08:00 sigue a las 08:00."
+   ],
+   "pruebas": [
+    "TC-06",
+    "TC-07",
+    "TC-21..TC-29",
+    "TC-122..TC-125",
+    "E2E-01",
+    "E2E-06"
+   ]
+  },
+  {
+   "id": "RF-03",
+   "nombre": "Recordar cada dosis con una notificación local",
+   "prioridad": "M",
+   "caracteristica": "Fiabilidad",
+   "origen": "Alcance inicial (v0.2)",
+   "criterios": [
+    "Dadas dosis pendientes futuras, entonces el teléfono recibe un aviso por hora, con nombre y cantidad, sin pasar del límite del sistema.",
+    "Dado un tratamiento más largo que el límite, entonces el último aviso pide abrir la app: los avisos nunca terminan en silencio.",
+    "Dados varios cambios seguidos, entonces solo queda programado el último plan, sin avisos duplicados.",
+    "Dado un permiso negado, entonces la app lo dice en vez de prometer una alarma que no sonará."
+   ],
+   "pruebas": [
+    "TC-83..TC-86",
+    "TC-92",
+    "TC-101",
+    "TC-102",
+    "TC-116",
+    "TC-118..TC-121",
+    "TC-158..TC-168",
+    "TC-170",
+    "TC-183",
+    "TC-185",
+    "TC-273",
+    "TC-274",
+    "E2E-31",
+    "E2E-32"
+   ]
+  },
+  {
+   "id": "RF-04",
+   "nombre": "Registrar cada dosis como tomada u omitida",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Alcance inicial (v0.2)",
+   "criterios": [
+    "Dada una dosis que toca ahora, cuando se pulsa Ya la tomé, entonces queda registrada con un toque y se muestra la siguiente.",
+    "Dada una dosis de más tarde, entonces la app pregunta antes de registrarla.",
+    "Dada una dosis olvidada de las últimas 48 horas, entonces se puede corregir y queda marcada como registrada tarde."
+   ],
+   "pruebas": [
+    "TC-09",
+    "TC-30",
+    "TC-34..TC-42",
+    "TC-44",
+    "TC-45",
+    "TC-103",
+    "TC-109",
+    "TC-111",
+    "TC-123",
+    "TC-126",
+    "TC-127",
+    "TC-173",
+    "TC-174",
+    "TC-251",
+    "TC-261",
+    "E2E-03",
+    "E2E-05",
+    "E2E-07",
+    "E2E-34"
+   ]
+  },
+  {
+   "id": "RF-05",
+   "nombre": "Mostrar historial, dosis perdidas y adherencia",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Alcance inicial (v0.2)",
+   "criterios": [
+    "Dada una dosis sin registrar, cuando pasan más de 60 minutos, entonces se cuenta como perdida.",
+    "La adherencia es tomadas / (tomadas + omitidas + perdidas); sin dosis vencidas no hay porcentaje, ni siquiera 0 %."
+   ],
+   "pruebas": [
+    "TC-10",
+    "TC-31..TC-33",
+    "TC-43",
+    "TC-67..TC-72",
+    "TC-81",
+    "TC-87",
+    "TC-108",
+    "E2E-05"
+   ]
+  },
+  {
+   "id": "RF-06",
+   "nombre": "Posponer un recordatorio 10 minutos, hasta 3 veces",
+   "prioridad": "M",
+   "caracteristica": "Protección",
+   "origen": "Análisis de riesgos (v1.0)",
+   "criterios": [
+    "Cada posposición mueve la dosis 10 minutos desde ahora o desde su hora, la que sea más tarde; después de la tercera la opción desaparece."
+   ],
+   "pruebas": [
+    "TC-57..TC-62",
+    "TC-85",
+    "TC-175",
+    "TC-252",
+    "E2E-04"
+   ]
+  },
+  {
+   "id": "RF-07",
+   "nombre": "Corregir errores: deshacer y confirmar lo que borra",
+   "prioridad": "M",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "DEF-02 y DEF-03 (v1.0)",
+   "criterios": [
+    "Deshacer devuelve la dosis a pendiente y la unidad al stock.",
+    "Quitar una medicina pide confirmación y borra también sus dosis y avisos."
+   ],
+   "pruebas": [
+    "TC-63..TC-66",
+    "TC-127",
+    "TC-171",
+    "TC-172",
+    "TC-179",
+    "TC-184",
+    "E2E-03",
+    "E2E-13"
+   ]
+  },
+  {
+   "id": "RF-08",
+   "nombre": "Compartir un reporte de adherencia con el médico",
+   "prioridad": "M",
+   "caracteristica": "Compatibilidad",
+   "origen": "v1.0",
+   "criterios": [
+    "El reporte de 7 días es texto plano con adherencia general y por medicina, dosis no tomadas, registros tardíos y aviso de salud.",
+    "Si los datos son de muestra, la primera línea lo dice."
+   ],
+   "pruebas": [
+    "TC-73..TC-78",
+    "TC-82",
+    "TC-91",
+    "TC-104..TC-107",
+    "TC-113..TC-115",
+    "TC-259",
+    "E2E-17"
+   ]
+  },
+  {
+   "id": "RF-09",
+   "nombre": "Usar la app en español o inglés",
+   "prioridad": "S",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v1.1",
+   "criterios": [
+    "Un toque cambia todas las pantallas, el reporte y los avisos; la elección se conserva al reabrir."
+   ],
+   "pruebas": [
+    "TC-88..TC-94",
+    "TC-97",
+    "TC-181",
+    "E2E-23"
+   ]
+  },
+  {
+   "id": "RF-10",
+   "nombre": "Cambiar entre día y noche, y agrandar el texto",
+   "prioridad": "S",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v1.1; texto grande en v2.0",
+   "criterios": [
+    "Un toque cambia todas las pantallas; el contraste se mantiene en ambos modos y la elección se conserva."
+   ],
+   "pruebas": [
+    "TC-95..TC-99",
+    "E2E-24"
+   ]
+  },
+  {
+   "id": "RF-11",
+   "nombre": "Introducción en el primer uso",
+   "prioridad": "S",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v1.1",
+   "criterios": [
+    "Aparece solo la primera vez y se puede volver a ver desde Ajustes."
+   ],
+   "pruebas": [
+    "TC-95",
+    "E2E-25"
+   ]
+  },
+  {
+   "id": "RF-12",
+   "nombre": "Llenar el formulario con la foto de la caja o el texto de la receta",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "v2.0: escribir es la parte más difícil del registro",
+   "criterios": [
+    "Dada la foto de una caja con un principio activo del catálogo, entonces se llenan nombre y concentración, y la persona revisa antes de guardar.",
+    "Dado un texto que no se entiende, entonces no se inventa ningún dato: el campo queda vacío y la app lo dice.",
+    "La foto se lee en el dispositivo y no se guarda ni se envía."
+   ],
+   "pruebas": [
+    "TC-201..TC-222",
+    "TC-264",
+    "TC-265",
+    "TC-268",
+    "TC-270..TC-272",
+    "TC-275",
+    "E2E-09",
+    "E2E-10",
+    "E2E-11"
+   ]
+  },
+  {
+   "id": "RF-13",
+   "nombre": "Estimar qué dosis puede olvidarse y reforzar su aviso",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "v2.0",
+   "criterios": [
+    "Con menos de 14 dosis vencidas no se muestra ninguna estimación.",
+    "Dado un riesgo alto, entonces la app dice por qué y envía un segundo aviso a los 20 minutos, que se puede desactivar.",
+    "La estimación de una dosis usa solo lo ocurrido antes de ella y se calcula en el dispositivo."
+   ],
+   "pruebas": [
+    "TC-117",
+    "TC-182",
+    "TC-186..TC-200",
+    "TC-254",
+    "TC-255",
+    "TC-258",
+    "E2E-19",
+    "E2E-20"
+   ]
+  },
+  {
+   "id": "RF-14",
+   "nombre": "Avisar cuando la etiqueta oficial de una medicina menciona otra",
+   "prioridad": "S",
+   "caracteristica": "Protección",
+   "origen": "v2.0",
+   "criterios": [
+    "El aviso cita la frase de la etiqueta de la FDA y su fuente, y pide consultar al médico; nunca ordena suspender.",
+    "Una medicina fuera del catálogo se muestra como no revisada, nunca como segura."
+   ],
+   "pruebas": [
+    "TC-223..TC-233",
+    "TC-268",
+    "TC-269",
+    "E2E-14",
+    "E2E-15"
+   ]
+  },
+  {
+   "id": "RF-15",
+   "nombre": "Ver la evolución de la adherencia",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "v2.0",
+   "criterios": [
+    "Calendario y curva por día, racha de días completos y lo mismo en texto; un día sin dosis no cuenta como falla."
+   ],
+   "pruebas": [
+    "TC-133..TC-135",
+    "TC-247",
+    "TC-262",
+    "TC-263",
+    "E2E-18"
+   ]
+  },
+  {
+   "id": "RF-16",
+   "nombre": "Editar un medicamento sin perder su historial",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "v2.0: antes había que borrar y perder todo",
+   "criterios": [
+    "Lo ya registrado no cambia; solo se reemplazan las dosis futuras y una dosis adelantada no se pide otra vez."
+   ],
+   "pruebas": [
+    "TC-128..TC-132",
+    "TC-178",
+    "TC-257",
+    "E2E-12"
+   ]
+  },
+  {
+   "id": "RF-17",
+   "nombre": "Llevar la cuenta de las unidades que quedan",
+   "prioridad": "C",
+   "caracteristica": "Adecuación funcional",
+   "origen": "v2.0",
+   "criterios": [
+    "Cada toma resta una unidad de dosis y deshacer la devuelve; la cuenta nunca baja de cero y avisa cuando quedan pocos días."
+   ],
+   "pruebas": [
+    "TC-136..TC-138",
+    "TC-171",
+    "TC-172",
+    "E2E-12"
+   ]
+  },
+  {
+   "id": "RF-18",
+   "nombre": "Llevar los avisos al calendario del teléfono",
+   "prioridad": "C",
+   "caracteristica": "Compatibilidad",
+   "origen": "v2.0",
+   "criterios": [
+    "El archivo cumple RFC 5545, con una alarma por dosis futura, y lo abre cualquier calendario."
+   ],
+   "pruebas": [
+    "TC-234..TC-236",
+    "TC-267",
+    "E2E-21"
+   ]
+  },
+  {
+   "id": "RF-19",
+   "nombre": "Entregar el historial en el estándar clínico HL7 FHIR R4",
+   "prioridad": "C",
+   "caracteristica": "Compatibilidad",
+   "origen": "v2.0",
+   "criterios": [
+    "El archivo valida contra el esquema oficial de HL7, usa códigos RxNorm y no identifica a la persona."
+   ],
+   "pruebas": [
+    "TC-237..TC-239",
+    "E2E-21"
+   ]
+  },
+  {
+   "id": "RF-20",
+   "nombre": "Guardar, recuperar y borrar los datos propios",
+   "prioridad": "M",
+   "caracteristica": "Seguridad",
+   "origen": "v2.0: los datos solo están en el teléfono",
+   "criterios": [
+    "La copia recupera exactamente lo mismo.",
+    "Un archivo dañado o ajeno se rechaza entero y no cambia nada.",
+    "Borrar todo pide confirmación."
+   ],
+   "pruebas": [
+    "TC-180",
+    "TC-240..TC-242",
+    "TC-266",
+    "E2E-22"
+   ]
+  },
+  {
+   "id": "RF-21",
+   "nombre": "Reconocer cada medicina por su color y su forma",
+   "prioridad": "S",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v2.0: usuarios que no leen bien un nombre largo",
+   "criterios": [
+    "Cada medicina nueva recibe un color libre y el dibujo de su forma; el nombre siempre acompaña al color."
+   ],
+   "pruebas": [
+    "TC-243..TC-245",
+    "TC-248",
+    "TC-249",
+    "E2E-12"
+   ]
+  },
+  {
+   "id": "RF-22",
+   "nombre": "Acompañar: saludo, voz, sonidos, planta y video de ayuda",
+   "prioridad": "C",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v2.0",
+   "criterios": [
+    "El nombre es opcional y no sale en el reporte.",
+    "Los sonidos se pueden apagar y con movimiento reducido no hay confeti.",
+    "La voz solo usa voces instaladas en el dispositivo."
+   ],
+   "pruebas": [
+    "TC-246",
+    "TC-247",
+    "TC-250",
+    "TC-260",
+    "E2E-26..E2E-30",
+    "TC-329"
+   ]
+  },
+  {
+   "id": "RF-23",
+   "nombre": "Conocer la app con datos de muestra",
+   "prioridad": "S",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v1.0; separado de los datos propios en v2.0",
+   "criterios": [
+    "La muestra está señalada, no hace sonar avisos y se retira sola con la primera medicina propia."
+   ],
+   "pruebas": [
+    "TC-79",
+    "TC-80",
+    "TC-112",
+    "TC-176",
+    "E2E-16"
+   ]
+  },
+  {
+   "id": "RF-24",
+   "nombre": "Ver la foto oficial de cada pastilla y la etiqueta vigente de la caja",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dado un nombre del catálogo, entonces se ofrecen fotos oficiales de ese principio activo, primero las de la misma concentración.",
+    "Dada una foto elegida, entonces es la que se ve a la hora de la dosis.",
+    "Dado un toque en «Buscar ahora», entonces se consulta la fuente oficial enviando solo el nombre; sin el toque no sale nada."
+   ],
+   "pruebas": [
+    "TC-320",
+    "TC-323..TC-327",
+    "E2E-80",
+    "E2E-83"
+   ]
+  },
+  {
+   "id": "RF-25",
+   "nombre": "Reconocer una pastilla suelta por su foto o su código",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dada la foto de una sola pastilla, entonces se mide en el teléfono y se comparan las medicinas propias y la lista oficial.",
+    "Dada una foto que no sirve, entonces se dice por qué y cómo repetirla.",
+    "Siempre se dice «se parece», nunca «es» ni «no es la tuya», y se pide confirmar con el farmacéutico."
+   ],
+   "pruebas": [
+    "TC-315..TC-319",
+    "TC-321",
+    "TC-322",
+    "E2E-81",
+    "E2E-82"
+   ]
+  },
+  {
+   "id": "RF-26",
+   "nombre": "Horarios como los de la receta: horas fijas, días de la semana, con comida y sin fecha de fin",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dadas horas y días elegidos, entonces solo hay dosis en ellos.",
+    "Dado un tratamiento sin fin, entonces las dosis nunca se terminan ni se repiten."
+   ],
+   "pruebas": [
+    "TC-276..TC-279",
+    "TC-283..TC-286",
+    "E2E-12",
+    "E2E-70"
+   ]
+  },
+  {
+   "id": "RF-27",
+   "nombre": "Medicinas de «solo cuando la necesito» con espera y límite diario",
+   "prioridad": "M",
+   "caracteristica": "Protección",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dada una toma, entonces la siguiente no se ofrece antes de las horas indicadas ni sobre el máximo de 24 horas."
+   ],
+   "pruebas": [
+    "TC-280..TC-282",
+    "E2E-71"
+   ]
+  },
+  {
+   "id": "RF-28",
+   "nombre": "Anotar presión, glucosa, peso y cómo se siente",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dado un valor imposible, entonces se rechaza y se explica.",
+    "Dado un valor fuera de los límites publicados, entonces se dice con su fuente y qué hacer."
+   ],
+   "pruebas": [
+    "TC-289..TC-291",
+    "TC-295",
+    "TC-296",
+    "E2E-72",
+    "E2E-75"
+   ]
+  },
+  {
+   "id": "RF-29",
+   "nombre": "Citas médicas con sus preguntas",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dada una cita, entonces se avisa un día y dos horas antes, y sus preguntas salen en el reporte."
+   ],
+   "pruebas": [
+    "TC-294",
+    "TC-300",
+    "E2E-73"
+   ]
+  },
+  {
+   "id": "RF-30",
+   "nombre": "Ficha de emergencia que cualquier cámara lee sin internet",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dada la ficha llena, entonces el código contiene lo escrito y las medicinas, y nada más."
+   ],
+   "pruebas": [
+    "TC-299",
+    "E2E-76"
+   ]
+  },
+  {
+   "id": "RF-31",
+   "nombre": "Recordatorios propios",
+   "prioridad": "C",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dado un recordatorio diario, entonces vuelve al día siguiente; uno de un solo día termina al marcarlo."
+   ],
+   "pruebas": [
+    "TC-293",
+    "E2E-74"
+   ]
+  },
+  {
+   "id": "RF-32",
+   "nombre": "Hablar o escribir a Medi y que guarde lo que se dijo",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dada una frase, entonces se repite el cambio exacto y solo se guarda después del «sí».",
+    "Dado un dato que falta, entonces se pregunta.",
+    "Dada una emergencia, entonces se muestran los números para llamar antes que cualquier otra cosa.",
+    "Dada una voz que no se entiende, un permiso negado o un motor dañado, entonces se explica y se puede escribir.",
+    "La voz se convierte en texto en el dispositivo; el servicio del fabricante se usa solo después de aceptarlo."
+   ],
+   "pruebas": [
+    "TC-301..TC-314",
+    "TC-328",
+    "E2E-58..E2E-69"
+   ]
+  },
+  {
+   "id": "RF-33",
+   "nombre": "Llenar el pastillero de la semana sin contar de memoria",
+   "prioridad": "C",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dada la semana, entonces cada compartimiento muestra las unidades exactas y se avisa cuántas faltan."
+   ],
+   "pruebas": [
+    "TC-287",
+    "TC-288",
+    "E2E-79"
+   ]
+  },
+  {
+   "id": "RF-34",
+   "nombre": "Enviar el día a un familiar sin cuenta ni servidor",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dado el enlace, entonces el familiar ve las dosis del día y ningún servidor recibe los datos."
+   ],
+   "pruebas": [
+    "TC-297",
+    "TC-298",
+    "E2E-77",
+    "E2E-78"
+   ]
+  },
+  {
+   "id": "RNF-01",
+   "nombre": "Tarea principal corta y sin cargar la memoria",
+   "prioridad": "M",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Alcance inicial; cambió en 2.0: antes era un formulario de 3 toques con todo junto, que la revisión de la interfaz encontró confuso",
+   "criterios": [
+    "Registrar una medicina con una frase: 3 toques o menos.",
+    "Registrarla paso a paso con lo propuesto: una pregunta por pantalla y 7 toques o menos.",
+    "Registrar una dosis: 1 toque."
+   ],
+   "pruebas": [
+    "E2E-01",
+    "E2E-03",
+    "E2E-58"
+   ]
+  },
+  {
+   "id": "RNF-02",
+   "nombre": "Aviso a la hora de la dosis",
+   "prioridad": "M",
+   "caracteristica": "Fiabilidad",
+   "origen": "Alcance inicial",
+   "criterios": [
+    "El aviso se programa en el minuto exacto y en Android se entrega como despertador. La entrega real en un teléfono se mide aparte: ver el plan de pruebas, sección 7."
+   ],
+   "pruebas": [
+    "TC-84",
+    "TC-163..TC-165",
+    "TC-167",
+    "E2E-31"
+   ]
+  },
+  {
+   "id": "RNF-03",
+   "nombre": "Cada respuesta en 2 segundos o menos",
+   "prioridad": "M",
+   "caracteristica": "Eficiencia de desempeño",
+   "origen": "Alcance inicial",
+   "criterios": [
+    "Abrir, cambiar de sección y registrar: 2 000 ms o menos, también con un año de historial y ocho medicinas.",
+    "Primera visita menor que 1 MB."
+   ],
+   "pruebas": [
+    "E2E-52",
+    "E2E-53",
+    "E2E-56"
+   ]
+  },
+  {
+   "id": "RNF-04",
+   "nombre": "Los datos de salud no salen del dispositivo",
+   "prioridad": "M",
+   "caracteristica": "Seguridad",
+   "origen": "Alcance inicial",
+   "criterios": [
+    "Cero peticiones a otros servidores en todas las pruebas de punta a punta, y el navegador las bloquea aunque el código lo intentara."
+   ],
+   "pruebas": [
+    "TC-236",
+    "E2E-10",
+    "E2E-28",
+    "E2E-49",
+    "E2E-50",
+    "TC-297",
+    "TC-325",
+    "E2E-60",
+    "E2E-77",
+    "E2E-83"
+   ]
+  },
+  {
+   "id": "RNF-05",
+   "nombre": "Accesibilidad WCAG 2.2 nivel AA",
+   "prioridad": "M",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v2.0: la persona usuaria es un adulto mayor",
+   "criterios": [
+    "Sin hallazgos automáticos de axe en cuatro aspectos, contraste de 4,5:1, controles de 44 px o más, uso completo con teclado y sin desplazamiento lateral a 320 px."
+   ],
+   "pruebas": [
+    "TC-98",
+    "TC-99",
+    "E2E-40..E2E-45",
+    "E2E-54"
+   ]
+  },
+  {
+   "id": "RNF-06",
+   "nombre": "Ningún registro se pierde en silencio",
+   "prioridad": "M",
+   "caracteristica": "Fiabilidad",
+   "origen": "DEF-16 (v2.0)",
+   "criterios": [
+    "Si el almacenamiento falla, la pantalla muestra lo que de verdad está guardado y lo avisa.",
+    "Los datos se conservan al cerrar, sin internet y al actualizar desde versiones anteriores."
+   ],
+   "pruebas": [
+    "TC-110",
+    "TC-139..TC-157",
+    "TC-177",
+    "TC-251",
+    "TC-253",
+    "E2E-33",
+    "E2E-46..E2E-48",
+    "TC-292"
+   ]
+  },
+  {
+   "id": "RNF-07",
+   "nombre": "Resistir contenido malicioso",
+   "prioridad": "M",
+   "caracteristica": "Seguridad",
+   "origen": "v2.0",
+   "criterios": [
+    "Cabeceras de seguridad en la versión publicada; un nombre con código se muestra como texto; un archivo ajeno no se carga."
+   ],
+   "pruebas": [
+    "TC-236",
+    "TC-241",
+    "TC-242",
+    "E2E-49",
+    "E2E-51",
+    "TC-298",
+    "TC-300",
+    "TC-324",
+    "TC-326",
+    "TC-327",
+    "E2E-78"
+   ]
+  },
+  {
+   "id": "RNF-08",
+   "nombre": "El mismo producto en teléfono, tableta, computadora e instalado",
+   "prioridad": "S",
+   "caracteristica": "Flexibilidad",
+   "origen": "v2.0",
+   "criterios": [
+    "Las mismas tareas en 320 px y en escritorio; se instala y abre sin internet."
+   ],
+   "pruebas": [
+    "TC-157",
+    "TC-163",
+    "TC-164",
+    "TC-166",
+    "E2E-45",
+    "E2E-46",
+    "E2E-54",
+    "E2E-55"
+   ]
+  },
+  {
+   "id": "RNF-09",
+   "nombre": "Cambiar sin romper",
+   "prioridad": "M",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Era RNF-05 hasta v1.1, limitado al dominio",
+   "criterios": [
+    "Cobertura de ramas de 90 % o más y 85 % o más de defectos inyectados detectados en cada capa con lógica; cero hallazgos de análisis estático."
+   ],
+   "pruebas": [],
+   "metricas": [
+    "MA-1",
+    "MA-2",
+    "MA-3",
+    "MA-4"
+   ]
+  }
+ ]
 }

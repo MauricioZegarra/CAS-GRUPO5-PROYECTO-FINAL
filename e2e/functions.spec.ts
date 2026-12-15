@@ -25,6 +25,7 @@ test.describe("Register and take (RF-01, RF-02, RF-04, RF-06, RF-07)", () => {
     await expect(page.getByTestId("next-name")).toHaveText("Aspirin 100 mg");
     await expect(page.getByTestId("next-amount")).toHaveText("1 tablet");
     await expect(rows(page)).toHaveCount(1);
+    test.info().annotations.push({ type: "taps", description: String(taps) });
     expect(taps, "RNF-01").toBeLessThanOrEqual(7);
   });
 
@@ -58,6 +59,16 @@ test.describe("Register and take (RF-01, RF-02, RF-04, RF-06, RF-07)", () => {
     await expect(page.getByTestId("undo-banner")).toHaveCount(0);
     await expect(page.getByTestId("today-count")).toHaveText("0/2");
     await expect(page.getByTestId("next-time")).toHaveText("8:00 AM");
+  });
+
+  test("E2E-34 a dose skipped on purpose is not counted as taken", async ({ page }) => {
+    await openWith(page, "Losartan 50 mg", { stock: "10" });
+    await page.getByTestId("skip").click();
+    await expect(page.getByTestId("undo-banner")).toContainText("skipped");
+    const { doses, medications } = await saved(page);
+    expect([doses.filter((d) => d.status === "skipped").length, doses.filter((d) => d.status === "taken").length, medications[0].stock]).toEqual([1, 0, 10]);
+    await open(page, "progress");
+    await expect(page.getByTestId("adherence-rate")).toHaveText("0 %");
   });
 
   test("E2E-04 a reminder can be postponed 10 minutes up to 3 times", async ({ page }) => {

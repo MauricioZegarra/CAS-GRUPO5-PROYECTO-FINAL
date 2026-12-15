@@ -41,14 +41,18 @@ async function scan(page: Page): Promise<string | undefined> {
 test.describe("Medi, the assistant (RF-32)", () => {
   test("E2E-58 one sentence registers a medicine in 3 taps, and only after the yes", async ({ page }) => {
     await openSamples(page);
-    await page.getByTestId("nav-medi").click();
+    let taps = 0;
+    const tap = async (id: string) => { taps++; await page.getByTestId(id).click(); };
+    await tap("nav-medi");
     await page.getByTestId("medi-text").fill("Remind me to take amoxicillin 500 mg every 8 hours for 7 days");
-    await page.getByTestId("medi-send").click();
+    await tap("medi-send");
     await expect(page.getByTestId("medi-answer")).toContainText("Do I add Amoxicillin 500 mg? 1 tablet. Every 8 hours, 8:00 AM. Until Monday, November 23.");
     expect((await saved(page)).medications.map((m) => m.name), "nothing before the yes").not.toContain("Amoxicillin 500 mg");
-    await page.getByTestId("medi-yes").click();
+    await tap("medi-yes");
     await expect(page.getByTestId("medi-done")).toBeVisible();
     expect((await saved(page)).medications).toMatchObject([{ name: "Amoxicillin 500 mg", everyHours: 8, durationDays: 7 }]);
+    test.info().annotations.push({ type: "taps", description: String(taps) });
+    expect(taps, "RNF-01").toBeLessThanOrEqual(3);
   });
 
   test("E2E-59 the voice is recognised on the device and, of several versions, the one that makes sense is used", async ({ page }) => {

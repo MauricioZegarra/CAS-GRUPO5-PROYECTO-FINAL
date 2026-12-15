@@ -67,7 +67,7 @@
   "id": "S-09",
   "fallo": "El botón Omitir registra la dosis como tomada",
   "capa": "Pantallas",
-  "archivo": "src/ui/TodayScreen.tsx",
+  "archivo": "src/ui/DoseCard.tsx",
   "busca": "onPress={() => onLog(\"skipped\")}",
   "cambia": "onPress={() => onLog(\"taken\")}"
  },
@@ -146,5 +146,53 @@
   "busca": "if (ingredients.length === 0) return { fields: sig, ingredients };",
   "cambia": "if (ingredients.length === 0) return { fields: { ...sig, name: _guess }, ingredients };",
   "soloV2": true
+ },
+ {
+  "id": "S-19",
+  "fallo": "Medi guarda el cambio sin esperar el «sí»",
+  "capa": "Pantallas",
+  "archivo": "src/ui/pages/MediPage.tsx",
+  "busca": "    setTurn({ said, answer, guesses: answer.lost ? guess(said) : [] });",
+  "cambia": "    setTurn({ said, answer, guesses: answer.lost ? guess(said) : [] });\n    if (answer.change) apply(answer.change, session);"
+ },
+ {
+  "id": "S-20",
+  "fallo": "Se permite otra toma sin esperar las horas indicadas",
+  "capa": "Dominio",
+  "archivo": "src/domain/scheduler.ts",
+  "busca": "  if (next > now.getTime()) return",
+  "cambia": "  if (next > now.getTime() + DAY_MS) return"
+ },
+ {
+  "id": "S-21",
+  "fallo": "Una emergencia dicha a Medi se trata como una frase cualquiera",
+  "capa": "Asistente",
+  "archivo": "src/assistant/commands.ts",
+  "busca": "  if (DANGER.some((re) => re.test(t))) return { kind: \"emergency\" };",
+  "cambia": ""
+ },
+ {
+  "id": "S-22",
+  "fallo": "El enlace de la familia envía el día al servidor",
+  "capa": "Formatos",
+  "archivo": "src/interop/family.ts",
+  "busca": "export const FAMILY_HASH = \"#familia=\";",
+  "cambia": "export const FAMILY_HASH = \"?familia=\";"
+ },
+ {
+  "id": "S-23",
+  "fallo": "La voz se envía al servicio del navegador sin pedir permiso",
+  "capa": "Pantallas",
+  "archivo": "src/ui/pages/MediPage.tsx",
+  "busca": "if (now === \"online\" && !allowed) { setAsking(true); return; }",
+  "cambia": ""
+ },
+ {
+  "id": "S-24",
+  "fallo": "El buscador de pastillas pierde la advertencia",
+  "capa": "Pantallas",
+  "archivo": "src/ui/pages/PillPages.tsx",
+  "busca": "      <Notice tone=\"warning\" testID=\"finder-warning\">{t.finder.warning}</Notice>\n",
+  "cambia": ""
  }
 ]

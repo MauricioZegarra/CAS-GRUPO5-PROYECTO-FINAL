@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Command } from "../src/assistant/commands.ts";
 import { understand } from "../src/assistant/commands.ts";
+import { findIngredients } from "../src/knowledge/interactions.ts";
 import { guess } from "../src/assistant/intents.ts";
 import type { Medication } from "../src/domain/medication.ts";
 import { random } from "./simulate.ts";
@@ -18,10 +19,15 @@ const two = (n: number) => String(n).padStart(2, "0");
 const stamp = (d: Date) => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`;
 const CHANGES = ["logDose", "addMedicine", "reading", "visit", "note", "feeling"];
 
+/** The corpus names the medicines in Spanish; the same ingredient said in English is the same medicine. */
+function spanish(name: string): string {
+  const [i] = findIngredients(name);
+  return i && name.toLowerCase().startsWith(i.en.toLowerCase()) && !name.toLowerCase().startsWith(i.es.toLowerCase()) ? i.es.charAt(0).toUpperCase() + i.es.slice(1) + name.slice(i.en.length) : name;
+}
 function keyOf(c: Command): string {
   switch (c.kind) {
     case "logDose": case "taken": case "stock": return c.med?.id ?? "";
-    case "addMedicine": return `${c.draft.name}|${c.draft.times?.join(",") ?? c.draft.everyHours}`;
+    case "addMedicine": return `${spanish(c.draft.name ?? "")}|${c.draft.times?.join(",") ?? c.draft.everyHours}`;
     case "reading": return `${c.reading.kind} ${c.reading.value}${c.reading.lower ? `/${c.reading.lower}` : ""}`;
     case "visit": case "note": return stamp(c.at);
     default: return "";

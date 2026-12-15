@@ -1,427 +1,616 @@
 {
-  "nota": "Registro de defectos (IEEE 1044). Cada uno tiene origen, causa, corrección y la prueba que falla si vuelve.",
-  "defectos": [
-    {
-      "id": "DEF-01",
-      "severidad": "Alta",
-      "caracteristica": "Adecuación funcional",
-      "origen": "Revisión de código",
-      "causa": "Requisito",
-      "hallazgo": "La adherencia contaba solo las dosis registradas; una dosis nunca registrada no bajaba el porcentaje (la definición de la OMS usa las dosis que correspondían).",
-      "correccion": "Nueva función adherenceAt: tomadas / (tomadas + omitidas + perdidas).",
-      "verificadoPor": [
-        "TC-67..TC-70",
-        "E2E-05"
-      ],
-      "corregidoEn": "1.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-02",
-      "severidad": "Media",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "Inspección de usabilidad",
-      "causa": "Diseño",
-      "hallazgo": "Eliminar borraba una medicina y su historial con un toque.",
-      "correccion": "Confirmación en dos pasos en Historial.",
-      "verificadoPor": [
-        "E2E-13"
-      ],
-      "corregidoEn": "1.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-03",
-      "severidad": "Media",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "Inspección de usabilidad",
-      "causa": "Diseño",
-      "hallazgo": "Una dosis registrada por error no se podía corregir.",
-      "correccion": "Aviso DESHACER durante 10 s después de cada registro (RF-07).",
-      "verificadoPor": [
-        "TC-63..TC-66",
-        "E2E-03"
-      ],
-      "corregidoEn": "1.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-04",
-      "severidad": "Baja",
-      "caracteristica": "Reliability",
-      "origen": "Análisis de valores límite",
-      "causa": "Código",
-      "hallazgo": "La cantidad por dosis no tenía límite superior.",
-      "correccion": "Límite de 1000 por dosis.",
-      "verificadoPor": [
-        "TC-53",
-        "TC-54"
-      ],
-      "corregidoEn": "1.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-05",
-      "severidad": "Baja",
-      "caracteristica": "Seguridad",
-      "origen": "Análisis de valores límite",
-      "causa": "Código",
-      "hallazgo": "El nombre y la unidad no tenían longitud máxima.",
-      "correccion": "Nombre 60 y unidad 20 caracteres, en el modelo y en el formulario.",
-      "verificadoPor": [
-        "TC-51",
-        "TC-52",
-        "TC-55",
-        "TC-56"
-      ],
-      "corregidoEn": "1.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-06",
-      "severidad": "Baja",
-      "caracteristica": "Mantenibilidad",
-      "origen": "Métricas estáticas (puerta de calidad)",
-      "causa": "Código",
-      "hallazgo": "TodayScreen llegó a complejidad ciclomática 11 (límite 10).",
-      "correccion": "División en Welcome, UndoBanner, NextDoseCard y TodayList; máximo actual: 9.",
-      "verificadoPor": [
-        "MA-4"
-      ],
-      "corregidoEn": "1.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-07",
-      "severidad": "Alta",
-      "caracteristica": "Seguridad",
-      "origen": "Auditoría de dependencias (npm audit)",
-      "causa": "Dependencias",
-      "hallazgo": "8 vulnerabilidades conocidas en dependencias de compilación (1 crítica, 1 alta, 5 moderadas, 1 baja).",
-      "correccion": "Actualizaciones compatibles y versión fijada de minimatch en @expo/fingerprint.",
-      "verificadoPor": [
-        "SE-2"
-      ],
-      "corregidoEn": "1.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-08",
-      "severidad": "Media",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "Inspección de usabilidad",
-      "causa": "Diseño",
-      "hallazgo": "DESHACER tenía contraste 2,6:1 sobre el fondo azul, menos que el 4,5:1 de WCAG 2.2 AA.",
-      "correccion": "Color propio para acciones sobre fondos oscuros y prueba de contraste de cada texto en ambos modos.",
-      "verificadoPor": [
-        "TC-98",
-        "TC-99"
-      ],
-      "corregidoEn": "1.1.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-09",
-      "severidad": "Media",
-      "caracteristica": "Mantenibilidad",
-      "origen": "Pruebas de mutación",
-      "causa": "Pruebas",
-      "hallazgo": "Con 100 % de cobertura, las 99 pruebas no detectaban 13 de 140 defectos inyectados (límites del período del reporte, límite de recordatorios, orden por hora, fin de la gracia).",
-      "correccion": "10 pruebas nuevas (TC-100 a TC-109). El defecto restante (clave de orden 101 por 102) no cambia el comportamiento.",
-      "verificadoPor": [
-        "TC-101..TC-109",
-        "MA-2"
-      ],
-      "corregidoEn": "1.1.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-10",
-      "severidad": "Crítica",
-      "caracteristica": "Adecuación funcional",
-      "origen": "Uso exploratorio de la v1.1.0",
-      "causa": "Requisito",
-      "hallazgo": "Registrar una medicina de las 08:00 a las 22:34 creaba al instante una dosis perdida y 0 % de adherencia: el reporte al médico nacía con un dato falso.",
-      "correccion": "El calendario empieza en la próxima dosis; sin dosis vencidas no hay porcentaje.",
-      "verificadoPor": [
-        "TC-28",
-        "TC-69",
-        "TC-115",
-        "TC-122..TC-124",
-        "E2E-06"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-11",
-      "severidad": "Alta",
-      "caracteristica": "Protección",
-      "origen": "Uso exploratorio de la v1.1.0",
-      "causa": "Requisito",
-      "hallazgo": "Toques seguidos en Tomar registraban por adelantado las dosis de los días siguientes: la app afirmaba tomas que no existían.",
-      "correccion": "Una dosis de más tarde pide confirmación.",
-      "verificadoPor": [
-        "TC-126",
-        "TC-173",
-        "E2E-07"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-12",
-      "severidad": "Alta",
-      "caracteristica": "Adecuación funcional",
-      "origen": "Uso exploratorio de la v1.1.0",
-      "causa": "Requisito",
-      "hallazgo": "Una dosis tomada a tiempo pero anotada después de una hora quedaba perdida para siempre.",
-      "correccion": "Se puede corregir durante 48 horas y el reporte distingue los registros tardíos.",
-      "verificadoPor": [
-        "TC-114",
-        "TC-126",
-        "TC-174",
-        "E2E-05"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-13",
-      "severidad": "Alta",
-      "caracteristica": "Adecuación funcional",
-      "origen": "Revisión de código",
-      "causa": "Diseño",
-      "hallazgo": "Las medicinas de muestra se mezclaban con las propias en la adherencia y en el reporte.",
-      "correccion": "La muestra se retira con la primera medicina propia y su reporte lo declara.",
-      "verificadoPor": [
-        "TC-113",
-        "TC-176",
-        "E2E-16"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-14",
-      "severidad": "Crítica",
-      "caracteristica": "Fiabilidad",
-      "origen": "Análisis de riesgos",
-      "causa": "Requisito",
-      "hallazgo": "Los avisos llegaban hasta la dosis 40 y después terminaban en silencio. En iPhone el sistema descarta lo que pase de 64.",
-      "correccion": "El último aviso del plan pide abrir la app, y el plan se renueva cada vez que se usa.",
-      "verificadoPor": [
-        "TC-118..TC-120",
-        "TC-183"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-15",
-      "severidad": "Alta",
-      "caracteristica": "Fiabilidad",
-      "origen": "Revisión de código",
-      "causa": "Código",
-      "hallazgo": "Dos cambios rápidos cruzaban sus llamadas al teléfono y dejaban avisos duplicados o de dosis ya tomadas.",
-      "correccion": "Un solo reemplazo a la vez; gana el último plan.",
-      "verificadoPor": [
-        "TC-158..TC-160",
-        "E2E-08"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-16",
-      "severidad": "Crítica",
-      "caracteristica": "Fiabilidad",
-      "origen": "Revisión de código",
-      "causa": "Diseño",
-      "hallazgo": "Si el almacenamiento fallaba, la pantalla mostraba la dosis como registrada y al reabrir no estaba.",
-      "correccion": "Primero se guarda y después se muestra; el fallo se avisa.",
-      "verificadoPor": [
-        "TC-151",
-        "TC-154",
-        "TC-177",
-        "E2E-47"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-17",
-      "severidad": "Alta",
-      "caracteristica": "Fiabilidad",
-      "origen": "Revisión de código",
-      "causa": "Dependencias",
-      "hallazgo": "En Android los avisos no eran exactos: el ahorro de batería podía retrasarlos.",
-      "correccion": "Permiso de alarma exacta y entrega como despertador; si falta el permiso, la app lo dice.",
-      "verificadoPor": [
-        "TC-163",
-        "TC-165"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-18",
-      "severidad": "Alta",
-      "caracteristica": "Mantenibilidad",
-      "origen": "Inyección de defectos en la puerta v1.1.0",
-      "causa": "Pruebas",
-      "hallazgo": "La puerta de calidad daba 100/100 con la app rota: quitar el envío de los avisos al teléfono o el guardado en SQLite no hacía fallar ninguna prueba.",
-      "correccion": "Pruebas de contrato del almacenamiento y de los adaptadores de avisos; mutación en todas las capas; la puerta se comprueba con defectos sembrados.",
-      "verificadoPor": [
-        "TC-139..TC-168",
-        "MA-2",
-        "MA-5"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-19",
-      "severidad": "Alta",
-      "caracteristica": "Adecuación funcional",
-      "origen": "Experimento con recetas (RQ4)",
-      "causa": "Código",
-      "hallazgo": "En un jarabe de 250 mg/5 ml, la concentración se leía como la dosis: 5 ml en vez de 7,5 ml.",
-      "correccion": "La cantidad que sigue a una concentración no es una dosis.",
-      "verificadoPor": [
-        "TC-210"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-20",
-      "severidad": "Media",
-      "caracteristica": "Seguridad",
-      "origen": "Prueba de propiedades",
-      "causa": "Código",
-      "hallazgo": "Un nombre con salto de línea podía añadir contenido al archivo de calendario.",
-      "correccion": "Escape según RFC 5545 y líneas de 75 bytes como máximo.",
-      "verificadoPor": [
-        "TC-236"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-21",
-      "severidad": "Media",
-      "caracteristica": "Mantenibilidad",
-      "origen": "Revisión de las pruebas",
-      "causa": "Pruebas",
-      "hallazgo": "Las pruebas E2E reutilizaban un servidor ya abierto y podían aprobar una compilación anterior.",
-      "correccion": "El servidor se inicia siempre con la compilación del momento.",
-      "verificadoPor": [
-        "MA-5"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-22",
-      "severidad": "Alta",
-      "caracteristica": "Eficiencia de desempeño",
-      "origen": "Prueba de volumen (E2E-53)",
-      "causa": "Código",
-      "hallazgo": "Con un año de historial y ocho medicinas, la app tardaba 2,4 s en abrir y 2,1 s en registrar.",
-      "correccion": "Los días se comparan como números: 0,5 s y 0,2 s.",
-      "verificadoPor": [
-        "E2E-53"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-23",
-      "severidad": "Media",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "Auditoría automática (axe)",
-      "causa": "Código",
-      "hallazgo": "El nombre que lee el lector de pantalla no coincidía con el texto visible de cada dosis.",
-      "correccion": "El nombre sale del mismo texto que se ve.",
-      "verificadoPor": [
-        "E2E-54"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-24",
-      "severidad": "Media",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "Prueba de tamaño de controles (E2E-43)",
-      "causa": "Diseño",
-      "hallazgo": "Los días del calendario medían 43 px de ancho en un teléfono común.",
-      "correccion": "Menos espacio entre celdas: 44 px o más.",
-      "verificadoPor": [
-        "E2E-43"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-25",
-      "severidad": "Media",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "Inspección visual con texto grande",
-      "causa": "Diseño",
-      "hallazgo": "Con texto grande la hora de la dosis se partía en dos líneas.",
-      "correccion": "Medidas propias para texto grande.",
-      "verificadoPor": [
-        "E2E-42",
-        "E2E-45"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-26",
-      "severidad": "Media",
-      "caracteristica": "Capacidad de interacción",
-      "origen": "Recorrido cognitivo",
-      "causa": "Diseño",
-      "hallazgo": "Explorar primero, en la introducción, llevaba a una pantalla vacía.",
-      "correccion": "Ese botón carga la muestra.",
-      "verificadoPor": [
-        "E2E-25",
-        "E2E-54"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-27",
-      "severidad": "Alta",
-      "caracteristica": "Fiabilidad",
-      "origen": "Primer despliegue",
-      "causa": "Configuración",
-      "hallazgo": "El archivo que excluye carpetas de la subida también excluía src/data: la compilación publicada fallaba.",
-      "correccion": "Rutas ancladas a la raíz y comprobación de humo sobre la dirección publicada.",
-      "verificadoPor": [
-        "E2E-01",
-        "E2E-23",
-        "E2E-46",
-        "E2E-49"
-      ],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    },
-    {
-      "id": "DEF-28",
-      "severidad": "Media",
-      "caracteristica": "Compatibilidad",
-      "origen": "Revisión de código",
-      "causa": "Configuración",
-      "hallazgo": "Con la app ya instalada, cualquier dirección del sitio abría la app: el tablero de calidad era inalcanzable.",
-      "correccion": "El funcionamiento sin internet deja pasar la carpeta del tablero, que tampoco se guarda en el teléfono.",
-      "verificadoPor": ["E2E-57"],
-      "corregidoEn": "2.0.0",
-      "estado": "Cerrado"
-    }
-  ]
+ "nota": "Registro de defectos (IEEE 1044). Cada uno tiene origen, causa, corrección y la prueba que falla si vuelve.",
+ "defectos": [
+  {
+   "id": "DEF-01",
+   "severidad": "Alta",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Revisión de código",
+   "causa": "Requisito",
+   "hallazgo": "La adherencia contaba solo las dosis registradas; una dosis nunca registrada no bajaba el porcentaje (la definición de la OMS usa las dosis que correspondían).",
+   "correccion": "Nueva función adherenceAt: tomadas / (tomadas + omitidas + perdidas).",
+   "verificadoPor": [
+    "TC-67..TC-70",
+    "E2E-05"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-02",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Inspección de usabilidad",
+   "causa": "Diseño",
+   "hallazgo": "Eliminar borraba una medicina y su historial con un toque.",
+   "correccion": "Confirmación en dos pasos en Historial.",
+   "verificadoPor": [
+    "E2E-13"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-03",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Inspección de usabilidad",
+   "causa": "Diseño",
+   "hallazgo": "Una dosis registrada por error no se podía corregir.",
+   "correccion": "Aviso DESHACER durante 10 s después de cada registro (RF-07).",
+   "verificadoPor": [
+    "TC-63..TC-66",
+    "E2E-03"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-04",
+   "severidad": "Baja",
+   "caracteristica": "Reliability",
+   "origen": "Análisis de valores límite",
+   "causa": "Código",
+   "hallazgo": "La cantidad por dosis no tenía límite superior.",
+   "correccion": "Límite de 1000 por dosis.",
+   "verificadoPor": [
+    "TC-53",
+    "TC-54"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-05",
+   "severidad": "Baja",
+   "caracteristica": "Seguridad",
+   "origen": "Análisis de valores límite",
+   "causa": "Código",
+   "hallazgo": "El nombre y la unidad no tenían longitud máxima.",
+   "correccion": "Nombre 60 y unidad 20 caracteres, en el modelo y en el formulario.",
+   "verificadoPor": [
+    "TC-51",
+    "TC-52",
+    "TC-55",
+    "TC-56"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-06",
+   "severidad": "Baja",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Métricas estáticas (puerta de calidad)",
+   "causa": "Código",
+   "hallazgo": "TodayScreen llegó a complejidad ciclomática 11 (límite 10).",
+   "correccion": "División en Welcome, UndoBanner, NextDoseCard y TodayList; máximo actual: 9.",
+   "verificadoPor": [
+    "MA-4"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-07",
+   "severidad": "Alta",
+   "caracteristica": "Seguridad",
+   "origen": "Auditoría de dependencias (npm audit)",
+   "causa": "Dependencias",
+   "hallazgo": "8 vulnerabilidades conocidas en dependencias de compilación (1 crítica, 1 alta, 5 moderadas, 1 baja).",
+   "correccion": "Actualizaciones compatibles y versión fijada de minimatch en @expo/fingerprint.",
+   "verificadoPor": [
+    "SE-2"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-08",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Inspección de usabilidad",
+   "causa": "Diseño",
+   "hallazgo": "DESHACER tenía contraste 2,6:1 sobre el fondo azul, menos que el 4,5:1 de WCAG 2.2 AA.",
+   "correccion": "Color propio para acciones sobre fondos oscuros y prueba de contraste de cada texto en ambos modos.",
+   "verificadoPor": [
+    "TC-98",
+    "TC-99"
+   ],
+   "corregidoEn": "1.1.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-09",
+   "severidad": "Media",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Pruebas de mutación",
+   "causa": "Pruebas",
+   "hallazgo": "Con 100 % de cobertura, las 99 pruebas no detectaban 13 de 140 defectos inyectados (límites del período del reporte, límite de recordatorios, orden por hora, fin de la gracia).",
+   "correccion": "10 pruebas nuevas (TC-100 a TC-109). El defecto restante (clave de orden 101 por 102) no cambia el comportamiento.",
+   "verificadoPor": [
+    "TC-101..TC-109",
+    "MA-2"
+   ],
+   "corregidoEn": "1.1.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-10",
+   "severidad": "Crítica",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Uso exploratorio de la v1.1.0",
+   "causa": "Requisito",
+   "hallazgo": "Registrar una medicina de las 08:00 a las 22:34 creaba al instante una dosis perdida y 0 % de adherencia: el reporte al médico nacía con un dato falso.",
+   "correccion": "El calendario empieza en la próxima dosis; sin dosis vencidas no hay porcentaje.",
+   "verificadoPor": [
+    "TC-28",
+    "TC-69",
+    "TC-115",
+    "TC-122..TC-124",
+    "E2E-06"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-11",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Uso exploratorio de la v1.1.0",
+   "causa": "Requisito",
+   "hallazgo": "Toques seguidos en Tomar registraban por adelantado las dosis de los días siguientes: la app afirmaba tomas que no existían.",
+   "correccion": "Una dosis de más tarde pide confirmación.",
+   "verificadoPor": [
+    "TC-126",
+    "TC-173",
+    "E2E-07"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-12",
+   "severidad": "Alta",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Uso exploratorio de la v1.1.0",
+   "causa": "Requisito",
+   "hallazgo": "Una dosis tomada a tiempo pero anotada después de una hora quedaba perdida para siempre.",
+   "correccion": "Se puede corregir durante 48 horas y el reporte distingue los registros tardíos.",
+   "verificadoPor": [
+    "TC-114",
+    "TC-126",
+    "TC-174",
+    "E2E-05"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-13",
+   "severidad": "Alta",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Revisión de código",
+   "causa": "Diseño",
+   "hallazgo": "Las medicinas de muestra se mezclaban con las propias en la adherencia y en el reporte.",
+   "correccion": "La muestra se retira con la primera medicina propia y su reporte lo declara.",
+   "verificadoPor": [
+    "TC-113",
+    "TC-176",
+    "E2E-16"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-14",
+   "severidad": "Crítica",
+   "caracteristica": "Fiabilidad",
+   "origen": "Análisis de riesgos",
+   "causa": "Requisito",
+   "hallazgo": "Los avisos llegaban hasta la dosis 40 y después terminaban en silencio. En iPhone el sistema descarta lo que pase de 64.",
+   "correccion": "El último aviso del plan pide abrir la app, y el plan se renueva cada vez que se usa.",
+   "verificadoPor": [
+    "TC-118..TC-120",
+    "TC-183"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-15",
+   "severidad": "Alta",
+   "caracteristica": "Fiabilidad",
+   "origen": "Revisión de código",
+   "causa": "Código",
+   "hallazgo": "Dos cambios rápidos cruzaban sus llamadas al teléfono y dejaban avisos duplicados o de dosis ya tomadas.",
+   "correccion": "Un solo reemplazo a la vez; gana el último plan.",
+   "verificadoPor": [
+    "TC-158..TC-160",
+    "E2E-08"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-16",
+   "severidad": "Crítica",
+   "caracteristica": "Fiabilidad",
+   "origen": "Revisión de código",
+   "causa": "Diseño",
+   "hallazgo": "Si el almacenamiento fallaba, la pantalla mostraba la dosis como registrada y al reabrir no estaba.",
+   "correccion": "Primero se guarda y después se muestra; el fallo se avisa.",
+   "verificadoPor": [
+    "TC-151",
+    "TC-154",
+    "TC-177",
+    "E2E-47"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-17",
+   "severidad": "Alta",
+   "caracteristica": "Fiabilidad",
+   "origen": "Revisión de código",
+   "causa": "Dependencias",
+   "hallazgo": "En Android los avisos no eran exactos: el ahorro de batería podía retrasarlos.",
+   "correccion": "Permiso de alarma exacta y entrega como despertador; si falta el permiso, la app lo dice.",
+   "verificadoPor": [
+    "TC-163",
+    "TC-165"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-18",
+   "severidad": "Alta",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Inyección de defectos en la puerta v1.1.0",
+   "causa": "Pruebas",
+   "hallazgo": "La puerta de calidad daba 100/100 con la app rota: quitar el envío de los avisos al teléfono o el guardado en SQLite no hacía fallar ninguna prueba.",
+   "correccion": "Pruebas de contrato del almacenamiento y de los adaptadores de avisos; mutación en todas las capas; la puerta se comprueba con defectos sembrados.",
+   "verificadoPor": [
+    "TC-139..TC-168",
+    "MA-2",
+    "MA-5"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-19",
+   "severidad": "Alta",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Experimento con recetas (RQ4)",
+   "causa": "Código",
+   "hallazgo": "En un jarabe de 250 mg/5 ml, la concentración se leía como la dosis: 5 ml en vez de 7,5 ml.",
+   "correccion": "La cantidad que sigue a una concentración no es una dosis.",
+   "verificadoPor": [
+    "TC-210"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-20",
+   "severidad": "Media",
+   "caracteristica": "Seguridad",
+   "origen": "Prueba de propiedades",
+   "causa": "Código",
+   "hallazgo": "Un nombre con salto de línea podía añadir contenido al archivo de calendario.",
+   "correccion": "Escape según RFC 5545 y líneas de 75 bytes como máximo.",
+   "verificadoPor": [
+    "TC-236"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-21",
+   "severidad": "Media",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Revisión de las pruebas",
+   "causa": "Pruebas",
+   "hallazgo": "Las pruebas E2E reutilizaban un servidor ya abierto y podían aprobar una compilación anterior.",
+   "correccion": "El servidor se inicia siempre con la compilación del momento.",
+   "verificadoPor": [
+    "MA-5"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-22",
+   "severidad": "Alta",
+   "caracteristica": "Eficiencia de desempeño",
+   "origen": "Prueba de volumen (E2E-53)",
+   "causa": "Código",
+   "hallazgo": "Con un año de historial y ocho medicinas, la app tardaba 2,4 s en abrir y 2,1 s en registrar.",
+   "correccion": "Los días se comparan como números: 0,5 s y 0,2 s.",
+   "verificadoPor": [
+    "E2E-53"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-23",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Auditoría automática (axe)",
+   "causa": "Código",
+   "hallazgo": "El nombre que lee el lector de pantalla no coincidía con el texto visible de cada dosis.",
+   "correccion": "El nombre sale del mismo texto que se ve.",
+   "verificadoPor": [
+    "E2E-54"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-24",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Prueba de tamaño de controles (E2E-43)",
+   "causa": "Diseño",
+   "hallazgo": "Los días del calendario medían 43 px de ancho en un teléfono común.",
+   "correccion": "Menos espacio entre celdas: 44 px o más.",
+   "verificadoPor": [
+    "E2E-43"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-25",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Inspección visual con texto grande",
+   "causa": "Diseño",
+   "hallazgo": "Con texto grande la hora de la dosis se partía en dos líneas.",
+   "correccion": "Medidas propias para texto grande.",
+   "verificadoPor": [
+    "E2E-42",
+    "E2E-45"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-26",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Recorrido cognitivo",
+   "causa": "Diseño",
+   "hallazgo": "Explorar primero, en la introducción, llevaba a una pantalla vacía.",
+   "correccion": "Ese botón carga la muestra.",
+   "verificadoPor": [
+    "E2E-25",
+    "E2E-54"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-27",
+   "severidad": "Alta",
+   "caracteristica": "Fiabilidad",
+   "origen": "Primer despliegue",
+   "causa": "Configuración",
+   "hallazgo": "El archivo que excluye carpetas de la subida también excluía src/data: la compilación publicada fallaba.",
+   "correccion": "Rutas ancladas a la raíz y comprobación de humo sobre la dirección publicada.",
+   "verificadoPor": [
+    "E2E-01",
+    "E2E-23",
+    "E2E-46",
+    "E2E-49"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-28",
+   "severidad": "Media",
+   "caracteristica": "Compatibilidad",
+   "origen": "Revisión de código",
+   "causa": "Configuración",
+   "hallazgo": "Con la app ya instalada, cualquier dirección del sitio abría la app: el tablero de calidad era inalcanzable.",
+   "correccion": "El funcionamiento sin internet deja pasar la carpeta del tablero, que tampoco se guarda en el teléfono.",
+   "verificadoPor": [
+    "E2E-57"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-29",
+   "severidad": "Media",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Validación de datos",
+   "causa": "Datos",
+   "hallazgo": "El tamaño de 1 589 pastillas era el peso del archivo de la foto y no los milímetros: el contrato de datos no tenía rangos.",
+   "correccion": "Se lee el campo correcto y el contrato exige de 3 a 30 mm, nombres limpios y códigos únicos.",
+   "verificadoPor": [
+    "TC-320"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-30",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Pruebas unitarias",
+   "causa": "Código",
+   "hallazgo": "«Ciento veinte» dicho en inglés se leía 100 y 20: una presión podía guardarse con otro valor.",
+   "correccion": "Los números dichos con palabras se suman por completo antes de interpretarlos.",
+   "verificadoPor": [
+    "TC-301",
+    "TC-304"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-31",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Revisión de código",
+   "causa": "Requisito",
+   "hallazgo": "«Mi vecina ya tomó su losartán» se registraba como una dosis de la persona.",
+   "correccion": "Las frases sobre otra persona o negadas nunca proponen un cambio.",
+   "verificadoPor": [
+    "TC-305",
+    "E2E-67"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-32",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Pruebas unitarias",
+   "causa": "Código",
+   "hallazgo": "Con dos medicinas iguales de distinta concentración, se ignoraba la concentración dicha.",
+   "correccion": "La concentración decide; si no se dijo, se pregunta.",
+   "verificadoPor": [
+    "TC-312"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-33",
+   "severidad": "Alta",
+   "caracteristica": "Fiabilidad",
+   "origen": "Uso exploratorio de la v2.0",
+   "causa": "Dependencias",
+   "hallazgo": "Abrir Medi cerraba la página en navegadores cuyo motor de voz falla al preguntarle si está disponible.",
+   "correccion": "El motor solo se consulta al tocar el micrófono, y su fallo se trata como «sin voz».",
+   "verificadoPor": [
+    "E2E-64"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-34",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Experimento con fotos de pastillas (RQ6)",
+   "causa": "Requisito",
+   "hallazgo": "El buscador afirmaba «no se parece a ninguna de las tuyas» cuando muchas veces sí era una de ellas (experimento con 1 601 fotos).",
+   "correccion": "Muestra todas las fotos propias ordenadas por parecido y nunca lo niega.",
+   "verificadoPor": [
+    "E2E-82"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-35",
+   "severidad": "Baja",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Uso exploratorio de la v2.0",
+   "causa": "Código",
+   "hallazgo": "Las frases de ejemplo de Medi se salían de su tarjeta en pantallas angostas.",
+   "correccion": "El ancho máximo es el de la tarjeta.",
+   "verificadoPor": [
+    "E2E-45"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-36",
+   "severidad": "Baja",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Uso exploratorio de la v2.0",
+   "causa": "Código",
+   "hallazgo": "Las horas aparecían como «a. m..» y partidas en dos líneas.",
+   "correccion": "Una sola función da formato a cantidades y horas.",
+   "verificadoPor": [
+    "TC-329"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-37",
+   "severidad": "Media",
+   "caracteristica": "Compatibilidad",
+   "origen": "Revisión de código",
+   "causa": "Dependencias",
+   "hallazgo": "El diario usaba una función del lenguaje que los teléfonos con motor antiguo no tienen.",
+   "correccion": "Se reemplazó por código compatible.",
+   "verificadoPor": [
+    "TC-291"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-38",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Pruebas E2E",
+   "causa": "Requisito",
+   "hallazgo": "Medi pedía confirmar una medicina sin leer hasta cuándo se toma: un «siete» oído como «diez» pasaba inadvertido.",
+   "correccion": "La pregunta incluye la fecha de fin.",
+   "verificadoPor": [
+    "TC-328",
+    "E2E-58"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-39",
+   "severidad": "Baja",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Pruebas E2E",
+   "causa": "Código",
+   "hallazgo": "En inglés, Medi guardaba el nombre en español (Amoxicilina).",
+   "correccion": "Se conserva el nombre que usó la persona.",
+   "verificadoPor": [
+    "TC-328",
+    "E2E-58"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-40",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Pruebas E2E",
+   "causa": "Código",
+   "hallazgo": "El nombre accesible de las filas no coincidía con lo visible: quien maneja el teléfono por voz no podía abrirlas (WCAG 2.5.3).",
+   "correccion": "El nombre accesible es el texto visible.",
+   "verificadoPor": [
+    "E2E-40..E2E-42",
+    "E2E-54"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-41",
+   "severidad": "Baja",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Pruebas E2E",
+   "causa": "Código",
+   "hallazgo": "Con letra grande en 320 px, un botón largo se salía de la pantalla.",
+   "correccion": "Todo botón tiene como máximo el ancho disponible y su texto pasa a otra línea.",
+   "verificadoPor": [
+    "E2E-45"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  }
+ ]
 }

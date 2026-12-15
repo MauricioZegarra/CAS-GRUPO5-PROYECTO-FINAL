@@ -82,6 +82,9 @@ const mutation = fs.existsSync(at(MUTATION)) ? json(MUTATION) : null;
 if (!valid()) (FAST ? console.log : (m) => problems.push(m))("Fault injection was measured on other code: run npm run quality");
 const sensitivity = fs.existsSync(at("quality/resultados/sensibilidad.json")) ? json("quality/resultados/sensibilidad.json") : null;
 
+check("Voice experiment", "npm run -s research:voice");
+const voice = json("research/out/voice.json");
+
 check("Web build", "npm run build:web", { CI: "1" });
 const e2eRuns = [];
 for (let i = 1; i <= E2E_RUNS; i++) {
@@ -142,10 +145,12 @@ const m = (id, caracteristica, sub, nombre, formula, valor, op, meta, unidad, fu
 const model = [
   m("FS-2", "Adecuación funcional", "Corrección", "Pruebas aprobadas", "aprobadas / ejecutadas, sin reintentos", percent(passed, total), ">=", 100, "%", `${total} ejecuciones`),
   m("FS-3", "Adecuación funcional", "Corrección", "Exactitud del calendario", "dosis en su hora exacta / dosis generadas, con 24 frecuencias × 4 duraciones", percent(exact, doses), ">=", 100, "%", `${doses} dosis`),
+  m("FS-4", "Adecuación funcional", "Corrección", "Frases que Medi convierte en el cambio exacto", "frases exactas / frases del conjunto de prueba, en español e inglés", +(100 * voice.clean.exact.value).toFixed(1), ">=", 95, "%", `${voice.cases} frases, research/out/voice.json`),
   m("RE-1", "Fiabilidad", "Madurez", "Repetibilidad de las pruebas E2E", "corridas completas aprobadas / corridas", percent(e2eRuns.filter((r) => r.aprobadas === r.total).length, e2eRuns.length), ">=", 100, "%", `${e2eRuns.length} corridas de ${e2eRuns[0].total}`),
-  m("RE-2", "Fiabilidad", "Tolerancia a fallos", "Fallos provocados que la app soporta", "escenarios aprobados / escenarios (sin red, almacenamiento lleno, datos dañados, avisos rechazados)", share(["E2E-46", "E2E-47", "E2E-48", "TC-151", "TC-154", "TC-161", "TC-177", "TC-185"]), ">=", 100, "%", "8 escenarios"),
+  m("RE-2", "Fiabilidad", "Tolerancia a fallos", "Fallos provocados que la app soporta", "escenarios aprobados / escenarios (sin red, almacenamiento lleno, datos dañados, avisos rechazados)", share(["E2E-46", "E2E-47", "E2E-48", "E2E-61", "E2E-62", "E2E-63", "E2E-64", "TC-151", "TC-154", "TC-161", "TC-177", "TC-185"]), ">=", 100, "%", "8 escenarios"),
   m("RE-3", "Fiabilidad", "Recuperabilidad", "Datos conservados", "escenarios aprobados / escenarios (cerrar, actualizar desde v1.0 y v1.1, copia)", share(["E2E-33", "TC-110", "TC-152", "TC-156", "TC-240", "E2E-22"]), ">=", 100, "%", "6 escenarios"),
-  m("IC-1", "Capacidad de interacción", "Operabilidad", "Toques para la tarea principal", "toques para registrar una medicina con los valores propuestos", passes("E2E-01") ? 3 : NaN, "<=", 3, "toques", "E2E-01"),
+  m("IC-1", "Capacidad de interacción", "Operabilidad", "Toques para registrar con una frase", "toques contados por la prueba, sin la escritura", passes("E2E-58") ? note("E2E-58", "taps") : NaN, "<=", 3, "toques", "E2E-58"),
+  m("IC-5", "Capacidad de interacción", "Operabilidad", "Toques para registrar paso a paso", "toques contados por la prueba, una pregunta por pantalla con respuesta propuesta", passes("E2E-01") ? note("E2E-01", "taps") : NaN, "<=", 7, "toques", "E2E-01"),
   m("IC-2", "Capacidad de interacción", "Inclusividad", "Pantallas sin hallazgos de accesibilidad", "revisiones axe WCAG 2.2 AA aprobadas / revisiones (día, noche, texto grande, escritorio)", share(["E2E-40", "E2E-41", "E2E-42", "E2E-54"]), ">=", 100, "%", "axe-core"),
   m("IC-3", "Capacidad de interacción", "Inclusividad", "Contraste, tamaño, teclado y reflujo", "pruebas aprobadas / pruebas", share(["TC-98", "TC-99", "E2E-43", "E2E-44", "E2E-45"]), ">=", 100, "%", "5 pruebas"),
   m("IC-4", "Capacidad de interacción", "Protección contra errores", "Acciones riesgosas protegidas", "protegidas / riesgosas (adelantar dosis, registrar, quitar, restaurar, borrar, doble toque)", share(["E2E-03", "E2E-07", "E2E-08", "E2E-13", "E2E-22", "TC-173"]), ">=", 100, "%", "6 acciones"),
@@ -153,6 +158,7 @@ const model = [
   m("SE-2", "Seguridad", "Resistencia", "Vulnerabilidades conocidas", "hallazgos de npm audit, de cualquier nivel", audit?.total ?? NaN, "<=", 0, "hallazgos", "npm audit"),
   m("SE-3", "Seguridad", "Integridad", "Ataques rechazados", "pruebas aprobadas / pruebas (cabeceras, envío de datos, código en un nombre, archivos ajenos, calendario)", share(["E2E-49", "E2E-50", "E2E-51", "TC-236", "TC-241", "TC-242"]), ">=", 100, "%", "6 pruebas"),
   m("SA-1", "Protección", "Identificación de riesgos", "Controles de riesgo verificados", "riesgos con todos sus controles comprobados / riesgos", percent(risks.filter((r) => r.evidencia.filter(isTest).every(passes)).length, risks.length), ">=", 100, "%", `${risks.length} riesgos`),
+  m("SA-3", "Protección", "Operación segura", "Cambios equivocados que Medi llega a proponer", "propuestas distintas de lo dicho / frases, con 5 % de palabras mal oídas; todas esperan el «sí»", +(100 * voice.levels.find((l) => l.wordErrors === 0.05).wrongRate).toFixed(1), "<=", 3, "%", `${voice.levels[1].sentences} frases con ruido simulado`),
   m("SA-2", "Protección", "Operación segura", "Mayor riesgo residual", "máximo NPR después de los controles", Math.max(...risks.map((r) => r.nprResidual)), "<=", 30, "NPR", "riesgos.json"),
   m("PE-1", "Eficiencia de desempeño", "Comportamiento temporal", "Respuesta más lenta", "máximo entre abrir, cambiar de sección y registrar", note("E2E-52", "milliseconds"), "<=", 2000, "ms", "E2E-52"),
   m("PE-2", "Eficiencia de desempeño", "Capacidad", "Respuesta con un año de historial", "máximo entre abrir y registrar con 8 760 dosis", note("E2E-53", "milliseconds"), "<=", 2000, "ms", "E2E-53"),

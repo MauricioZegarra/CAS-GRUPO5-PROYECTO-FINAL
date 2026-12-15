@@ -12,6 +12,7 @@ import { clocksIn, clockText, dayIn, digits, momentIn, readable, weekdaysIn } fr
 import type { Medication } from "../src/domain/medication.ts";
 import { texts } from "../src/i18n/texts.ts";
 import { createLocalRepository } from "../src/storage/localStore.ts";
+import { neat } from "../src/ui/neat.ts";
 
 const NOW = new Date(2026, 10, 18, 10, 0); // Wednesday
 const at = (day: number, h: number, m = 0) => new Date(2026, 10, day, h, m);
@@ -160,4 +161,19 @@ test("TC-314 property: any text gets an answer without errors, and a change alwa
     if (change?.do === "medicine") assert.ok(answer.includes(change.med.name));
   }), { numRuns: 400 });
   assert.equal(session.state().journal.readings.length, 0);
+});
+
+test("TC-328 before the yes, Medi says the medicine with the name that was used and until when it is taken", () => {
+  const { talk } = open();
+  assert.match(talk("remind me to take amoxicillin 500 mg every 8 hours for 7 days").text, /Amoxicillin 500 mg/);
+  const short = talk("recuérdame tomar amoxicilina 500 mg cada 8 horas por siete días").text, long = talk("recuérdame tomar amoxicilina 500 mg cada 8 horas por diez días").text;
+  assert.match(short, /Amoxicilina 500 mg/);
+  assert.notEqual(short, long, "seven heard as ten must sound different");
+  assert.match(short, /25 de noviembre/);
+  assert.match(long, /28 de noviembre/);
+});
+
+test("TC-329 amounts and hours stay in one line and the point of \"a. m.\" is not repeated", () => {
+  assert.equal(neat("Losartán 50 mg a las 8:00 a. m.."), "Losartán 50\u00A0mg a las 8:00\u00A0a.\u00A0m.");
+  assert.equal(neat("850 mgs, 12 % y 8:00 PM"), "850 mgs, 12\u00A0% y 8:00\u00A0PM");
 });

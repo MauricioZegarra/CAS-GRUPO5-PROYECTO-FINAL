@@ -39,6 +39,11 @@ export function bootstrap<T>(clusters: T[], statistic: (sample: T[]) => number, 
   const values = Array.from({ length: rounds }, () => statistic(clusters.map(() => clusters[Math.floor(r() * clusters.length)]))).sort((a, b) => a - b);
   return { value: statistic(clusters), low: values[Math.floor(rounds * 0.025)], high: values[Math.ceil(rounds * 0.975) - 1] };
 }
+/** Proportion whose rows are not independent (several photos or rounds of one pill): whole groups are resampled. */
+export function grouped<T>(rows: T[], group: (row: T) => string, hit: (row: T) => boolean) {
+  const clusters = [...Map.groupBy(rows, group).values()].map((v) => ({ k: v.filter(hit).length, n: v.length }));
+  return { ...bootstrap(clusters, (c) => c.reduce((a, x) => a + x.k, 0) / c.reduce((a, x) => a + x.n, 0), 2000), groups: clusters.length };
+}
 /** Wilson 95 % interval of a proportion. */
 export function wilson(k: number, n: number) {
   const z = 1.96, p = k / n, d = 1 + z ** 2 / n;
