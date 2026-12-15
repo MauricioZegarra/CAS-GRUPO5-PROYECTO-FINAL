@@ -2,8 +2,6 @@ import type { Texts } from "./en.ts";
 
 export const es: Texts = {
   locale: "es-PE",
-  tagline: "Tus medicinas, siempre a tiempo",
-  loading: "Abriendo MediFácil",
   disclaimer: "MediFácil organiza los datos que ingresas. No diagnostica ni receta.",
   cancel: "Cancelar",
   intro: {
@@ -32,7 +30,6 @@ export const es: Texts = {
   today: {
     hello: { morning: "Buenos días", afternoon: "Buenas tardes", night: "Buenas noches" },
     parts: { morning: "Mañana", afternoon: "Tarde", night: "Noche" },
-    ring: "hoy",
     arc: (taken, pending, missed) => `Recorrido del día: ${taken} tomadas, ${pending} pendientes, ${missed} perdidas`,
     listen: "Escuchar",
     spoken: (name, amount, time) => `A las ${time}: ${name}, ${amount}.`,
@@ -86,7 +83,6 @@ export const es: Texts = {
     webNote: "En el navegador, los avisos suenan mientras MediFácil está abierto. Agrega tus dosis a tu calendario para recibirlos siempre.",
   },
   plant: {
-    title: "Tu planta crece contigo",
     stages: ["Una semilla, lista para empezar", "Ya brotó", "Tiene hojas nuevas", "Su primera flor", "En plena flor"],
     next: (days) => (days === 1 ? "1 día completo más y crece" : `${days} días completos más y crece`),
     top: "Llegó a su mejor momento. Mantenla así.",
@@ -123,8 +119,6 @@ export const es: Texts = {
     scanText: "Leemos el nombre y la potencia",
     copy: "Copiar la receta",
     copyText: "Escribe o pega lo que dice",
-    manual: "Llenarla yo",
-    manualText: "Paso a paso",
     what: "¿Qué medicina es?",
     when: "¿Cuándo la tomas?",
     home: "¿Cuánto tienes en casa?",
@@ -179,7 +173,6 @@ export const es: Texts = {
     adherence: "Adherencia",
     formula: "Dosis tomadas de las que correspondían",
     noData: "Aún no correspondía ninguna dosis. Tu adherencia aparecerá aquí después de la primera.",
-    streak: (n) => (n === 1 ? "1 día completo" : `${n} días completos seguidos`),
     sheet: "Últimas 4 semanas",
     sheetHint: "Presiona un día para ver sus dosis.",
     day: (date, taken, due) => `${date}: ${taken} de ${due} dosis tomadas`,
@@ -209,8 +202,8 @@ export const es: Texts = {
     hide: "Ocultar reporte",
     send: "Compartir reporte",
     shared: "Reporte listo para enviar.",
-    copied: "Reporte copiado. Pégalo en un mensaje para tu médico.",
     manual: "Selecciona el texto del reporte y cópialo.",
+    copied: "Reporte copiado. Pégalo en un mensaje para tu médico.",
     fhir: "Archivo clínico (HL7 FHIR)",
     fhirText: "Para el sistema informático de una clínica.",
   },

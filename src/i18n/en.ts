@@ -2,8 +2,6 @@
 
 export const en = {
   locale: "en-US",
-  tagline: "Your medicines, always on time",
-  loading: "Opening MediFácil",
   disclaimer: "MediFácil organizes the data you enter. It does not diagnose or prescribe.",
   cancel: "Cancel",
   intro: {
@@ -32,7 +30,6 @@ export const en = {
   today: {
     hello: { morning: "Good morning", afternoon: "Good afternoon", night: "Good evening" },
     parts: { morning: "Morning", afternoon: "Afternoon", night: "Night" },
-    ring: "today",
     arc: (taken: number, pending: number, missed: number) => `Path of the day: ${taken} taken, ${pending} pending, ${missed} missed`,
     listen: "Listen",
     spoken: (name: string, amount: string, time: string) => `At ${time}: ${name}, ${amount}.`,
@@ -86,7 +83,6 @@ export const en = {
     webNote: "In the browser, reminders sound while MediFácil is open. Add your doses to your calendar to be reminded always.",
   },
   plant: {
-    title: "Your plant grows with you",
     stages: ["A seed, ready to start", "It has sprouted", "It has new leaves", "Its first flower", "In full bloom"],
     next: (days: number) => (days === 1 ? "1 more complete day and it grows" : `${days} more complete days and it grows`),
     top: "It has reached its best moment. Keep it that way.",
@@ -123,8 +119,6 @@ export const en = {
     scanText: "We read the name and the strength",
     copy: "Copy the prescription",
     copyText: "Type or paste what it says",
-    manual: "Fill it in myself",
-    manualText: "Step by step",
     what: "Which medicine is it?",
     when: "When do you take it?",
     home: "How much do you have at home?",
@@ -179,7 +173,6 @@ export const en = {
     adherence: "Adherence",
     formula: "Doses taken out of the doses that were due",
     noData: "No dose was due yet. Your adherence will appear here after the first one.",
-    streak: (n: number) => (n === 1 ? "1 complete day" : `${n} complete days in a row`),
     sheet: "Last 4 weeks",
     sheetHint: "Press a day to see its doses.",
     day: (date: string, taken: number, due: number) => `${date}: ${taken} of ${due} doses taken`,
@@ -209,8 +202,8 @@ export const en = {
     hide: "Hide report",
     send: "Share report",
     shared: "Report ready to send.",
-    copied: "Report copied. Paste it in a message to your doctor.",
     manual: "Select the report text and copy it.",
+    copied: "Report copied. Paste it in a message to your doctor.",
     fhir: "Clinical file (HL7 FHIR)",
     fhirText: "For the computer system of a clinic.",
   },

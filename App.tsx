@@ -108,7 +108,7 @@ function Shell() {
     return (
       <SafeAreaView style={s.app} edges={["top", "bottom"]}>
         <StatusBar style={p.theme === "dark" ? "light" : "dark"} />
-        <ScrollView><View role="main"><IntroScreen onAdd={() => leaveIntro({ editing: null })} onExplore={() => leaveIntro(null)} /></View></ScrollView>
+        <ScrollView><View role="main"><IntroScreen onAdd={() => leaveIntro({ editing: null })} onExplore={() => { session.loadSamples(); leaveIntro(null); }} /></View></ScrollView>
       </SafeAreaView>
     );
   }

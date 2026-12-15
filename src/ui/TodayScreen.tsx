@@ -252,12 +252,13 @@ export function DoseRow({ dose, med, date, current = false, onPress, onTaken }: 
   const status = viewStatus(dose, state.now);
   const late = status === "missed" && logTiming(dose, state.now) === "late";
   const time = formatTime(dose.time);
+  const details = `${date === undefined ? "" : `${date}, `}${time}, ${formatAmount(med.doseAmount, med.doseUnit, state.preferences.lang)}${status === "taken" && dose.loggedAt && logTiming(dose, dose.loggedAt) === "late" ? `, ${t.progress.late}` : ""}`;
   const content = (
     <>
       <MedicineTile med={med} size={48} />
       <View style={s.rowText}>
         <Text style={s.rowName}>{med.name}</Text>
-        <Body muted small>{`${date === undefined ? "" : `${date}, `}${time}, ${formatAmount(med.doseAmount, med.doseUnit, state.preferences.lang)}${status === "taken" && dose.loggedAt && logTiming(dose, dose.loggedAt) === "late" ? `, ${t.progress.late}` : ""}`}</Body>
+        <Body muted small>{details}</Body>
       </View>
       <StatusTag status={status} />
     </>
@@ -265,7 +266,7 @@ export function DoseRow({ dose, med, date, current = false, onPress, onTaken }: 
   return (
     <View testID={`row-${dose.id}`} style={[s.row, current && s.rowCurrent]}>
       {onPress
-        ? <Pressable onPress={onPress} role="button" aria-label={`${med.name}, ${time}, ${t.status[status]}`} aria-current={current ? "true" : undefined} testID={`choose-${dose.id}`} style={({ pressed }) => [s.rowMain, pressed && s.pressed]}>{content}</Pressable>
+        ? <Pressable onPress={onPress} role="button" aria-current={current ? "true" : undefined} testID={`choose-${dose.id}`} style={({ pressed }) => [s.rowMain, pressed && s.pressed]}>{content}</Pressable>
         : <View style={s.rowMain}>{content}</View>}
       {late && <Button title={t.today.tookLate} label={`${t.today.tookLate}: ${med.name}, ${time}`} onPress={() => { if (session.log(dose.id, "taken") === "done") onTaken?.(); }} testID={`late-${dose.id}`} style={s.late} />}
     </View>
