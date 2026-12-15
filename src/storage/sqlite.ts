@@ -11,6 +11,7 @@ export interface SqliteDb {
   execSync(sql: string): void;
   runSync(sql: string, ...params: Value[]): unknown;
   getAllSync<T>(sql: string, ...params: Value[]): T[];
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters -- same shape as expo-sqlite
   getFirstSync<T>(sql: string, ...params: Value[]): T | null;
   withTransactionSync(task: () => void): void;
 }

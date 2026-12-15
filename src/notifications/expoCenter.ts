@@ -9,8 +9,8 @@ export type ExpoNotifications = Pick<typeof Expo, "setNotificationChannelAsync" 
 /** Android never changes the sound of an existing channel: a new sound needs a new id. */
 const CHANNEL = "doses";
 const SOUND = "reminder.wav"; // bundled by the plugin in app.json
-const IMPORTANCE_MAX = 7; // AndroidImportance.MAX
-const DATE_TRIGGER = "date"; // SchedulableTriggerInputTypes.DATE
+const IMPORTANCE_MAX: number = 7; // AndroidImportance.MAX
+const DATE_TRIGGER: string = "date"; // SchedulableTriggerInputTypes.DATE
 
 export function createExpoCenter(api: ExpoNotifications, os: "ios" | "android", budget: number): NotificationCenter {
   return {

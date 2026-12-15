@@ -142,15 +142,14 @@ function DoseCard({ dose, med, onDone, onTaken }: { dose: Dose; med: Medication;
   const { session, state, t } = useUi();
   const s = useStyles(makeStyles);
   const [asking, setAsking] = useState<"taken" | "skipped" | null>(null);
-  const [voice, setVoice] = useState(false);
-  const { now, risk, preferences: { lang, smartReminders, largeText } } = state;
-  useEffect(() => watchVoice(lang, setVoice), [lang]);
+  const { now, preferences: { lang, largeText } } = state;
   const status = viewStatus(dose, now);
   const pending = status === "pending";
   const due = pending && dose.time.getTime() <= now.getTime();
-  const estimate = pending ? risk.doses.get(dose.id) : undefined;
-  const tomorrow = dose.time.toDateString() !== now.toDateString() && pending;
+  const wait = relative(dose, now, t);
+  const tomorrow = dose.time.toDateString() !== now.toDateString();
   const amount = formatAmount(med.doseAmount, med.doseUnit, lang);
+  const label = pending ? t.today[due ? "due" : "next"] : t.status[status];
 
   const log = (value: "taken" | "skipped", confirmed = false) => {
     const result = session.log(dose.id, value, confirmed);
@@ -164,9 +163,9 @@ function DoseCard({ dose, med, onDone, onTaken }: { dose: Dose; med: Medication;
     <Card testID="dose-panel" style={[s.dose, due && s.doseDue]}>
       <View style={s.doseTop}>
         <View style={s.when}>
-          <View style={[s.pill, due && s.pillDue]}><Text style={[s.pillText, due && s.pillTextDue]} testID="next-label">{due ? t.today.due : pending ? t.today.next : t.status[status]}</Text></View>
+          <View style={[s.pill, due && s.pillDue]}><Text style={[s.pillText, due && s.pillTextDue]} testID="next-label">{label}</Text></View>
           <Text style={s.time} testID="next-time">{formatTime(dose.time)}</Text>
-          {pending && <Body muted>{tomorrow ? `${t.today.tomorrow}, ${relative(dose, now, t)}` : relative(dose, now, t)}</Body>}
+          {pending && <Body muted>{tomorrow ? `${t.today.tomorrow}, ${wait}` : wait}</Body>}
         </View>
         <Pop on={dose.id}><MedicineTile med={med} size={largeText ? 104 : 128} /></Pop>
       </View>
@@ -180,27 +179,47 @@ function DoseCard({ dose, med, onDone, onTaken }: { dose: Dose; med: Medication;
           onYes={() => log(asking, true)} onNo={() => setAsking(null)} testID="confirm-early" />
       )}
       {pending && !asking && (
-        <>
-          <Button title={t.today.take} kind="primary" icon="check" big onPress={() => log("taken")} testID="take" />
-          <View style={s.actions}>
-            {canSnooze(dose) && <IconButton title={t.today.snoozeShort(SNOOZE_MIN)} label={t.today.snooze(SNOOZE_MIN)} icon="bell" onPress={() => session.snooze(dose.id)} testID="snooze" />}
-            {voice && <IconButton title={t.today.listen} icon="speaker" onPress={() => speak(t.today.spoken(med.name, amount, formatTime(dose.time)), lang)} testID="listen" />}
-            <IconButton title={t.today.skipShort} label={t.today.skip} icon="cross" onPress={() => log("skipped")} testID="skip" />
-          </View>
-          {snoozeCount(dose) > 0 && <Body muted small>{t.today.postponed(snoozeCount(dose), MAX_SNOOZES)}</Body>}
-        </>
+        <PendingActions dose={dose} spoken={t.today.spoken(med.name, amount, formatTime(dose.time))} onLog={log} />
       )}
       {status === "missed" && logTiming(dose, now) === "late" && <Button title={t.today.tookLate} kind="primary" icon="check" big onPress={() => log("taken")} testID="take-late" />}
-      {(status === "taken" || status === "skipped") && <Button title={t.today.undo} icon="undo" hint={t.today.undoHint} onPress={() => session.undo(dose.id)} testID="undo-chosen" />}
+      {dose.status !== "pending" && <Button title={t.today.undo} icon="undo" hint={t.today.undoHint} onPress={() => session.undo(dose.id)} testID="undo-chosen" />}
 
-      {estimate?.high && (
-        <Notice tone="warning" testID="risk-notice">
-          <Heading level={3}>{t.today.risk.title}</Heading>
-          <Body small>{[t.today.risk.percent(Math.round(estimate.risk * 100)), ...estimate.reasons.slice(0, 2).map((r) => t.today.risk.reasons[r.feature])].join(" ")}</Body>
-          {smartReminders && <Body small>{t.today.risk.again(FOLLOW_UP_MIN)}</Body>}
-        </Notice>
-      )}
+      {pending && <RiskNotice doseId={dose.id} />}
     </Card>
+  );
+}
+
+/** What can be done with a dose that is waiting. */
+function PendingActions({ dose, spoken, onLog }: { dose: Dose; spoken: string; onLog: (value: "taken" | "skipped") => void }) {
+  const { session, state: { preferences: { lang } }, t } = useUi();
+  const s = useStyles(makeStyles);
+  const [voice, setVoice] = useState(false);
+  useEffect(() => watchVoice(lang, setVoice), [lang]);
+  const snoozes = snoozeCount(dose);
+  return (
+    <>
+      <Button title={t.today.take} kind="primary" icon="check" big onPress={() => onLog("taken")} testID="take" />
+      <View style={s.actions}>
+        {canSnooze(dose) && <IconButton title={t.today.snoozeShort(SNOOZE_MIN)} label={t.today.snooze(SNOOZE_MIN)} icon="bell" onPress={() => session.snooze(dose.id)} testID="snooze" />}
+        {voice && <IconButton title={t.today.listen} icon="speaker" onPress={() => speak(spoken, lang)} testID="listen" />}
+        <IconButton title={t.today.skipShort} label={t.today.skip} icon="cross" onPress={() => onLog("skipped")} testID="skip" />
+      </View>
+      {snoozes > 0 && <Body muted small>{t.today.postponed(snoozes, MAX_SNOOZES)}</Body>}
+    </>
+  );
+}
+
+/** Shown when the dose is likely to be forgotten, with the reasons of the estimate. */
+function RiskNotice({ doseId }: { doseId: string }) {
+  const { state: { risk, preferences }, t: { today: { risk: t } } } = useUi();
+  const estimate = risk.doses.get(doseId);
+  if (!estimate?.high) return null;
+  return (
+    <Notice tone="warning" testID="risk-notice">
+      <Heading level={3}>{t.title}</Heading>
+      <Body small>{[t.percent(Math.round(estimate.risk * 100)), ...estimate.reasons.slice(0, 2).map((r) => t.reasons[r.feature])].join(" ")}</Body>
+      {preferences.smartReminders && <Body small>{t.again(FOLLOW_UP_MIN)}</Body>}
+    </Notice>
   );
 }
 
@@ -210,7 +229,7 @@ export function PlantCard() {
   const s = useStyles(makeStyles);
   const days = currentStreak(state.data.doses, state.now);
   const step = plantStep(days);
-  const next = PLANT_STEPS[step + 1];
+  const next = PLANT_STEPS.at(step + 1);
   return (
     <Card testID="plant" style={s.plant}>
       <Plant step={step} width={118} />

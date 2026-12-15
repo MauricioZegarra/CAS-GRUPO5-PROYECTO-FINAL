@@ -6,7 +6,7 @@ import * as Speech from "expo-speech";
 import type { Lang } from "../i18n/texts.ts";
 
 export type Sound = "taken" | "complete" | "reminder";
-const SOURCES = {
+const SOURCES: Record<Sound, number> = {
   taken: require("../../public/media/taken.wav"), complete: require("../../public/media/complete.wav"), reminder: require("../../public/media/reminder.wav"),
 };
 const players: Partial<Record<Sound, AudioPlayer>> = {};

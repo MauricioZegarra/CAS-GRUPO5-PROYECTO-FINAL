@@ -29,6 +29,7 @@ export function createReminderScheduler(center: NotificationCenter): ReminderSch
   let next: Reminder[] | null = null;
   let running: Promise<boolean> | null = null;
 
+  const superseded = () => next !== null;
   const drain = async (): Promise<boolean> => {
     let ok = true;
     try {
@@ -36,10 +37,8 @@ export function createReminderScheduler(center: NotificationCenter): ReminderSch
         const plan: Reminder[] = next;
         next = null;
         await center.cancelAll();
-        for (const r of plan) {
-          if (next) break;
-          await center.schedule(r);
-        }
+        // A newer plan may arrive during any of these calls, and then the rest of this one is of no use.
+        for (let i = 0; i < plan.length && !superseded(); i++) await center.schedule(plan[i]);
       }
     } catch {
       ok = false;

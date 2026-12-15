@@ -67,8 +67,9 @@ function duration(t: string): string | undefined {
 function firstTime(t: string): string | undefined {
   const m = /\b(?:a las?|desde las?|at|from|starting at)\s*(\d{1,2})(?::(\d{2}))?\s*(a\.?\s?m|p\.?\s?m)?\b/.exec(t);
   if (!m) return undefined;
-  const hour = (Number(m[1]) % (m[3] ? 12 : 24)) + (m[3]?.startsWith("p") ? 12 : 0);
-  return normalizeTime(`${hour}:${m[2] ?? "00"}`);
+  const [, hours, minutes = "00", half = ""] = m;
+  const hour = (Number(hours) % (half ? 12 : 24)) + (half.startsWith("p") ? 12 : 0);
+  return normalizeTime(`${hour}:${minutes}`);
 }
 
 const LEAD = new RegExp(`^\\s*(?:(?:receta|rx|rp|r/)\\s*[:.]?\\s*)?(?:(?:tomar?|tome|take|administrar|aplicar|usar?)\\s+)?(?:${N}\\s*${UNIT}\\s+(?:de|of)\\s+)?`);
@@ -88,5 +89,5 @@ function medicineName(text: string, t: string): string | undefined {
 export function parseSig(text: string): SigFields {
   const t = flat(text);
   const fields: SigFields = { name: medicineName(text.normalize("NFC"), t), ...amount(t), everyHours: frequency(t), durationDays: duration(t), firstDoseTime: firstTime(t) };
-  return Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined)) as SigFields;
+  return Object.fromEntries(Object.entries(fields).filter((e) => e[1]));
 }

@@ -5,10 +5,10 @@ export type ShareResult = "shared" | "copied" | "manual";
 export interface PickedFile { name: string; blob: Blob }
 
 /** Reading a photo needs a WebAssembly engine that React Native does not run; on a phone use the installable web app. */
-export const canScan = false;
-export const canPickFiles = false;
+export const canScan: boolean = false;
+export const canPickFiles: boolean = false;
 /** True when reminders only sound with the app open. */
-export const remindersNeedOpenApp = false;
+export const remindersNeedOpenApp: boolean = false;
 
 export async function shareText(text: string): Promise<ShareResult> {
   try {

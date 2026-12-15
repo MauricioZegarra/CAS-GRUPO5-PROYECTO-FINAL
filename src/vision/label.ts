@@ -11,7 +11,7 @@ export interface LabelReading { fields: SigFields; ingredients: Ingredient[] }
 export function findStrength(text: string, near = 0): string | undefined {
   const all = [...text.matchAll(/(\d{1,4}(?:[.,]\d{1,3})?)\s*(mg|mcg|g)(?![a-z])/gi)].filter((m) => Number(m[1].replace(",", ".")) > 0);
   const distance = (index: number) => (index >= near ? index - near : 80 + near - index);
-  const best = all.sort((a, b) => distance(a.index) - distance(b.index))[0];
+  const best = all.sort((a, b) => distance(a.index) - distance(b.index)).at(0);
   return best && `${best[1].replace(",", ".")} ${best[2].toLowerCase()}`;
 }
 

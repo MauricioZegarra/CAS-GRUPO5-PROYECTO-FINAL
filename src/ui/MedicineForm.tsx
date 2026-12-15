@@ -45,14 +45,11 @@ type Reading = { kind: "filled"; fields: FieldKey[] } | { kind: "nothing" } | { 
 export function MedicineForm({ editing, onClose }: { editing?: Medication; onClose: (saved: boolean) => void }) {
   const { session, state, medications, t } = useUi();
   const s = useStyles(makeStyles);
-  const { lang, theme } = state.preferences;
+  const { lang } = state.preferences;
   const [form, setForm] = useState<MedicationForm>(() => editing ? formOf(editing)
     : { ...EMPTY_FORM, doseUnit: localizeUnit(EMPTY_FORM.doseUnit, lang), color: state.sample ? 0 : freeColor(medications) });
   /** The form as it was when saving failed; its messages are rebuilt so they follow the language. */
   const [rejected, setRejected] = useState<MedicationForm | null>(null);
-  const [copying, setCopying] = useState(false);
-  const [sig, setSig] = useState("");
-  const [reading, setReading] = useState<Reading | null>(null);
 
   const check = rejected && parseMedicationForm(rejected, "", lang);
   const errors = check && !check.ok ? check.errors : [];
@@ -60,25 +57,6 @@ export function MedicineForm({ editing, onClose }: { editing?: Medication; onClo
   const preview = useMemo(() => describePlan(form, state.now, t), [form, state.now, t]);
 
   const put = (part: Partial<MedicationForm>) => setForm((f) => ({ ...f, ...part }));
-  /** Fills only what was understood and says which fields, so the user knows what to check. */
-  const fill = (fields: Partial<MedicationForm>) => {
-    const keys = KEYS.filter((k) => fields[k] !== undefined);
-    put({ ...fields, ...(fields.doseUnit ? { doseUnit: localizeUnit(fields.doseUnit, lang) } : {}) });
-    setReading(keys.length > 0 ? { kind: "filled", fields: keys } : { kind: "nothing" });
-  };
-  const scan = async () => {
-    const photo = await pickFile("image/*", true);
-    if (!photo) return;
-    setReading({ kind: "scanning", percent: 0 });
-    try {
-      const text = await readPhoto(photo, (percent) => setReading({ kind: "scanning", percent }));
-      const { fields, ingredients } = readLabel(text, lang);
-      // Without a known ingredient the rest of the text is not reliable either.
-      fill(ingredients.length > 0 ? fields : {});
-    } catch {
-      setReading({ kind: "failed" });
-    }
-  };
   const save = () => {
     const result = parseMedicationForm(form, editing?.id ?? `med-${Date.now()}`);
     if (!result.ok) { setRejected(form); return; }
@@ -95,50 +73,14 @@ export function MedicineForm({ editing, onClose }: { editing?: Medication; onClo
     <View testID="medicine-form">
       <TitleHero title={editing ? t.form.editTitle : t.form.addTitle} art={<MedicineTile med={form} size={92} />} />
       <View style={s.page}>
-        {!editing && (
-          <Card title={t.form.how}>
-            <View style={s.ways}>
-              {canScan && <Way icon="camera" title={t.form.scan} text={t.form.scanText} onPress={() => void scan()} disabled={reading?.kind === "scanning"} testID="scan" />}
-              <Way icon="clipboard" title={t.form.copy} text={t.form.copyText} onPress={() => setCopying(!copying)} expanded={copying} testID="copy-sig" />
-            </View>
-            {copying && (
-              <View style={s.copy}>
-                <Field label={t.form.sig} hint={t.form.sigHint} value={sig} onChangeText={setSig} multiline maxLength={300} testID="field-sig" />
-                <Button title={t.form.sigRead} kind="primary" onPress={() => fill(parseSig(sig))} disabled={sig.trim() === ""} testID="read-sig" />
-              </View>
-            )}
-            {canScan && <Body muted small>{t.form.scanLocal}</Body>}
-            {reading?.kind === "scanning" && (
-              <Notice tone="info" testID="scanning">
-                <Body>{t.form.scanning(reading.percent)}</Body>
-                <View style={s.track} aria-hidden><View style={[s.fill, { width: `${Math.max(4, reading.percent)}%` }]} /></View>
-              </Notice>
-            )}
-            {reading?.kind === "filled" && <Notice tone="success" testID="filled">{t.form.filled(reading.fields.map((k) => t.form.fields[k].label.toLowerCase()).join(", "))}</Notice>}
-            {reading?.kind === "nothing" && <Notice tone="warning" testID="not-recognised">{t.form.nothing}</Notice>}
-            {reading?.kind === "failed" && <Notice tone="error" testID="scan-failed">{t.form.scanFailed}</Notice>}
-          </Card>
-        )}
+        {!editing && <Capture onRead={put} />}
 
         <Card title={t.form.what} icon="medicines">
           {field("name")}
           <Choice label={t.form.kind} value={kind === "spoon" ? null : kind} onChange={(k) => put({ doseUnit: localizeUnit(KIND_UNIT[k], lang) })}
             options={KINDS.map((k) => ({ value: k, label: t.form.kinds[k], testID: `kind-${k}`, art: <MedicineTile med={{ doseUnit: KIND_UNIT[k], color: form.color }} size={64} /> }))} />
           <View style={s.pair}><View style={s.half}>{field("doseAmount")}</View><View style={s.half}>{field("doseUnit")}</View></View>
-          <View style={s.colors} role="radiogroup" aria-label={t.form.color}>
-            <Text style={s.label} aria-hidden>{t.form.color}</Text>
-            <View style={s.swatches}>
-              {Array.from({ length: COLORS }, (_, i) => {
-                const on = (form.color ?? 0) === i;
-                const tint = tintOf(i, theme);
-                return (
-                  <Pressable key={i} role="radio" aria-checked={on} aria-label={t.form.colors[i]} testID={`color-${i}`} onPress={() => put({ color: i })} style={[s.swatch, on && s.swatchOn]}>
-                    <View style={[s.dot, { backgroundColor: tint.main }]}>{on && <Icon name="check" size={22} color="#12304A" weight={3.4} />}</View>
-                  </Pressable>
-                );
-              })}
-            </View>
-          </View>
+          <ColorPicker value={form.color ?? 0} onChange={(color) => put({ color })} />
         </Card>
 
         <Card title={t.form.when} icon="clock">
@@ -161,6 +103,82 @@ export function MedicineForm({ editing, onClose }: { editing?: Medication; onClo
         {errors.length > 0 && <Notice tone="error" testID="form-errors"><View>{errors.map((e) => <Body key={e}>{e}</Body>)}</View></Notice>}
         <Button title={editing ? t.form.saveEdit : t.form.save} kind="primary" icon="check" big onPress={save} testID="save" />
         <Button title={t.cancel} kind="quiet" onPress={() => onClose(false)} testID="cancel-form" />
+      </View>
+    </View>
+  );
+}
+
+/** Adds a medicine from a photo of the box or from the text of the prescription, and says what it understood. */
+function Capture({ onRead }: { onRead: (fields: Partial<MedicationForm>) => void }) {
+  const { state: { preferences: { lang } }, t } = useUi();
+  const s = useStyles(makeStyles);
+  const [copying, setCopying] = useState(false);
+  const [sig, setSig] = useState("");
+  const [reading, setReading] = useState<Reading | null>(null);
+
+  /** Fills only what was understood and says which fields, so the user knows what to check. */
+  const fill = (fields: Partial<MedicationForm>) => {
+    const keys = KEYS.filter((k) => fields[k] !== undefined);
+    onRead({ ...fields, ...(fields.doseUnit ? { doseUnit: localizeUnit(fields.doseUnit, lang) } : {}) });
+    setReading(keys.length > 0 ? { kind: "filled", fields: keys } : { kind: "nothing" });
+  };
+  const scan = async () => {
+    const photo = await pickFile("image/*", true);
+    if (!photo) return;
+    setReading({ kind: "scanning", percent: 0 });
+    try {
+      const text = await readPhoto(photo, (percent) => setReading({ kind: "scanning", percent }));
+      const { fields, ingredients } = readLabel(text, lang);
+      // Without a known ingredient the rest of the text is not reliable either.
+      fill(ingredients.length > 0 ? fields : {});
+    } catch {
+      setReading({ kind: "failed" });
+    }
+  };
+
+  return (
+    <Card title={t.form.how}>
+      <View style={s.ways}>
+        {canScan && <Way icon="camera" title={t.form.scan} text={t.form.scanText} onPress={() => void scan()} disabled={reading?.kind === "scanning"} testID="scan" />}
+        <Way icon="clipboard" title={t.form.copy} text={t.form.copyText} onPress={() => setCopying(!copying)} expanded={copying} testID="copy-sig" />
+      </View>
+      {copying && (
+        <View style={s.copy}>
+          <Field label={t.form.sig} hint={t.form.sigHint} value={sig} onChangeText={setSig} multiline maxLength={300} testID="field-sig" />
+          <Button title={t.form.sigRead} kind="primary" onPress={() => fill(parseSig(sig))} disabled={sig.trim() === ""} testID="read-sig" />
+        </View>
+      )}
+      {canScan && <Body muted small>{t.form.scanLocal}</Body>}
+      {reading?.kind === "scanning" && (
+        <Notice tone="info" testID="scanning">
+          <Body>{t.form.scanning(reading.percent)}</Body>
+          <View style={s.track} aria-hidden><View style={[s.fill, { width: `${Math.max(4, reading.percent)}%` }]} /></View>
+        </Notice>
+      )}
+      {reading?.kind === "filled" && <Notice tone="success" testID="filled">{t.form.filled(reading.fields.map((k) => t.form.fields[k].label.toLowerCase()).join(", "))}</Notice>}
+      {reading?.kind === "nothing" && <Notice tone="warning" testID="not-recognised">{t.form.nothing}</Notice>}
+      {reading?.kind === "failed" && <Notice tone="error" testID="scan-failed">{t.form.scanFailed}</Notice>}
+    </Card>
+  );
+}
+
+/** Colour that tells this medicine from the others on every screen. */
+function ColorPicker({ value, onChange }: { value: number; onChange: (color: number) => void }) {
+  const { state: { preferences: { theme } }, t } = useUi();
+  const s = useStyles(makeStyles);
+  return (
+    <View style={s.colors} role="radiogroup" aria-label={t.form.color}>
+      <Text style={s.label} aria-hidden>{t.form.color}</Text>
+      <View style={s.swatches}>
+        {Array.from({ length: COLORS }, (_, i) => {
+          const on = value === i;
+          const tint = tintOf(i, theme);
+          return (
+            <Pressable key={i} role="radio" aria-checked={on} aria-label={t.form.colors[i]} testID={`color-${i}`} onPress={() => onChange(i)} style={[s.swatch, on && s.swatchOn]}>
+              <View style={[s.dot, { backgroundColor: tint.main }]}>{on && <Icon name="check" size={22} color="#12304A" weight={3.4} />}</View>
+            </Pressable>
+          );
+        })}
       </View>
     </View>
   );

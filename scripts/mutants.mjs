@@ -1,10 +1,10 @@
-// MediFácil - Defect injector: every version of a domain file with ONE small change.
-// Used by mutation.mjs (all the defects) and evidencia.mjs (one defect, live).
+// Defect injector: every version of a source file with ONE small change.
+// "call" removes a whole statement that calls or assigns something. Only that operator finds code whose effect
+// nobody checks, such as a reminder that is computed and never sent to the phone.
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 
-const ROOT = path.resolve(import.meta.dirname, "..");
 
 const SWAP = {
   "<": ["<="], "<=": ["<"], ">": [">="], ">=": [">"], "===": ["!=="], "!==": ["==="],
@@ -14,8 +14,8 @@ const KIND = { "<": "relational", "<=": "relational", ">": "relational", ">=": "
   "&&": "logical", "||": "logical", "+": "arithmetic", "-": "arithmetic", "*": "arithmetic", "/": "arithmetic" };
 
 /** Every single-change mutant of one file. */
-export function mutantsOf(file) {
-  const text = fs.readFileSync(path.join(ROOT, file), "utf8");
+export function mutantsOf(root, file) {
+  const text = fs.readFileSync(path.join(root, file), "utf8");
   const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
   const out = [];
   const add = (node, replacement, kind) => {
@@ -32,6 +32,7 @@ export function mutantsOf(file) {
     if (ts.isNumericLiteral(n)) add(n, String(Number(n.text.replaceAll("_", "")) + 1), "constant");
     if (n.kind === ts.SyntaxKind.TrueKeyword) add(n, "false", "boolean");
     if (n.kind === ts.SyntaxKind.FalseKeyword) add(n, "true", "boolean");
+    if (ts.isExpressionStatement(n) && !ts.isStringLiteral(n.expression)) add(n, ";", "call");
     if (ts.isPrefixUnaryExpression(n) && n.operator === ts.SyntaxKind.ExclamationToken) add(n, n.operand.getText(sf), "negation");
     ts.forEachChild(n, visit);
   };

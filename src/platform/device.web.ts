@@ -3,8 +3,8 @@ import { prepare } from "../vision/preprocess.ts";
 import type { PickedFile, ShareResult } from "./device.ts";
 
 export const canScan = typeof WebAssembly !== "undefined" && typeof Worker !== "undefined";
-export const canPickFiles = true;
-export const remindersNeedOpenApp = true;
+export const canPickFiles: boolean = true;
+export const remindersNeedOpenApp: boolean = true;
 
 /** Opens the share sheet; in a browser without it, copies the report to the clipboard (RF-08). */
 export async function shareText(text: string): Promise<ShareResult> {
