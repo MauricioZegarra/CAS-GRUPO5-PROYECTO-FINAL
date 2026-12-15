@@ -43,7 +43,7 @@ function pastDose(d: Dose, index: number): Dose {
 }
 
 export function buildSampleData(now: Date): { medications: Medication[]; doses: Dose[] } {
-  const medications = SAMPLES.map((s, i): Medication => ({ ...s.med, id: `sample-${i}` }));
+  const medications = SAMPLES.map((s, i): Medication => ({ ...s.med, id: `sample-${i}`, color: i }));
   const doses = SAMPLES.flatMap((s, i) => {
     const first = new Date(now.getTime() - s.startedDaysAgo * DAY_MS);
     first.setHours(0, 0, 0, 0);

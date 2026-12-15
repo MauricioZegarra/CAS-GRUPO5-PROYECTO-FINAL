@@ -1,7 +1,7 @@
 // Database schema of the phone, apart from the SQLite library so the upgrades can be tested in Node.js
 
 /** Schema version stored in PRAGMA user_version. Each step upgrades a database saved by an older version. */
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 export const MIGRATIONS: Record<number, string> = {
   1: `
     CREATE TABLE IF NOT EXISTS medications (
@@ -18,4 +18,6 @@ export const MIGRATIONS: Record<number, string> = {
     ALTER TABLE medications ADD COLUMN stock REAL;
     ALTER TABLE doses ADD COLUMN logged_at INTEGER;
     DELETE FROM doses WHERE medication_id NOT IN (SELECT id FROM medications);`,
+  5: `
+    ALTER TABLE medications ADD COLUMN color INTEGER;`,
 };

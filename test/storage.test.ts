@@ -46,7 +46,7 @@ for (const [name, create] of STORAGES) {
   test(`${id(139)} ${name}: a medicine and its doses are read back identical`, () => {
     const repo = create();
     assert.deepEqual(repo.load(), { medications: [], doses: [] });
-    const a = med("a", { stock: 12 }), b = med("b");
+    const a = med("a", { stock: 12, color: 2 }), b = med("b");
     const d1 = dose("a-1", "a", { status: "taken", loggedAt: new Date(2026, 10, 16, 8, 3), snoozes: 2 }), d2 = dose("a-2", "a"), d3 = dose("b-1", "b");
     repo.addMedication(a, [d1, d2]);
     repo.addMedication(b, [d3]);
@@ -71,7 +71,7 @@ for (const [name, create] of STORAGES) {
     const repo = create();
     repo.addMedication(med("a", { stock: 3 }), [dose("a-1", "a")]);
     repo.addMedication(med("b"), [dose("b-1", "b")]);
-    const edited = med("a", { name: "Other", doseAmount: 2, doseUnit: "ml", firstDoseTime: "09:30", everyHours: 8, durationDays: 10 });
+    const edited = med("a", { name: "Other", doseAmount: 2, doseUnit: "ml", firstDoseTime: "09:30", everyHours: 8, durationDays: 10, color: 5 });
     repo.updateMedication(edited);
     assert.deepEqual(byId(repo.load().medications), [edited, med("b")]);
     assert.deepEqual(byId(repo.load().doses).map((d) => d.id), ["a-1", "b-1"]);
@@ -126,7 +126,7 @@ test("TC-152 a database of v1.1.0 is upgraded without losing doses, only once", 
   assert.deepEqual(doses, [{ id: "a-1", medicationId: "a", time: new Date(1000), status: "taken", snoozes: 1 }], "a dose without medicine is cleaned");
   assert.equal(db.getFirstSync<{ user_version: number }>("PRAGMA user_version")!.user_version, SCHEMA_VERSION);
   migrate(db); // a second start does not repeat the upgrade
-  assert.equal(SCHEMA_VERSION, 4);
+  assert.equal(SCHEMA_VERSION, 5);
 });
 
 test("TC-153 medicines are read by name and doses by time", () => {

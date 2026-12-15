@@ -13,6 +13,7 @@ export interface MedicationForm {
   durationDays: string;
   /** Units left at home; empty when the user does not track them. */
   stock: string;
+  color?: number;
 }
 
 /** Either a clean, valid Medication or the list of messages to show under the form. */
@@ -49,6 +50,7 @@ export function parseMedicationForm(form: MedicationForm, id: string, lang: Lang
     everyHours: toNumber(form.everyHours),
     durationDays: toNumber(form.durationDays),
     ...(form.stock.trim() === "" ? {} : { stock: toNumber(form.stock) }),
+    ...(form.color === undefined ? {} : { color: form.color }),
   };
   const errors = validateMedication(medication, lang);
   return errors.length === 0 ? { ok: true, medication } : { ok: false, errors };
@@ -59,6 +61,7 @@ export function formOf(med: Medication): MedicationForm {
   return {
     name: med.name, doseAmount: String(med.doseAmount), doseUnit: med.doseUnit, firstDoseTime: med.firstDoseTime,
     everyHours: String(med.everyHours), durationDays: String(med.durationDays), stock: med.stock === undefined ? "" : String(med.stock),
+    ...(med.color === undefined ? {} : { color: med.color }),
   };
 }
 

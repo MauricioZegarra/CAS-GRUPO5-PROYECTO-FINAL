@@ -17,14 +17,14 @@ export interface SqliteDb {
 
 interface MedRow {
   id: string; name: string; dose_amount: number; dose_unit: string; first_dose_time: string;
-  every_hours: number; duration_days: number; stock: number | null;
+  every_hours: number; duration_days: number; stock: number | null; color: number | null;
 }
 interface DoseRow { id: string; medication_id: string; time: number; status: DoseStatus; snoozes: number; logged_at: number | null }
 
 const toMedication = (m: MedRow): Medication => ({
   id: m.id, name: m.name, doseAmount: m.dose_amount, doseUnit: m.dose_unit,
   firstDoseTime: m.first_dose_time, everyHours: m.every_hours, durationDays: m.duration_days,
-  ...(m.stock === null ? {} : { stock: m.stock }),
+  ...(m.stock === null ? {} : { stock: m.stock }), ...(m.color === null ? {} : { color: m.color }),
 });
 const toDose = (d: DoseRow): Dose => ({
   id: d.id, medicationId: d.medication_id, time: new Date(d.time), status: d.status, snoozes: d.snoozes,
@@ -47,14 +47,14 @@ export function createSqliteRepository(db: SqliteDb): Repository {
   migrate(db);
 
   const insertMedication = (m: Medication) => db.runSync(
-    "INSERT INTO medications (id, name, dose_amount, dose_unit, first_dose_time, every_hours, duration_days, stock) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-    m.id, m.name, m.doseAmount, m.doseUnit, m.firstDoseTime, m.everyHours, m.durationDays, m.stock ?? null);
+    "INSERT INTO medications (id, name, dose_amount, dose_unit, first_dose_time, every_hours, duration_days, stock, color) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    m.id, m.name, m.doseAmount, m.doseUnit, m.firstDoseTime, m.everyHours, m.durationDays, m.stock ?? null, m.color ?? null);
   const insertDose = (d: Dose) => db.runSync(
     "INSERT INTO doses (id, medication_id, time, status, snoozes, logged_at) VALUES (?, ?, ?, ?, ?, ?)",
     d.id, d.medicationId, d.time.getTime(), d.status, d.snoozes ?? 0, d.loggedAt?.getTime() ?? null);
   const saveMedication = (m: Medication) => db.runSync(
-    "UPDATE medications SET name = ?, dose_amount = ?, dose_unit = ?, first_dose_time = ?, every_hours = ?, duration_days = ?, stock = ? WHERE id = ?",
-    m.name, m.doseAmount, m.doseUnit, m.firstDoseTime, m.everyHours, m.durationDays, m.stock ?? null, m.id);
+    "UPDATE medications SET name = ?, dose_amount = ?, dose_unit = ?, first_dose_time = ?, every_hours = ?, duration_days = ?, stock = ?, color = ? WHERE id = ?",
+    m.name, m.doseAmount, m.doseUnit, m.firstDoseTime, m.everyHours, m.durationDays, m.stock ?? null, m.color ?? null, m.id);
   const deleteDosesOf = (id: string) => db.runSync("DELETE FROM doses WHERE medication_id = ?", id);
 
   return {

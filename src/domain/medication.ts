@@ -12,7 +12,12 @@ export interface Medication {
   durationDays: number;    // treatment length: 1..365
   /** Units left at home (RF-17). Missing means the user does not track it. */
   stock?: number;
+  /** Colour chosen to recognise the medicine: 0 to COLORS - 1 (RF-21). Missing in data of older versions. */
+  color?: number;
 }
+
+/** Colours a medicine can have. */
+export const COLORS = 6;
 
 /** Input limits agreed in the requirements baseline (RF-01, DEF-04, DEF-05). */
 export const LIMITS = {
@@ -51,6 +56,13 @@ export function validateMedication(med: Medication, lang: Lang = "en"): string[]
     [!isIntegerIn(med.everyHours, LIMITS.hoursMin, LIMITS.hoursMax), t.hours],
     [!isIntegerIn(med.durationDays, LIMITS.daysMin, LIMITS.daysMax), t.days],
     [med.stock !== undefined && !(med.stock >= 0 && med.stock <= LIMITS.stockMax), t.stock],
+    [med.color !== undefined && !isIntegerIn(med.color, 0, COLORS - 1), t.color],
   ];
   return rules.filter(([failed]) => failed).map(([, message]) => message);
+}
+
+/** First colour no other medicine uses; with every colour taken, the least used one. */
+export function freeColor(meds: Medication[]): number {
+  const uses = Array.from({ length: COLORS }, (_, i) => meds.filter((m) => (m.color ?? 0) === i).length);
+  return uses.indexOf(Math.min(...uses));
 }

@@ -27,6 +27,15 @@ export function dosesForDay(doses: Dose[], day: Date): Dose[] {
     .sort((a, b) => a.time.getTime() - b.time.getTime());
 }
 
+export type DayPart = "morning" | "afternoon" | "night";
+
+/** Part of the day of a time, as people name it: the night goes on until 5:00. */
+export function partOfDay(time: Date): DayPart {
+  const hour = time.getHours();
+  if (hour < 5 || hour >= 19) return "night";
+  return hour < 12 ? "morning" : "afternoon";
+}
+
 export interface DoseSummary { taken: number; skipped: number; missed: number; pending: number }
 
 /** Counts doses by the status shown to the user. */

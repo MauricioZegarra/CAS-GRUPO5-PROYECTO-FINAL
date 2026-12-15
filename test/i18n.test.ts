@@ -28,8 +28,8 @@ test("TC-88 both languages have the same texts and none is empty", () => {
 test("TC-89 no text is left untranslated, except values that are equal in both languages", () => {
   const en = new Map(flatten(texts("en")));
   const same = flatten(texts("es")).filter(([k, v]) => en.get(k) === v).map(([k]) => k);
-  // Numbers and symbols are the same in both languages
-  assert.deepEqual(same, [".form.fields.doseAmount.hint", ".form.fields.firstDoseTime.hint", ".form.fields.stock.hint"]);
+  // Numbers, symbols and the colour "Coral" are the same in both languages
+  assert.deepEqual(same, [".form.colors.1", ".form.fields.doseAmount.hint", ".form.fields.firstDoseTime.hint", ".form.fields.stock.hint"]);
 });
 
 test("TC-90 validation messages come in the chosen language", () => {

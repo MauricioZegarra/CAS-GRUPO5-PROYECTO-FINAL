@@ -23,7 +23,7 @@ function medication(v: unknown): Medication {
   const med: Medication = {
     id: text(v.id), name: text(v.name), doseAmount: number(v.doseAmount), doseUnit: text(v.doseUnit), firstDoseTime: text(v.firstDoseTime),
     everyHours: number(v.everyHours), durationDays: number(v.durationDays),
-    ...(v.stock === undefined ? {} : { stock: number(v.stock) }),
+    ...(v.stock === undefined ? {} : { stock: number(v.stock) }), ...(v.color === undefined ? {} : { color: number(v.color) }),
   };
   if (validateMedication(med).length > 0) throw new Error("medicine");
   return med;

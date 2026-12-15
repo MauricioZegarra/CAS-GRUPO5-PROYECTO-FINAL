@@ -5,7 +5,7 @@
 import type { MedicationForm } from "./form.ts";
 import { normalizeTime } from "./form.ts";
 
-export type SigFields = Partial<Omit<MedicationForm, "stock">>;
+export type SigFields = Partial<Omit<MedicationForm, "stock" | "color">>;
 
 const NUMBERS: Record<string, number> = {
   un: 1, una: 1, uno: 1, one: 1, a: 1, dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, four: 4, cinco: 5, five: 5, seis: 6, six: 6,
