@@ -46,3 +46,9 @@ reports/
 data/raw/
 research/cache/
 public/ocr/
+
+# Python
+__pycache__/
+
+# Node.js portatil que descarga MediFacil.bat
+.tools/

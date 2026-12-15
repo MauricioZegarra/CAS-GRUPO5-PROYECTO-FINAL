@@ -1,6 +1,6 @@
 // Does the quality gate reject a broken product? Puts one serious fault at a time in a COPY of the project and runs the
 // same checks as the gate, cheapest first, until one of them fails. A fault that no check detects is a blind spot.
-// Usage: node scripts/gate-sensitivity.mjs --dir=<copy with its dependencies> [--faults=file.json] [--out=file.json]
+// Usage: node scripts/gate-sensitivity.mjs --dir=<copy with its dependencies> [--faults=file.json] [--out=file.json] [--shard=1/4]
 //        git clone . ../copy; npm ci --prefix ../copy; npm run quality:sensitivity -- --dir=../copy
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -11,7 +11,8 @@ const arg = (name, fallback) => process.argv.find((a) => a.startsWith(`--${name}
 if (!arg("dir")) throw new Error("Missing --dir: the faults are never put in the project itself");
 const DIR = path.resolve(arg("dir"));
 if (DIR === ROOT) throw new Error("--dir must be a copy of the project");
-const faults = JSON.parse(fs.readFileSync(arg("faults", path.join(ROOT, "quality/fallos-sembrados.json")), "utf8"));
+const [part, parts] = arg("shard", "1/1").split("/").map(Number); // several machines can share the faults
+const faults = JSON.parse(fs.readFileSync(arg("faults", path.join(ROOT, "quality/fallos-sembrados.json")), "utf8")).filter((_, i) => i % parts === part - 1);
 const OUT = path.resolve(arg("out", path.join(ROOT, "reports/quality/sensitivity.json")));
 const scripts = JSON.parse(fs.readFileSync(path.join(DIR, "package.json"), "utf8")).scripts;
 

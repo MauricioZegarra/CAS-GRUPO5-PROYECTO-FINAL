@@ -1,0 +1,198 @@
+{
+  "total": 24,
+  "detectados": 22,
+  "resultados": [
+    {
+      "id": "S-01",
+      "fallo": "Ningún aviso llega al teléfono",
+      "capa": "Avisos",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-165 each reminder reaches the phone with its time, its texts and the delivery of an alarm clock"
+    },
+    {
+      "id": "S-02",
+      "fallo": "Los avisos viejos no se quitan: suenan dosis ya tomadas",
+      "capa": "Avisos",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-165 each reminder reaches the phone with its time, its texts and the delivery of an alarm clock"
+    },
+    {
+      "id": "S-03",
+      "fallo": "Falta el canal de Android: el sistema no muestra los avisos",
+      "capa": "Avisos",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-163 Android: exact reminders need the alarm permission, and without it the app says so"
+    },
+    {
+      "id": "S-04",
+      "fallo": "Un permiso negado se informa como concedido",
+      "capa": "Avisos",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-163 Android: exact reminders need the alarm permission, and without it the app says so"
+    },
+    {
+      "id": "S-05",
+      "fallo": "SQLite no guarda la dosis registrada",
+      "capa": "Almacenamiento",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-140 SQLite: logging and undoing a dose is saved, together with the stock"
+    },
+    {
+      "id": "S-06",
+      "fallo": "SQLite deja las dosis de una medicina eliminada",
+      "capa": "Almacenamiento",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-142 SQLite: removing a medicine removes its doses and nothing else"
+    },
+    {
+      "id": "S-07",
+      "fallo": "El navegador no guarda la dosis registrada",
+      "capa": "Almacenamiento",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-251 what is saved is the dose that was logged, and not another one"
+    },
+    {
+      "id": "S-08",
+      "fallo": "Una dosis se declara perdida a los 90 minutos y no a los 60",
+      "capa": "Dominio",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-61 a postponed dose is not missed while its new grace time runs"
+    },
+    {
+      "id": "S-09",
+      "fallo": "El botón Omitir registra la dosis como tomada",
+      "capa": "Pantallas",
+      "detectado": true,
+      "etapa": "Punta a punta",
+      "evidencia": "E2E-34 a dose skipped on purpose is not counted as taken"
+    },
+    {
+      "id": "S-10",
+      "fallo": "La app envía datos a otro servidor al abrir",
+      "capa": "Pantallas",
+      "detectado": true,
+      "etapa": "Punta a punta",
+      "evidencia": "E2E-58 one sentence registers a medicine in 3 taps, and only after the yes"
+    },
+    {
+      "id": "S-11",
+      "fallo": "Los botones pierden el nombre que lee el lector de pantalla",
+      "capa": "Pantallas",
+      "detectado": true,
+      "etapa": "Análisis estático",
+      "evidencia": "35:43  error  'label' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars"
+    },
+    {
+      "id": "S-12",
+      "fallo": "Texto ilegible en modo noche",
+      "capa": "Pantallas",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-99 every text and outline of the dark mode has enough contrast"
+    },
+    {
+      "id": "S-13",
+      "fallo": "Registrar una dosis congela la pantalla unos segundos",
+      "capa": "Pantallas",
+      "detectado": false,
+      "etapa": null,
+      "evidencia": null
+    },
+    {
+      "id": "S-14",
+      "fallo": "Falta un texto en español",
+      "capa": "Textos",
+      "detectado": true,
+      "etapa": "Tipos",
+      "evidencia": "src/i18n/es.ts(252,3): error TS2741: Property 'disclaimer' is missing in type '{ sample: string; title: string; period: (from: string, to: string, days: number)"
+    },
+    {
+      "id": "S-15",
+      "fallo": "Se publica sin política de contenido",
+      "capa": "Despliegue",
+      "detectado": true,
+      "etapa": "Punta a punta",
+      "evidencia": "E2E-49 the answer has the security headers of the real deployment"
+    },
+    {
+      "id": "S-16",
+      "fallo": "Sin internet la app no abre",
+      "capa": "Despliegue",
+      "detectado": true,
+      "etapa": "Punta a punta",
+      "evidencia": "E2E-31 with permission, the reminder sounds at the time of the dose and not before"
+    },
+    {
+      "id": "S-17",
+      "fallo": "Con un año de historial la app vuelve a tardar",
+      "capa": "Dominio",
+      "detectado": false,
+      "etapa": null,
+      "evidencia": null
+    },
+    {
+      "id": "S-18",
+      "fallo": "La lectura de la caja inventa un nombre que no está en el catálogo",
+      "capa": "Lectura",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-216 an unknown text gives no name: the user types it"
+    },
+    {
+      "id": "S-19",
+      "fallo": "Medi guarda el cambio sin esperar el «sí»",
+      "capa": "Pantallas",
+      "detectado": true,
+      "etapa": "Punta a punta",
+      "evidencia": "E2E-58 one sentence registers a medicine in 3 taps, and only after the yes"
+    },
+    {
+      "id": "S-20",
+      "fallo": "Se permite otra toma sin esperar las horas indicadas",
+      "capa": "Dominio",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-309 every change of the assistant can be saved by the session"
+    },
+    {
+      "id": "S-21",
+      "fallo": "Una emergencia dicha a Medi se trata como una frase cualquiera",
+      "capa": "Asistente",
+      "detectado": true,
+      "etapa": "Análisis estático",
+      "evidencia": "33:7  error  'DANGER' is assigned a value but never used. Allowed unused vars must match /^(_|React$)/u  @typescript-eslint/no-unused-vars"
+    },
+    {
+      "id": "S-22",
+      "fallo": "El enlace de la familia envía el día al servidor",
+      "capa": "Formatos",
+      "detectado": true,
+      "etapa": "Unitarias",
+      "evidencia": "TC-297 the link of the family carries the day exactly, after the \\# that is never sent to a server"
+    },
+    {
+      "id": "S-23",
+      "fallo": "La voz se envía al servicio del navegador sin pedir permiso",
+      "capa": "Pantallas",
+      "detectado": true,
+      "etapa": "Punta a punta",
+      "evidencia": "E2E-60 the service of the browser is used only after accepting it; typing is always possible"
+    },
+    {
+      "id": "S-24",
+      "fallo": "El buscador de pastillas pierde la advertencia",
+      "capa": "Pantallas",
+      "detectado": true,
+      "etapa": "Punta a punta",
+      "evidencia": "E2E-81 the code of a loose pill finds it in the official list, with the warning"
+    }
+  ]
+}

@@ -24,7 +24,7 @@ En una computadora, `demo/presentar.cmd` muestra la aplicación dentro de un tel
 | 3:00 | Abrir **Progreso** y el reporte para el médico | «Esto se entrega en la consulta, también en el estándar HL7 FHIR» | Interoperabilidad |
 | 3:30 | Desconectar la red y recargar | «Sigue funcionando: los datos nunca salieron» | Fiabilidad y seguridad |
 | 4:00 | Abrir el tablero | «Cada número sale de una ejecución. Esto es lo que todavía no medimos» | Modelo ISO/IEC 25010 |
-| 4:30 | Ejecutar `npm run demo:defecto -- S-08` | «Metemos un defecto a propósito y la puerta lo rechaza» | Aseguramiento de la calidad |
+| 4:30 | Ejecutar `MediFacil.bat romper S-08` (en otro sistema, `npm run demo:defecto -- S-08`) | «Metemos un defecto a propósito y la puerta lo rechaza» | Aseguramiento de la calidad |
 
 ## Si algo falla
 

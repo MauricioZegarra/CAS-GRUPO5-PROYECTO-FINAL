@@ -1,7 +1,8 @@
 // Mutation testing: how many injected defects do the unit tests detect, in each layer?
 // Each mutant is the source with ONE small defect. It is "killed" when at least one test fails.
 // Works on temporary copies: the project files are never changed.
-// Usage: node scripts/mutation.mjs [--root=folder] [--out=file.json] [--only=text in the path] [--everything]
+// Usage: node scripts/mutation.mjs [--root=folder] [--out=file.json] [--only=text in the path] [--min=percent] [--everything]
+//        --min ends with exit code 1 when a layer detects less than that
 //        --everything adds the adapters of the device, to compare versions (research/README.md)
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -29,7 +30,7 @@ const EVERYTHING = process.argv.includes("--everything");
 const NEVER = /\.tsx$|src\/(i18n|ui|data|platform)\/|ai\/prior\.ts|schema\.ts|types\.ts/;
 const list = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? list(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
-const FILES = list("src").filter((f) => /\.ts$/.test(f) && !(ONLY === "" && (EVERYTHING ? NEVER : OUT_OF_SCOPE).test(f)) && f.includes(ONLY));
+const FILES = list("src").filter((f) => /\.ts$/.test(f) && (ONLY.endsWith(".ts") || !(EVERYTHING ? NEVER : OUT_OF_SCOPE).test(f)) && f.includes(ONLY));
 
 /** Files that each test reaches through its imports. A test that never loads a file cannot notice a defect in it, so it is not run. */
 const IMPORTS = /(?:from|import)\s*\(?\s*["'](\.[^"']+)["']/g;
@@ -106,6 +107,9 @@ try {
   console.log(`Detected: ${killed} of ${mutants.length} (${report.score} %)`);
   console.table(report.byFile);
   console.table(report.byOperator);
+  const weak = report.byLayer.filter((l) => l.score < Number(arg("min", "0")));
+  for (const l of weak) console.log(`${l.name}: ${l.score} %, below the target of ${arg("min")} %`);
+  if (weak.length > 0) process.exitCode = 1;
   for (const s of report.survivors) console.log(`  not detected ${s.file}:${s.line}  ${s.from.split("\n")[0].slice(0, 90)} -> ${s.to}`);
 } finally {
   // First the links: deleting through them would reach the original folders.

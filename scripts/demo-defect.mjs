@@ -15,14 +15,15 @@ if (!fault) {
 }
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "medifacil-demo-"));
-const link = path.join(dir, "node_modules");
+const links = fs.readdirSync(ROOT, { withFileTypes: true }).filter((e) => e.isDirectory() && !["src", "test", ".git", ".tools", "reports", "dist"].includes(e.name)).map((e) => e.name);
 const test = () => spawnSync(process.execPath, ["--experimental-strip-types", "--no-warnings", "--test", "test/**/*.test.ts"], { cwd: dir, encoding: "utf8" });
 const passed = (r) => /^# pass (\d+)/m.exec(r.stdout)?.[1] ?? /ℹ pass (\d+)/.exec(r.stdout)?.[1];
 try {
   for (const d of ["src", "test"]) fs.cpSync(path.join(ROOT, d), path.join(dir, d), { recursive: true });
-  fs.copyFileSync(path.join(ROOT, "package.json"), path.join(dir, "package.json"));
-  fs.symlinkSync(path.join(ROOT, "node_modules"), link, "junction");
+  for (const f of fs.readdirSync(ROOT, { withFileTypes: true }).filter((e) => e.isFile())) fs.copyFileSync(path.join(ROOT, f.name), path.join(dir, f.name));
+  for (const d of links) fs.symlinkSync(path.join(ROOT, d), path.join(dir, d), "junction");
   const before = test();
+  if (before.status !== 0) throw new Error("Las pruebas deben pasar antes de sembrar el fallo");
   console.log(`1. Sin el fallo: ${passed(before)} pruebas aprobadas.\n`);
 
   const file = path.join(dir, fault.archivo);
@@ -31,7 +32,8 @@ try {
   const after = test();
   const failing = [...new Set(after.stdout.split("\n").filter((l) => /^\s*(not ok|✖)/.test(l)).map((l) => /TC-\d+ .*?(?= \(\d|$)/.exec(l)?.[0]).filter(Boolean))];
   console.log(`3. Las pruebas ${after.status === 0 ? "NO lo notan" : `lo rechazan. Fallan ${failing.length}:\n${failing.map((t) => `   ${t}`).join("\n")}`}`);
+  if (after.status === 0) process.exitCode = 1;
 } finally {
-  fs.rmSync(link, { force: true }); // the link first, so the real node_modules are never touched
+  for (const d of links) if (fs.existsSync(path.join(dir, d))) fs.unlinkSync(path.join(dir, d)); // the links first, so the real folders are never touched
   fs.rmSync(dir, { recursive: true, force: true });
 }
