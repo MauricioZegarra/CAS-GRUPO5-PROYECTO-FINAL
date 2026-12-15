@@ -20,8 +20,8 @@
   "fallo": "Falta el canal de Android: el sistema no muestra los avisos",
   "capa": "Avisos",
   "archivo": "src/notifications/expoCenter.ts",
-  "busca": "      if (os === \"android\") {",
-  "cambia": "      if (os === \"android\" && budget < 0) {"
+  "busca": "await api.setNotificationChannelAsync(CHANNEL, {",
+  "cambia": "await Promise.resolve({"
  },
  {
   "id": "S-04",

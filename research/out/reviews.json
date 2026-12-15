@@ -1,0 +1,133 @@
+{
+ "source": "https://itunes.apple.com/<country>/rss/customerreviews/",
+ "read": "2026-12-15",
+ "from": "2013-06-22",
+ "to": "2026-12-13",
+ "reviews": 3928,
+ "lowRated": 1057,
+ "byApp": [
+  {
+   "name": "Medisafe",
+   "reviews": 1054,
+   "lowRated": 376
+  },
+  {
+   "name": "MyTherapy",
+   "reviews": 969,
+   "lowRated": 131
+  },
+  {
+   "name": "Pill Reminder All in One",
+   "reviews": 947,
+   "lowRated": 206
+  },
+  {
+   "name": "Pill Reminder Medication Alarm",
+   "reviews": 421,
+   "lowRated": 182
+  },
+  {
+   "name": "Max",
+   "reviews": 537,
+   "lowRated": 162
+  }
+ ],
+ "byCountry": [
+  {
+   "country": "us",
+   "reviews": 2005,
+   "lowRated": 677
+  },
+  {
+   "country": "es",
+   "reviews": 693,
+   "lowRated": 149
+  },
+  {
+   "country": "mx",
+   "reviews": 1181,
+   "lowRated": 220
+  },
+  {
+   "country": "pe",
+   "reviews": 49,
+   "lowRated": 11
+  }
+ ],
+ "subjects": [
+  {
+   "subject": "Publicidad o cobro por lo básico",
+   "reviews": 274,
+   "percent": 25.9,
+   "low": 23.4,
+   "high": 28.6
+  },
+  {
+   "subject": "Se cierra o falla",
+   "reviews": 186,
+   "percent": 17.6,
+   "low": 15.4,
+   "high": 20
+  },
+  {
+   "subject": "El aviso no llega o no suena",
+   "reviews": 141,
+   "percent": 13.3,
+   "low": 11.4,
+   "high": 15.5
+  },
+  {
+   "subject": "Horarios que no se adaptan",
+   "reviews": 44,
+   "percent": 4.2,
+   "low": 3.1,
+   "high": 5.5
+  },
+  {
+   "subject": "Pantallas difíciles o recargadas",
+   "reviews": 37,
+   "percent": 3.5,
+   "low": 2.6,
+   "high": 4.8
+  },
+  {
+   "subject": "Datos perdidos o cuenta obligada",
+   "reviews": 18,
+   "percent": 1.7,
+   "low": 1.1,
+   "high": 2.7
+  }
+ ],
+ "withoutSubject": {
+  "reviews": 443,
+  "percent": 41.9,
+  "low": 39,
+  "high": 44.9
+ },
+ "precision": {
+  "Publicidad o cobro por lo básico": {
+   "right": 15,
+   "read": 20
+  },
+  "Se cierra o falla": {
+   "right": 19,
+   "read": 20
+  },
+  "El aviso no llega o no suena": {
+   "right": 14,
+   "read": 20
+  },
+  "Horarios que no se adaptan": {
+   "right": 18,
+   "read": 20
+  },
+  "Pantallas difíciles o recargadas": {
+   "right": 18,
+   "read": 20
+  },
+  "Datos perdidos o cuenta obligada": {
+   "right": 11,
+   "read": 18
+  }
+ }
+}

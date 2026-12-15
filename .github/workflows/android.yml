@@ -1,0 +1,48 @@
+# Builds the Android app from the same code as the web one, checks its permissions and leaves the APK ready to install.
+name: Android
+on:
+  push:
+    branches: [main, "feat/**"]
+    paths: ["src/**", "App.tsx", "app.json", "package-lock.json", "assets/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apk:
+    name: APK instalable
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npx expo prebuild --platform android --no-install
+        env:
+          CI: "1"
+      - name: Build
+        working-directory: android
+        run: ./gradlew assembleRelease bundleRelease -PreactNativeArchitectures=arm64-v8a,x86_64 --console=plain
+      - name: Permissions and target version of the final package
+        run: |
+          AAPT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          "$AAPT" dump badging "$APK" | grep -E "package:|sdkVersion|targetSdkVersion|uses-permission" | tee permisos.txt
+          node scripts/check-permissions.mjs permisos.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: medifacil-android
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/bundle/release/app-release.aab
+            permisos.txt
+          retention-days: 30

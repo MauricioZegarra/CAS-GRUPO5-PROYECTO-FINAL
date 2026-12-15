@@ -36,6 +36,7 @@
     "data:pills": "node --experimental-strip-types --disable-warning=ExperimentalWarning data/build-pills.mjs",
     "research:intents": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON research/train-intents.ts",
     "research:voice": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON research/exp-voice.ts",
+    "research:reviews": "node research/app-reviews.mjs",
     "research:pills": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON research/exp-pills.ts"
   },
   "dependencies": {
@@ -59,6 +60,7 @@
     "expo-speech-recognition": "^58.2.0",
     "expo-sqlite": "~58.0.19",
     "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
     "expo-video": "~58.0.14",
     "jpeg-js": "^0.4.4",
     "qrcode-generator": "^2.0.4",

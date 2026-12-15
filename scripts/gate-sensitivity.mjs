@@ -45,8 +45,9 @@ const results = [];
 for (const f of faults) {
   const file = path.join(DIR, f.archivo);
   const original = fs.readFileSync(file, "utf8");
-  if (original.split(f.busca).length !== 2) throw new Error(`${f.id}: the code to change must appear once in ${f.archivo}`);
-  fs.writeFileSync(file, original.replace(f.busca, () => f.cambia));
+  const code = original.replaceAll("\r", ""); // a copy made on Windows can have other line ends
+  if (code.split(f.busca).length !== 2) throw new Error(`${f.id}: the code to change must appear once in ${f.archivo}`);
+  fs.writeFileSync(file, code.replace(f.busca, () => f.cambia));
   let failure;
   try { failure = firstFailure(); } finally { fs.writeFileSync(file, original); }
   results.push({ id: f.id, fallo: f.fallo, capa: f.capa, detectado: failure !== null, etapa: failure?.stage ?? null, evidencia: failure?.evidence ?? null });

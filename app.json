@@ -19,9 +19,16 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "pe.edu.unsa.medifacil",
+      "versionCode": 20000,
+      "allowBackup": false,
       "permissions": [
         "SCHEDULE_EXACT_ALARM",
-        "POST_NOTIFICATIONS"
+        "POST_NOTIFICATIONS",
+        "RECORD_AUDIO",
+        "CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
       ]
     },
     "web": {
@@ -70,7 +77,7 @@
         {
           "cameraPermission": "Para fotografiar una pastilla o la caja de una medicina.",
           "photosPermission": "Para usar una foto que ya tienes de tu medicina.",
-          "microphonePermission": false
+          "microphonePermission": "Para escuchar lo que le dices a Medi. El audio no se guarda."
         }
       ]
     ]
