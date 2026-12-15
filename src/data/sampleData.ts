@@ -1,29 +1,25 @@
-// Demo data: realistic medicines with a few days of history, used to fill the database for demos.
+// Demonstration data: realistic medicines with some weeks of history. Never mixed with the medicines of the user.
 import type { Lang } from "../i18n/texts.ts";
 import { localizeUnit } from "../i18n/texts.ts";
 import type { Medication } from "../domain/medication.ts";
 import type { Dose } from "../domain/scheduler.ts";
-import { buildSchedule, DAY_MS } from "../domain/scheduler.ts";
-import { DEFAULT_GRACE_MIN } from "../domain/tracking.ts";
+import { buildSchedule, DAY_MS, MINUTE_MS } from "../domain/scheduler.ts";
+import { viewStatus } from "../domain/tracking.ts";
 
 interface Sample {
   med: Omit<Medication, "id">;
+  es: string;
   startedDaysAgo: number;
 }
 
-export const SAMPLE_MEDICINES: Sample[] = [
-  { med: { name: "Amoxicillin 500 mg", doseAmount: 1, doseUnit: "capsule", firstDoseTime: "08:00", everyHours: 8, durationDays: 7 }, startedDaysAgo: 2 },
-  { med: { name: "Losartan 50 mg", doseAmount: 1, doseUnit: "tablet", firstDoseTime: "07:00", everyHours: 24, durationDays: 30 }, startedDaysAgo: 6 },
-  { med: { name: "Metformin 850 mg", doseAmount: 1, doseUnit: "tablet", firstDoseTime: "09:00", everyHours: 12, durationDays: 30 }, startedDaysAgo: 5 },
-  { med: { name: "Ibuprofen 400 mg", doseAmount: 1, doseUnit: "tablet", firstDoseTime: "13:00", everyHours: 8, durationDays: 3 }, startedDaysAgo: 1 },
-  { med: { name: "Vitamin D3", doseAmount: 1, doseUnit: "capsule", firstDoseTime: "20:00", everyHours: 24, durationDays: 60 }, startedDaysAgo: 3 },
-  { med: { name: "Paracetamol syrup", doseAmount: 5, doseUnit: "ml", firstDoseTime: "10:00", everyHours: 6, durationDays: 2 }, startedDaysAgo: 0 },
+const SAMPLES: Sample[] = [
+  { med: { name: "Losartan 50 mg", doseAmount: 1, doseUnit: "tablet", firstDoseTime: "08:00", everyHours: 24, durationDays: 60, stock: 12 }, es: "Losartán 50 mg", startedDaysAgo: 27 },
+  { med: { name: "Metformin 850 mg", doseAmount: 1, doseUnit: "tablet", firstDoseTime: "08:00", everyHours: 12, durationDays: 60, stock: 9 }, es: "Metformina 850 mg", startedDaysAgo: 27 },
+  { med: { name: "Atorvastatin 20 mg", doseAmount: 1, doseUnit: "tablet", firstDoseTime: "22:00", everyHours: 24, durationDays: 60 }, es: "Atorvastatina 20 mg", startedDaysAgo: 20 },
+  { med: { name: "Ibuprofen 400 mg", doseAmount: 1, doseUnit: "tablet", firstDoseTime: "06:00", everyHours: 8, durationDays: 5, stock: 15 }, es: "Ibuprofeno 400 mg", startedDaysAgo: 1 },
 ];
 
-/** Spanish names of SAMPLE_MEDICINES, in the same order. */
-const SAMPLE_NAMES_ES = [
-  "Amoxicilina 500 mg", "Losartán 50 mg", "Metformina 850 mg", "Ibuprofeno 400 mg", "Vitamina D3", "Paracetamol jarabe",
-];
+export const isSample = (med: Medication): boolean => med.id.startsWith("sample-");
 
 /**
  * Medicines as shown on screen: common units and sample names follow the language.
@@ -31,35 +27,27 @@ const SAMPLE_NAMES_ES = [
  */
 export function localizeMedications(meds: Medication[], lang: Lang): Medication[] {
   return meds.map((m) => {
-    const sample = /^sample-(\d+)-/.exec(m.id);
-    const name = sample && lang === "es" ? SAMPLE_NAMES_ES[Number(sample[1])] : m.name;
-    return { ...m, name, doseUnit: localizeUnit(m.doseUnit, lang) };
+    const sample = isSample(m) ? SAMPLES.find((s) => s.med.name === m.name) : undefined;
+    return { ...m, name: sample && lang === "es" ? sample.es : m.name, doseUnit: localizeUnit(m.doseUnit, lang) };
   });
 }
 
 /**
- * Builds the sample medicines and their doses. Past doses get a fixed history pattern:
- * most are taken, about 1 in 7 is skipped and about 1 in 9 is left unlogged (shown as missed).
- * Medicines whose name is in `existingNames` are left out, so loading twice adds no copies.
+ * Fixed pattern of the history. The night dose is forgotten three times in five and one dose in thirteen is skipped:
+ * enough structure for the risk estimate of the demonstration to have something to learn.
  */
-export function buildSampleData(now: Date, existingNames: string[] = []): { medications: Medication[]; doses: Dose[] } {
-  const taken = new Set(existingNames.map((n) => n.trim().toLowerCase()));
-  const medications: Medication[] = [];
-  const doses: Dose[] = [];
-  const stamp = now.getTime().toString(36);
+function pastDose(d: Dose, index: number): Dose {
+  if (d.time.getHours() >= 20 && index % 5 < 3) return d; // left unlogged: shown as missed
+  if (index % 13 === 7) return { ...d, status: "skipped", loggedAt: d.time };
+  return { ...d, status: "taken", loggedAt: new Date(d.time.getTime() + (index % 4) * 6 * MINUTE_MS) };
+}
 
-  SAMPLE_MEDICINES.forEach((s, mi) => {
-    if (taken.has(s.med.name.toLowerCase())) return;
-    const med: Medication = { ...s.med, id: `sample-${mi}-${stamp}` };
-    const start = new Date(now.getTime() - s.startedDaysAgo * DAY_MS);
-    const schedule = buildSchedule(med, start).map((d, i): Dose => {
-      const overdue = now.getTime() > d.time.getTime() + DEFAULT_GRACE_MIN * 60_000;
-      if (!overdue) return d;
-      if (i % 9 === 5) return d; // left unlogged -> missed
-      return { ...d, status: i % 7 === 3 ? "skipped" : "taken" };
-    });
-    medications.push(med);
-    doses.push(...schedule);
+export function buildSampleData(now: Date): { medications: Medication[]; doses: Dose[] } {
+  const medications = SAMPLES.map((s, i): Medication => ({ ...s.med, id: `sample-${i}` }));
+  const doses = SAMPLES.flatMap((s, i) => {
+    const first = new Date(now.getTime() - s.startedDaysAgo * DAY_MS);
+    first.setHours(0, 0, 0, 0);
+    return buildSchedule(medications[i], first).map((d, n) => (viewStatus(d, now) === "missed" ? pastDose(d, n) : d));
   });
   return { medications, doses };
 }

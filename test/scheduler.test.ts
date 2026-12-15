@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildSchedule, logDose, adherenceRate } from "../src/domain/scheduler.ts";
+import { buildSchedule, logDose } from "../src/domain/scheduler.ts";
+import type { Dose } from "../src/domain/scheduler.ts";
+import { adherenceAt } from "../src/domain/tracking.ts";
 import type { Medication } from "../src/domain/medication.ts";
 
 const med: Medication = {
@@ -8,6 +10,8 @@ const med: Medication = {
   firstDoseTime: "08:00", everyHours: 8, durationDays: 7,
 };
 const start = new Date(2026, 10, 10);
+/** Adherence before any of the pending doses is due. */
+const rate = (doses: Dose[]) => adherenceAt(doses, start);
 
 test("TC-06 every 8 hours for 7 days creates 21 reminders", () => {
   assert.equal(buildSchedule(med, start).length, 21);
@@ -29,11 +33,11 @@ test("TC-09 a logged dose cannot be logged again", () => {
   assert.throws(() => logDose(dose, "skipped"));
 });
 
-test("TC-10 adherence counts only logged doses", () => {
+test("TC-10 a dose that is not due yet does not count, and without due doses there is no adherence (DEF-10)", () => {
   const [a, b, c, d] = buildSchedule(med, start);
   const doses = [logDose(a, "taken"), logDose(b, "taken"), logDose(c, "skipped"), d];
-  assert.equal(adherenceRate(doses), 67);
-  assert.equal(adherenceRate([d]), 0);
+  assert.equal(rate(doses), 67);
+  assert.equal(rate([d]), null);
 });
 
 // ---- Schedule size for different frequencies ----
@@ -71,9 +75,9 @@ test("TC-27 reminders are spaced by the same interval", () => {
   }
 });
 
-test("TC-28 the clock time of the start date is replaced by the first dose time", () => {
+test("TC-28 a medicine registered in the afternoon starts with the next dose, not with a missed one (DEF-10)", () => {
   const first = buildSchedule(med, new Date(2026, 10, 10, 15, 30))[0].time;
-  assert.equal(first.getHours(), 8);
+  assert.equal(first.getHours(), 16);
   assert.equal(first.getDate(), 10);
 });
 
@@ -93,15 +97,15 @@ test("TC-30 logging a dose returns a new object and keeps the original", () => {
 
 test("TC-31 adherence is 100% when every logged dose was taken", () => {
   const [a, b] = buildSchedule(med, start);
-  assert.equal(adherenceRate([logDose(a, "taken"), logDose(b, "taken")]), 100);
+  assert.equal(rate([logDose(a, "taken"), logDose(b, "taken")]), 100);
 });
 
 test("TC-32 adherence is 0% when every logged dose was skipped", () => {
   const [a, b] = buildSchedule(med, start);
-  assert.equal(adherenceRate([logDose(a, "skipped"), logDose(b, "skipped")]), 0);
+  assert.equal(rate([logDose(a, "skipped"), logDose(b, "skipped")]), 0);
 });
 
 test("TC-33 adherence is rounded to a whole number (1 of 3 = 33%)", () => {
   const [a, b, c] = buildSchedule(med, start);
-  assert.equal(adherenceRate([logDose(a, "taken"), logDose(b, "skipped"), logDose(c, "skipped")]), 33);
+  assert.equal(rate([logDose(a, "taken"), logDose(b, "skipped"), logDose(c, "skipped")]), 33);
 });

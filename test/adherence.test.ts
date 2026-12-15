@@ -23,9 +23,9 @@ test("TC-68 doses not yet due do not change adherence", () => {
   assert.equal(adherenceAt([logDose(d1, "taken"), d2], at(9)), 100);
 });
 
-test("TC-69 adherence is 0 when no dose was due yet", () => {
-  assert.equal(adherenceAt(buildSchedule(amox, start), at(7)), 0);
-  assert.equal(adherenceAt([], at(7)), 0);
+test("TC-69 there is no adherence when no dose was due yet (DEF-10)", () => {
+  assert.equal(adherenceAt(buildSchedule(amox, start), at(7)), null);
+  assert.equal(adherenceAt([], at(7)), null);
 });
 
 test("TC-70 skipped and missed doses both count as not taken", () => {
@@ -41,9 +41,9 @@ test("TC-71 adherence per medicine lists the lowest rate first", () => {
   assert.deepEqual(list.map((m) => [m.name, m.rate, m.taken, m.due]), [["Amoxicillin", 0, 0, 1], ["Losartan", 100, 1, 1]]);
 });
 
-test("TC-72 a medicine with no due doses has rate 0 and due 0", () => {
+test("TC-72 a medicine with no due doses has no rate and due 0", () => {
   const list = adherenceByMedication([amox], buildSchedule(amox, start), at(7));
-  assert.deepEqual(list.map((m) => [m.rate, m.due]), [[0, 0]]);
+  assert.deepEqual(list.map((m) => [m.rate, m.due]), [[null, 0]]);
 });
 
 test("TC-81 medicines with the same rate are listed by name", () => {

@@ -10,6 +10,8 @@ export interface Medication {
   firstDoseTime: string;   // "HH:mm", 24-hour format
   everyHours: number;      // frequency: 1..24
   durationDays: number;    // treatment length: 1..365
+  /** Units left at home (RF-17). Missing means the user does not track it. */
+  stock?: number;
 }
 
 /** Input limits agreed in the requirements baseline (RF-01, DEF-04, DEF-05). */
@@ -22,6 +24,7 @@ export const LIMITS = {
   hoursMax: 24,
   daysMin: 1,
   daysMax: 365,
+  stockMax: 10000,
 } as const;
 
 /** 24-hour time from 00:00 to 23:59. */
@@ -37,20 +40,17 @@ const isIntegerIn = (value: number, min: number, max: number) =>
  */
 export function validateMedication(med: Medication, lang: Lang = "en"): string[] {
   const t = texts(lang).errors;
-  const errors: string[] = [];
   const name = med.name.trim();
-
-  if (name.length < LIMITS.nameMin) errors.push(t.nameShort);
-  if (name.length > LIMITS.nameMax) errors.push(t.nameLong);
-  if (!(med.doseAmount > 0)) errors.push(t.doseZero);
-  if (med.doseAmount > LIMITS.doseMax) errors.push(t.doseHigh);
-  if (med.doseUnit.trim().length > LIMITS.unitMax) errors.push(t.unitLong);
-  if (!TIME_PATTERN.test(med.firstDoseTime)) errors.push(t.time);
-  if (!isIntegerIn(med.everyHours, LIMITS.hoursMin, LIMITS.hoursMax)) {
-    errors.push(t.hours);
-  }
-  if (!isIntegerIn(med.durationDays, LIMITS.daysMin, LIMITS.daysMax)) {
-    errors.push(t.days);
-  }
-  return errors;
+  const rules: [failed: boolean, message: string][] = [
+    [name.length < LIMITS.nameMin, t.nameShort],
+    [name.length > LIMITS.nameMax, t.nameLong],
+    [!(med.doseAmount > 0), t.doseZero],
+    [med.doseAmount > LIMITS.doseMax, t.doseHigh],
+    [med.doseUnit.trim().length > LIMITS.unitMax, t.unitLong],
+    [!TIME_PATTERN.test(med.firstDoseTime), t.time],
+    [!isIntegerIn(med.everyHours, LIMITS.hoursMin, LIMITS.hoursMax), t.hours],
+    [!isIntegerIn(med.durationDays, LIMITS.daysMin, LIMITS.daysMax), t.days],
+    [med.stock !== undefined && !(med.stock >= 0 && med.stock <= LIMITS.stockMax), t.stock],
+  ];
+  return rules.filter(([failed]) => failed).map(([, message]) => message);
 }

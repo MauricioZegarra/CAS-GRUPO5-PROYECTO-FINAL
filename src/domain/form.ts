@@ -3,7 +3,7 @@ import type { Lang } from "../i18n/texts.ts";
 import type { Medication } from "./medication.ts";
 import { validateMedication } from "./medication.ts";
 
-/** Raw text of the six fields of the Add screen, exactly as the user typed it. */
+/** Raw text of the fields of the Add screen, exactly as the user typed it. */
 export interface MedicationForm {
   name: string;
   doseAmount: string;
@@ -11,6 +11,8 @@ export interface MedicationForm {
   firstDoseTime: string;
   everyHours: string;
   durationDays: string;
+  /** Units left at home; empty when the user does not track them. */
+  stock: string;
 }
 
 /** Either a clean, valid Medication or the list of messages to show under the form. */
@@ -18,7 +20,7 @@ export type ParseResult = { ok: true; medication: Medication } | { ok: false; er
 
 /** Default values: 1 tablet at 08:00 every 8 hours for 7 days, so a typical case needs only the name. */
 export const EMPTY_FORM: MedicationForm = {
-  name: "", doseAmount: "1", doseUnit: "tablet", firstDoseTime: "08:00", everyHours: "8", durationDays: "7",
+  name: "", doseAmount: "1", doseUnit: "tablet", firstDoseTime: "08:00", everyHours: "8", durationDays: "7", stock: "",
 };
 
 /** Reads a number typed by the user. Accepts a decimal comma ("0,5"). Empty text is NaN. */
@@ -46,9 +48,18 @@ export function parseMedicationForm(form: MedicationForm, id: string, lang: Lang
     firstDoseTime: normalizeTime(form.firstDoseTime),
     everyHours: toNumber(form.everyHours),
     durationDays: toNumber(form.durationDays),
+    ...(form.stock.trim() === "" ? {} : { stock: toNumber(form.stock) }),
   };
   const errors = validateMedication(medication, lang);
   return errors.length === 0 ? { ok: true, medication } : { ok: false, errors };
+}
+
+/** The form filled with a saved medicine, to edit it (RF-16). */
+export function formOf(med: Medication): MedicationForm {
+  return {
+    name: med.name, doseAmount: String(med.doseAmount), doseUnit: med.doseUnit, firstDoseTime: med.firstDoseTime,
+    everyHours: String(med.everyHours), durationDays: String(med.durationDays), stock: med.stock === undefined ? "" : String(med.stock),
+  };
 }
 
 /** "HH:mm" in 24-hour format. */

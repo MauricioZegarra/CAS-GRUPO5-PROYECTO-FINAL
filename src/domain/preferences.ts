@@ -1,4 +1,4 @@
-// MediFácil - User preferences: language, day/night mode and introduction (RF-09, RF-10, RF-11)
+// MediFácil - User preferences (RF-09, RF-10, RF-11, RF-13)
 import type { Lang } from "../i18n/texts.ts";
 
 export type ThemeName = "light" | "dark";
@@ -8,11 +8,15 @@ export interface Preferences {
   theme: ThemeName;
   /** The introduction is shown only until the user leaves it once. */
   introSeen: boolean;
+  /** Text 20 % larger on every screen. */
+  largeText: boolean;
+  /** Second reminder for the doses the on-device model considers likely to be missed (RF-13). */
+  smartReminders: boolean;
 }
 
 /** First use: Spanish on a device set in Spanish, English on any other; day mode. */
 export function defaultPreferences(locale: string): Preferences {
-  return { lang: /^es\b/i.test(locale) ? "es" : "en", theme: "light", introSeen: false };
+  return { lang: /^es\b/i.test(locale) ? "es" : "en", theme: "light", introSeen: false, largeText: false, smartReminders: true };
 }
 
 /**
@@ -27,9 +31,12 @@ export function parsePreferences(raw: string | null, locale: string): Preference
   } catch {
     return base;
   }
+  const flag = (key: "introSeen" | "largeText" | "smartReminders") => (typeof saved[key] === "boolean" ? saved[key] : base[key]);
   return {
     lang: saved.lang === "en" || saved.lang === "es" ? saved.lang : base.lang,
     theme: saved.theme === "light" || saved.theme === "dark" ? saved.theme : base.theme,
-    introSeen: saved.introSeen === true,
+    introSeen: flag("introSeen"),
+    largeText: flag("largeText"),
+    smartReminders: flag("smartReminders"),
   };
 }

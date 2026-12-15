@@ -45,6 +45,23 @@ test("TC-78 the report carries the health disclaimer", () => {
   assert.match(buildDoctorReport([], [], now), /does not diagnose or prescribe/);
 });
 
+test("TC-113 the report marks sample data, so it is never read as a real patient (DEF-13)", () => {
+  assert.match(buildDoctorReport([amox], [], now, 7, "en", true), /^SAMPLE DATA - NOT A REAL PATIENT\n/);
+  assert.doesNotMatch(buildDoctorReport([amox], [], now), /SAMPLE/);
+});
+
+test("TC-114 the report says how many doses were logged from memory (DEF-12)", () => {
+  const [d1, d2] = buildSchedule(amox, start);
+  const onTime = logDose(d1, "taken", new Date(d1.time.getTime() + 3_600_000));
+  const late = logDose(d2, "taken", new Date(d2.time.getTime() + 3_600_001));
+  assert.match(buildDoctorReport([amox], [onTime, late], now), /Logged from memory, more than 1 hour later: 1/);
+  assert.doesNotMatch(buildDoctorReport([amox], [onTime], now), /from memory/);
+});
+
+test("TC-115 without due doses the report says so instead of 0 % (DEF-10)", () => {
+  assert.match(buildDoctorReport([amox], [], now), /Overall adherence: no doses were due/);
+});
+
 test("TC-82 a dose whose medicine was removed is reported as unknown medicine", () => {
   const [d1] = buildSchedule(amox, start);
   assert.match(buildDoctorReport([], [logDose(d1, "skipped")], now), /08:00 Unknown medicine \(skipped\)/);

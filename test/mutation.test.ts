@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import type { Medication } from "../src/domain/medication.ts";
 import type { Dose } from "../src/domain/scheduler.ts";
 import { DAY_MS } from "../src/domain/scheduler.ts";
-import { MAX_SCHEDULED, upcomingReminders } from "../src/domain/reminders.ts";
+import { planReminders } from "../src/domain/reminders.ts";
 import { buildDoctorReport } from "../src/domain/report.ts";
 import { logDoseById, nextDose, viewStatus } from "../src/domain/tracking.ts";
 
@@ -13,17 +13,13 @@ const now = new Date(2026, 10, 16, 12, 0);
 const dose = (id: string, time: Date, status: Dose["status"] = "pending"): Dose => ({ id, medicationId: "a", time, status });
 const later = (min: number) => new Date(now.getTime() + min * 60_000);
 
-test("TC-100 at most 40 reminders are scheduled (iOS keeps 64)", () => {
-  assert.equal(MAX_SCHEDULED, 40);
-});
-
 test("TC-101 a dose due at this very moment is not scheduled again", () => {
-  assert.deepEqual(upcomingReminders([med], [dose("d", now)], now), []);
+  assert.deepEqual(planReminders([med], [dose("d", now)], now), []);
 });
 
 test("TC-102 reminders are in time order even when the doses are not", () => {
-  const list = upcomingReminders([med], [dose("c", later(30)), dose("a", later(10)), dose("b", later(20))], now);
-  assert.deepEqual(list.map((r) => r.doseId), ["a", "b", "c"]);
+  const list = planReminders([med], [dose("c", later(30)), dose("a", later(10)), dose("b", later(20))], now);
+  assert.deepEqual(list.map((r) => r.doseIds), [["a"], ["b"], ["c"]]);
 });
 
 test("TC-103 the next dose is the earliest one even when the doses are not in order", () => {
@@ -39,7 +35,7 @@ test("TC-104 the report includes a dose taken exactly at each end of the period"
 test("TC-105 the report leaves out a dose 1 ms before the period and 1 ms after now", () => {
   const before = dose("b", new Date(now.getTime() - 7 * DAY_MS - 1), "taken");
   const after = dose("a", new Date(now.getTime() + 1), "taken");
-  assert.match(buildDoctorReport([med], [before, after], now), /taken 0, skipped 0, missed 0/);
+  assert.match(buildDoctorReport([med], [before, after], now), /Overall adherence: no doses were due/);
 });
 
 test("TC-106 a medicine with exactly one due dose appears in the report", () => {

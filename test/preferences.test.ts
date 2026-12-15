@@ -6,21 +6,21 @@ import { palettes, statusColors } from "../src/ui/theme.ts";
 import type { Palette } from "../src/ui/theme.ts";
 
 test("TC-95 first use: language of the device, day mode, introduction not seen", () => {
-  assert.deepEqual(defaultPreferences("es-PE"), { lang: "es", theme: "light", introSeen: false });
+  assert.deepEqual(defaultPreferences("es-PE"), { lang: "es", theme: "light", introSeen: false, largeText: false, smartReminders: true });
   assert.equal(defaultPreferences("en-US").lang, "en");
   assert.equal(defaultPreferences("fr-FR").lang, "en");
   assert.deepEqual(parsePreferences(null, "es-PE"), defaultPreferences("es-PE"));
 });
 
 test("TC-96 saved preferences are read back and win over the device language", () => {
-  const saved = { lang: "en", theme: "dark", introSeen: true };
+  const saved = { lang: "en", theme: "dark", introSeen: true, largeText: true, smartReminders: false };
   assert.deepEqual(parsePreferences(JSON.stringify(saved), "es-PE"), saved);
-  const other = { lang: "es", theme: "light", introSeen: false };
+  const other = { lang: "es", theme: "light", introSeen: false, largeText: false, smartReminders: true };
   assert.deepEqual(parsePreferences(JSON.stringify(other), "en-US"), other);
 });
 
 test("TC-97 damaged or unknown preferences fall back to the default values", () => {
-  for (const raw of ["{not json", "null", "[]", '{"lang":"xx","theme":"pink","introSeen":"yes"}']) {
+  for (const raw of ["{not json", "null", "[]", '{"lang":"xx","theme":"pink","introSeen":"yes","largeText":1,"smartReminders":"no"}']) {
     assert.deepEqual(parsePreferences(raw, "es-PE"), defaultPreferences("es-PE"), raw);
   }
 });
@@ -36,22 +36,22 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-const PAIRS = (c: Palette): [string, string, string][] => [
-  ["text on card", c.ink, c.card], ["text on background", c.ink, c.bg], ["text on switch", c.ink, c.track],
-  ["title on card", c.title, c.card], ["title on background", c.title, c.bg],
-  ["muted on card", c.muted, c.card], ["muted on background", c.muted, c.bg],
-  ["accent on card", c.accent, c.card], ["active tab", c.accent, c.accentSoft], ["adherence rate", c.rate, c.card],
-  ["main button", "#FFFFFF", c.primary], ["error", c.red, c.redSoft],
-  ["header", c.onHeader, c.header], ["date", c.onHeaderMuted, c.header], ["UNDO", c.onHeaderAccent, c.header],
-  ["language switch", c.onHeader, c.headerControl],
-  ...Object.entries(statusColors(c)).map(([k, s]): [string, string, string] => [`status ${k}`, s.fg, s.bg]),
+/** [what, foreground, background, minimum]: 4.5 for text, 3 for outlines and drawings (WCAG 2.2, 1.4.3 and 1.4.11). */
+const PAIRS = (c: Palette): [string, string, string, number][] => [
+  ...([["page", c.bg], ["surface", c.surface], ["foil", c.foil], ["light foil", c.foilLight], ["info", c.primarySoft], ["done", c.takenSoft], ["error", c.missedSoft]] as const)
+    .map(([name, bg]): [string, string, string, number] => [`text on ${name}`, c.ink, bg, 4.5]),
+  ["muted on page", c.muted, c.bg, 4.5], ["muted on surface", c.muted, c.surface, 4.5],
+  ["main button", c.onPrimary, c.primary, 4.5], ["link on page", c.primary, c.bg, 4.5], ["link on surface", c.primary, c.surface, 4.5], ["active section", c.primary, c.primarySoft, 4.5],
+  ["delete button", c.missed, c.surface, 4.5], ["low stock", c.missed, c.bg, 4.5],
+  ...Object.entries(statusColors(c)).map(([k, s]): [string, string, string, number] => [`status ${k}`, s.fg, s.bg, 4.5]),
+  ["field outline", c.foilEdge, c.surface, 3], ["missed cavity", c.missed, c.foil, 3], ["taken day", c.taken, c.foil, 3], ["chosen dose", c.primary, c.foil, 3], ["bar", c.primary, c.foil, 3],
 ];
 
 for (const [id, theme] of [["TC-98", "light"], ["TC-99", "dark"]] as const) {
-  test(`${id} every text of the ${theme} mode has a contrast of 4.5:1 or more (WCAG 2.2 AA)`, () => {
-    for (const [name, fg, bg] of PAIRS(palettes[theme])) {
+  test(`${id} every text and outline of the ${theme} mode has enough contrast (WCAG 2.2 AA)`, () => {
+    for (const [name, fg, bg, min] of PAIRS(palettes[theme])) {
       const ratio = contrast(fg, bg);
-      assert.ok(ratio >= 4.5, `${name}: ${ratio.toFixed(2)}`);
+      assert.ok(ratio >= min, `${name}: ${ratio.toFixed(2)}`);
     }
   });
 }

@@ -1,12 +1,11 @@
 // MediFácil - Daily tracking rules used by the screens (RF-04, RF-05, RF-06, RF-07)
 import type { Medication } from "./medication.ts";
 import type { Dose, DoseStatus } from "./scheduler.ts";
-import { logDose, snoozeDose, undoLog } from "./scheduler.ts";
+import { DAY_MS, DEFAULT_GRACE_MIN, logDose, snoozeDose, undoLog } from "./scheduler.ts";
+
+export { DEFAULT_GRACE_MIN };
 
 export type ViewStatus = DoseStatus | "missed";
-
-/** Minutes a dose stays "pending" after its time before it counts as missed. */
-export const DEFAULT_GRACE_MIN = 60;
 
 /** Status shown to the user: a pending dose becomes "missed" after the grace time. */
 export function viewStatus(dose: Dose, now: Date, graceMin = DEFAULT_GRACE_MIN): ViewStatus {
@@ -40,17 +39,18 @@ export function summarize(doses: Dose[], now: Date, graceMin = DEFAULT_GRACE_MIN
 /**
  * Adherence as defined by the WHO: doses taken / doses that were due (taken + skipped + missed),
  * as a whole percentage. Doses still pending are not due yet and are left out (DEF-01).
+ * Null when no dose was due: "no data yet" must never read as 0 % (DEF-10).
  */
-export function adherenceAt(doses: Dose[], now: Date, graceMin = DEFAULT_GRACE_MIN): number {
+export function adherenceAt(doses: Dose[], now: Date, graceMin = DEFAULT_GRACE_MIN): number | null {
   const s = summarize(doses, now, graceMin);
   const due = s.taken + s.skipped + s.missed;
-  return due === 0 ? 0 : Math.round((s.taken / due) * 100);
+  return due === 0 ? null : Math.round((s.taken / due) * 100);
 }
 
 /** Rate used for ordering: a medicine with no due dose sorts after every real rate (0-100). */
-const sortKey = (m: MedicationAdherence) => (m.due === 0 ? 101 : m.rate);
+const sortKey = (m: MedicationAdherence) => m.rate ?? Infinity;
 
-export interface MedicationAdherence { medicationId: string; name: string; rate: number; taken: number; due: number }
+export interface MedicationAdherence { medicationId: string; name: string; rate: number | null; taken: number; due: number }
 
 /** Adherence of each medicine, lowest first, so the medicine that needs attention is on top; medicines with no due dose go last. */
 export function adherenceByMedication(meds: Medication[], doses: Dose[], now: Date): MedicationAdherence[] {
@@ -60,7 +60,7 @@ export function adherenceByMedication(meds: Medication[], doses: Dose[], now: Da
       const s = summarize(own, now);
       return { medicationId: m.id, name: m.name, rate: adherenceAt(own, now), taken: s.taken, due: s.taken + s.skipped + s.missed };
     })
-    .sort((a, b) => sortKey(a) - sortKey(b) || a.name.localeCompare(b.name));
+    .sort((a, b) => Math.sign(sortKey(a) - sortKey(b)) || a.name.localeCompare(b.name));
 }
 
 /** Applies `change` to the dose with `id` and returns a new list; the input is not modified. */
@@ -73,8 +73,8 @@ function updateById(doses: Dose[], id: string, change: (d: Dose) => Dose): Dose[
 }
 
 /** Returns a new list where the dose with `id` is logged as taken or skipped. */
-export function logDoseById(doses: Dose[], id: string, status: "taken" | "skipped"): Dose[] {
-  return updateById(doses, id, (d) => logDose(d, status));
+export function logDoseById(doses: Dose[], id: string, status: "taken" | "skipped", at?: Date): Dose[] {
+  return updateById(doses, id, (d) => logDose(d, status, at));
 }
 
 /** Returns a new list where the dose with `id` is back to pending (undo, RF-07). */
@@ -85,4 +85,41 @@ export function undoDoseById(doses: Dose[], id: string): Dose[] {
 /** Returns a new list where the dose with `id` is postponed (RF-06). */
 export function snoozeDoseById(doses: Dose[], id: string, now: Date): Dose[] {
   return updateById(doses, id, (d) => snoozeDose(d, now));
+}
+
+export interface DayAdherence { day: Date; taken: number; due: number; rate: number | null }
+
+/** Adherence of each of the last `days` calendar days, oldest first; today is the last one (RF-15). */
+export function dailyAdherence(doses: Dose[], now: Date, days: number): DayAdherence[] {
+  return Array.from({ length: days }, (_, i) => {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (days - 1 - i));
+    const own = dosesForDay(doses, day);
+    const s = summarize(own, now);
+    return { day, taken: s.taken, due: s.taken + s.skipped + s.missed, rate: adherenceAt(own, now) };
+  });
+}
+
+/** Consecutive days, ending today or yesterday, in which every due dose was taken. Days without doses do not break it. */
+export function currentStreak(doses: Dose[], now: Date): number {
+  if (doses.length === 0) return 0;
+  const oldest = Math.min(...doses.map((d) => d.time.getTime()));
+  const span = Math.floor((now.getTime() - oldest) / DAY_MS) + 2;
+  let streak = 0;
+  for (const d of dailyAdherence(doses, now, Math.max(1, span)).reverse()) {
+    if (d.due === 0) continue;
+    if (d.taken < d.due) break;
+    streak++;
+  }
+  return streak;
+}
+
+/** Days of treatment covered by the units left at home; null when the user does not track them (RF-17). */
+export function daysOfStock(med: Medication): number | null {
+  if (med.stock === undefined) return null;
+  return Math.floor((med.stock / med.doseAmount) * (med.everyHours / 24));
+}
+
+/** Units left after a dose is taken (-1) or undone (+1); never below zero. */
+export function moveStock(med: Medication, direction: 1 | -1): Medication {
+  return med.stock === undefined ? med : { ...med, stock: Math.max(0, med.stock + direction * med.doseAmount) };
 }
