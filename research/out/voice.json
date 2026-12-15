@@ -44,12 +44,12 @@
   {
    "wordErrors": 0.05,
    "sentences": 3700,
-   "exact": 3293,
+   "exact": 3292,
    "asked": 152,
-   "wrong": 63,
+   "wrong": 64,
    "lost": 192,
-   "exactRate": 0.89,
-   "wrongRate": 0.017027027027027027,
+   "exactRate": 0.8897297297297297,
+   "wrongRate": 0.017297297297297298,
    "recoveredBySuggestion": 0.6770833333333334
   },
   {
@@ -66,23 +66,23 @@
   {
    "wordErrors": 0.2,
    "sentences": 3700,
-   "exact": 2427,
+   "exact": 2426,
    "asked": 360,
-   "wrong": 175,
+   "wrong": 176,
    "lost": 738,
-   "exactRate": 0.6559459459459459,
-   "wrongRate": 0.0472972972972973,
+   "exactRate": 0.6556756756756756,
+   "wrongRate": 0.04756756756756757,
    "recoveredBySuggestion": 0.6463414634146342
   },
   {
    "wordErrors": 0.3,
    "sentences": 3700,
-   "exact": 1950,
+   "exact": 1947,
    "asked": 466,
-   "wrong": 220,
+   "wrong": 223,
    "lost": 1064,
-   "exactRate": 0.527027027027027,
-   "wrongRate": 0.05945945945945946,
+   "exactRate": 0.5262162162162162,
+   "wrongRate": 0.06027027027027027,
    "recoveredBySuggestion": 0.6466165413533834
   }
  ],

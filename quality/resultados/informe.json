@@ -1,0 +1,5502 @@
+{
+ "version": "2.0.0",
+ "fecha": "2026-12-15T17:21:39.734Z",
+ "commit": "75a9857",
+ "node": "v22.14.0",
+ "modo": "completo",
+ "aprobado": true,
+ "problemas": [],
+ "modelo": [
+  {
+   "id": "FS-1",
+   "caracteristica": "Adecuación funcional",
+   "sub": "Completitud",
+   "nombre": "Requisitos aceptados",
+   "formula": "requisitos con todas sus pruebas aprobadas / requisitos",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "43 requisitos",
+   "cumple": true
+  },
+  {
+   "id": "FS-2",
+   "caracteristica": "Adecuación funcional",
+   "sub": "Corrección",
+   "nombre": "Pruebas aprobadas",
+   "formula": "aprobadas / ejecutadas, sin reintentos",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "617 ejecuciones",
+   "cumple": true
+  },
+  {
+   "id": "FS-3",
+   "caracteristica": "Adecuación funcional",
+   "sub": "Corrección",
+   "nombre": "Exactitud del calendario",
+   "formula": "dosis en su hora exacta / dosis generadas, con 24 frecuencias × 4 duraciones",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "36547 dosis",
+   "cumple": true
+  },
+  {
+   "id": "FS-4",
+   "caracteristica": "Adecuación funcional",
+   "sub": "Corrección",
+   "nombre": "Frases que Medi convierte en el cambio exacto",
+   "formula": "frases exactas / frases del conjunto de prueba, en español e inglés",
+   "valor": 98.6,
+   "op": ">=",
+   "meta": 95,
+   "unidad": "%",
+   "fuente": "74 frases, research/out/voice.json",
+   "cumple": true
+  },
+  {
+   "id": "RE-1",
+   "caracteristica": "Fiabilidad",
+   "sub": "Madurez",
+   "nombre": "Repetibilidad de las pruebas E2E",
+   "formula": "corridas completas aprobadas / corridas",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "3 corridas de 80",
+   "cumple": true
+  },
+  {
+   "id": "RE-2",
+   "caracteristica": "Fiabilidad",
+   "sub": "Tolerancia a fallos",
+   "nombre": "Fallos provocados que la app soporta",
+   "formula": "escenarios aprobados / escenarios (sin red, almacenamiento lleno, datos dañados, avisos rechazados)",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "12 escenarios",
+   "cumple": true
+  },
+  {
+   "id": "RE-3",
+   "caracteristica": "Fiabilidad",
+   "sub": "Recuperabilidad",
+   "nombre": "Datos conservados",
+   "formula": "escenarios aprobados / escenarios (cerrar, actualizar desde v1.0 y v1.1, copia)",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "6 escenarios",
+   "cumple": true
+  },
+  {
+   "id": "IC-1",
+   "caracteristica": "Capacidad de interacción",
+   "sub": "Operabilidad",
+   "nombre": "Toques para registrar con una frase",
+   "formula": "toques contados por la prueba, sin la escritura",
+   "valor": 3,
+   "op": "<=",
+   "meta": 3,
+   "unidad": "toques",
+   "fuente": "E2E-58",
+   "cumple": true
+  },
+  {
+   "id": "IC-5",
+   "caracteristica": "Capacidad de interacción",
+   "sub": "Operabilidad",
+   "nombre": "Toques para registrar paso a paso",
+   "formula": "toques contados por la prueba, una pregunta por pantalla con respuesta propuesta",
+   "valor": 7,
+   "op": "<=",
+   "meta": 7,
+   "unidad": "toques",
+   "fuente": "E2E-01",
+   "cumple": true
+  },
+  {
+   "id": "IC-2",
+   "caracteristica": "Capacidad de interacción",
+   "sub": "Inclusividad",
+   "nombre": "Pantallas sin hallazgos de accesibilidad",
+   "formula": "revisiones axe WCAG 2.2 AA aprobadas / revisiones (día, noche, texto grande, escritorio)",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "axe-core",
+   "cumple": true
+  },
+  {
+   "id": "IC-3",
+   "caracteristica": "Capacidad de interacción",
+   "sub": "Inclusividad",
+   "nombre": "Contraste, tamaño, teclado y reflujo",
+   "formula": "pruebas aprobadas / pruebas",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "5 pruebas",
+   "cumple": true
+  },
+  {
+   "id": "IC-4",
+   "caracteristica": "Capacidad de interacción",
+   "sub": "Protección contra errores",
+   "nombre": "Acciones riesgosas protegidas",
+   "formula": "protegidas / riesgosas (adelantar dosis, registrar, quitar, restaurar, borrar, doble toque)",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "6 acciones",
+   "cumple": true
+  },
+  {
+   "id": "SE-1",
+   "caracteristica": "Seguridad",
+   "sub": "Confidencialidad",
+   "nombre": "Datos enviados fuera del dispositivo",
+   "formula": "peticiones a otros servidores en toda la batería E2E (cada prueba falla si ocurre una)",
+   "valor": 0,
+   "op": "<=",
+   "meta": 0,
+   "unidad": "peticiones",
+   "fuente": "80 pruebas",
+   "cumple": true
+  },
+  {
+   "id": "SE-2",
+   "caracteristica": "Seguridad",
+   "sub": "Resistencia",
+   "nombre": "Vulnerabilidades conocidas",
+   "formula": "hallazgos de npm audit, de cualquier nivel",
+   "valor": 0,
+   "op": "<=",
+   "meta": 0,
+   "unidad": "hallazgos",
+   "fuente": "npm audit",
+   "cumple": true
+  },
+  {
+   "id": "SE-3",
+   "caracteristica": "Seguridad",
+   "sub": "Integridad",
+   "nombre": "Ataques rechazados",
+   "formula": "pruebas aprobadas / pruebas (cabeceras, envío de datos, código en un nombre, archivos ajenos, calendario)",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "6 pruebas",
+   "cumple": true
+  },
+  {
+   "id": "SA-1",
+   "caracteristica": "Protección",
+   "sub": "Identificación de riesgos",
+   "nombre": "Controles de riesgo verificados",
+   "formula": "riesgos con todos sus controles comprobados / riesgos",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "13 riesgos",
+   "cumple": true
+  },
+  {
+   "id": "SA-3",
+   "caracteristica": "Protección",
+   "sub": "Operación segura",
+   "nombre": "Cambios equivocados que Medi llega a proponer",
+   "formula": "propuestas distintas de lo dicho / frases, con 5 % de palabras mal oídas; todas esperan el «sí»",
+   "valor": 1.7,
+   "op": "<=",
+   "meta": 3,
+   "unidad": "%",
+   "fuente": "3700 frases con ruido simulado",
+   "cumple": true
+  },
+  {
+   "id": "SA-2",
+   "caracteristica": "Protección",
+   "sub": "Operación segura",
+   "nombre": "Mayor riesgo residual",
+   "formula": "máximo NPR después de los controles",
+   "valor": 30,
+   "op": "<=",
+   "meta": 30,
+   "unidad": "NPR",
+   "fuente": "riesgos.json",
+   "cumple": true
+  },
+  {
+   "id": "PE-1",
+   "caracteristica": "Eficiencia de desempeño",
+   "sub": "Comportamiento temporal",
+   "nombre": "Respuesta más lenta",
+   "formula": "máximo entre abrir, cambiar de sección y registrar",
+   "valor": 240,
+   "op": "<=",
+   "meta": 2000,
+   "unidad": "ms",
+   "fuente": "E2E-52",
+   "cumple": true
+  },
+  {
+   "id": "PE-2",
+   "caracteristica": "Eficiencia de desempeño",
+   "sub": "Capacidad",
+   "nombre": "Respuesta con un año de historial",
+   "formula": "máximo entre abrir y registrar con 8 760 dosis",
+   "valor": 323,
+   "op": "<=",
+   "meta": 2000,
+   "unidad": "ms",
+   "fuente": "E2E-53",
+   "cumple": true
+  },
+  {
+   "id": "PE-3",
+   "caracteristica": "Eficiencia de desempeño",
+   "sub": "Uso de recursos",
+   "nombre": "Descarga de la primera visita",
+   "formula": "bytes comprimidos recibidos",
+   "valor": 569,
+   "op": "<=",
+   "meta": 1000,
+   "unidad": "KB",
+   "fuente": "E2E-56",
+   "cumple": true
+  },
+  {
+   "id": "MA-1",
+   "caracteristica": "Mantenibilidad",
+   "sub": "Capacidad de ser probado",
+   "nombre": "Cobertura de ramas de la peor capa",
+   "formula": "mínimo por capa de ramas ejecutadas / ramas",
+   "valor": 97.4,
+   "op": ">=",
+   "meta": 90,
+   "unidad": "%",
+   "fuente": "9 capas",
+   "cumple": true
+  },
+  {
+   "id": "MA-2",
+   "caracteristica": "Mantenibilidad",
+   "sub": "Capacidad de ser probado",
+   "nombre": "Defectos inyectados detectados en la peor capa",
+   "formula": "mínimo por capa de defectos detectados / inyectados",
+   "valor": 87,
+   "op": ">=",
+   "meta": 85,
+   "unidad": "%",
+   "fuente": "2563 defectos",
+   "cumple": true
+  },
+  {
+   "id": "MA-3",
+   "caracteristica": "Mantenibilidad",
+   "sub": "Analizabilidad",
+   "nombre": "Hallazgos de análisis estático",
+   "formula": "errores de tsc + hallazgos de ESLint con tipos",
+   "valor": 0,
+   "op": "<=",
+   "meta": 0,
+   "unidad": "hallazgos",
+   "fuente": "tsc, ESLint",
+   "cumple": true
+  },
+  {
+   "id": "MA-4",
+   "caracteristica": "Mantenibilidad",
+   "sub": "Modificabilidad",
+   "nombre": "Complejidad ciclomática máxima de la lógica",
+   "formula": "mayor valor de McCabe por función, sin contar pantallas",
+   "valor": 10,
+   "op": "<=",
+   "meta": 10,
+   "unidad": "",
+   "fuente": "pantallas: 15",
+   "cumple": true
+  },
+  {
+   "id": "MA-5",
+   "caracteristica": "Mantenibilidad",
+   "sub": "Capacidad de ser probado",
+   "nombre": "Fallos graves que la puerta rechaza",
+   "formula": "fallos sembrados detectados / sembrados",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "24 fallos",
+   "cumple": true
+  },
+  {
+   "id": "CO-1",
+   "caracteristica": "Compatibilidad",
+   "sub": "Interoperabilidad",
+   "nombre": "Formatos estándar válidos",
+   "formula": "pruebas aprobadas / pruebas (FHIR R4, RFC 5545, texto plano)",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "6 pruebas",
+   "cumple": true
+  },
+  {
+   "id": "FL-1",
+   "caracteristica": "Flexibilidad",
+   "sub": "Adaptabilidad",
+   "nombre": "Formatos de pantalla con las mismas tareas",
+   "formula": "aprobados / formatos (teléfono, 320 px con texto grande, escritorio, instalada)",
+   "valor": 100,
+   "op": ">=",
+   "meta": 100,
+   "unidad": "%",
+   "fuente": "4 formatos",
+   "cumple": true
+  }
+ ],
+ "sinMedir": [
+  {
+   "que": "Entrega del aviso en teléfonos reales",
+   "por": "Depende del fabricante y del ahorro de batería",
+   "como": "Protocolo de la sección 7 del plan de pruebas: 3 teléfonos, 20 avisos cada uno"
+  },
+  {
+   "que": "Facilidad de uso con adultos mayores",
+   "por": "Las pruebas automáticas no reemplazan a personas",
+   "como": "Plan de usabilidad: 5 a 8 participantes, éxito por tarea y SUS"
+  },
+  {
+   "que": "Exactitud clínica de los avisos entre medicinas",
+   "por": "Hace falta un químico farmacéutico",
+   "como": "Ficha de anotación de research/out"
+  },
+  {
+   "que": "Acierto de la estimación de olvidos en pacientes",
+   "por": "Se evaluó con pacientes simulados",
+   "como": "Estudio con consentimiento y comité de ética"
+  }
+ ],
+ "unitarias": {
+  "total": 377,
+  "aprobadas": 377
+ },
+ "e2e": {
+  "corridas": [
+   {
+    "inicio": "2026-12-15T17:12:58.819Z",
+    "segundos": 170,
+    "total": 80,
+    "aprobadas": 80
+   },
+   {
+    "inicio": "2026-12-15T17:15:50.943Z",
+    "segundos": 172,
+    "total": 80,
+    "aprobadas": 80
+   },
+   {
+    "inicio": "2026-12-15T17:18:46.185Z",
+    "segundos": 173,
+    "total": 80,
+    "aprobadas": 80
+   }
+  ],
+  "tiempos": {
+   "E2E-52": {
+    "first start": 240,
+    "samples": 97,
+    "today": 45,
+    "medicines": 60,
+    "health": 77,
+    "more": 51,
+    "log a dose": 50
+   },
+   "E2E-53": {
+    "doses": 8760,
+    "open": 323,
+    "log": 113
+   }
+  }
+ },
+ "pruebas": [
+  {
+   "id": "TC-57",
+   "titulo": "a dose postponed before its time moves 10 minutes after the dose time",
+   "aprobada": true
+  },
+  {
+   "id": "TC-58",
+   "titulo": "a late dose is postponed from now, never into the past",
+   "aprobada": true
+  },
+  {
+   "id": "TC-59",
+   "titulo": "a dose can be postponed 3 times and not a 4th time (boundary)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-60",
+   "titulo": "a logged dose cannot be postponed",
+   "aprobada": true
+  },
+  {
+   "id": "TC-61",
+   "titulo": "a postponed dose is not missed while its new grace time runs",
+   "aprobada": true
+  },
+  {
+   "id": "TC-62",
+   "titulo": "data saved by v0.2 without a postpone count is read as 0",
+   "aprobada": true
+  },
+  {
+   "id": "TC-63",
+   "titulo": "undo returns a taken dose to pending",
+   "aprobada": true
+  },
+  {
+   "id": "TC-64",
+   "titulo": "undo of a pending dose is rejected",
+   "aprobada": true
+  },
+  {
+   "id": "TC-65",
+   "titulo": "a dose can be logged again after undo",
+   "aprobada": true
+  },
+  {
+   "id": "TC-66",
+   "titulo": "undo and postpone by id change only the chosen dose",
+   "aprobada": true
+  },
+  {
+   "id": "TC-67",
+   "titulo": "a missed dose lowers adherence (WHO definition)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-68",
+   "titulo": "doses not yet due do not change adherence",
+   "aprobada": true
+  },
+  {
+   "id": "TC-69",
+   "titulo": "there is no adherence when no dose was due yet (DEF-10)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-70",
+   "titulo": "skipped and missed doses both count as not taken",
+   "aprobada": true
+  },
+  {
+   "id": "TC-71",
+   "titulo": "adherence per medicine lists the lowest rate first",
+   "aprobada": true
+  },
+  {
+   "id": "TC-72",
+   "titulo": "a medicine with no due doses has no rate and due 0",
+   "aprobada": true
+  },
+  {
+   "id": "TC-81",
+   "titulo": "medicines with the same rate are listed by name",
+   "aprobada": true
+  },
+  {
+   "id": "TC-87",
+   "titulo": "a medicine with no due dose is listed after medicines with a rate",
+   "aprobada": true
+  },
+  {
+   "id": "TC-339",
+   "titulo": "every number said in words, in both languages",
+   "aprobada": true
+  },
+  {
+   "id": "TC-340",
+   "titulo": "a word with one wrong letter is read as the right one, and a right word is never changed",
+   "aprobada": true
+  },
+  {
+   "id": "TC-341",
+   "titulo": "the twelve, the dawn and the last minute of the day",
+   "aprobada": true
+  },
+  {
+   "id": "TC-342",
+   "titulo": "the seven days in both languages, in order, and the dates next to today",
+   "aprobada": true
+  },
+  {
+   "id": "TC-343",
+   "titulo": "an hour without its part of the day is the next one that the clock shows, from six in the morning",
+   "aprobada": true
+  },
+  {
+   "id": "TC-344",
+   "titulo": "the classifier: its pieces of words and its probabilities, against values calculated apart",
+   "aprobada": true
+  },
+  {
+   "id": "TC-345",
+   "titulo": "the classifier with the sentences that the rules do not know",
+   "aprobada": true
+  },
+  {
+   "id": "TC-346",
+   "titulo": "which medicine was said: short names exactly, long ones with two wrong letters, and by its other name",
+   "aprobada": true
+  },
+  {
+   "id": "TC-347",
+   "titulo": "pressures, feelings and errands at their limits",
+   "aprobada": true
+  },
+  {
+   "id": "TC-348",
+   "titulo": "a medicine is added with only what was said",
+   "aprobada": true
+  },
+  {
+   "id": "TC-349",
+   "titulo": "the answer to a question of Medi is joined in the way it was asked",
+   "aprobada": true
+  },
+  {
+   "id": "TC-350",
+   "titulo": "&quot;I took it&quot; logs the open dose that is closest, never one already logged nor one of tomorrow",
+   "aprobada": true
+  },
+  {
+   "id": "TC-351",
+   "titulo": "the next dose, the week and the words of each level",
+   "aprobada": true
+  },
+  {
+   "id": "TC-352",
+   "titulo": "of several versions heard: an emergency first, then a known medicine, a complete sentence and the first one",
+   "aprobada": true
+  },
+  {
+   "id": "TC-378",
+   "titulo": "the number of the strength is kept even when its unit was not said (DEF-56)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-301",
+   "titulo": "numbers said with words become figures",
+   "aprobada": true
+  },
+  {
+   "id": "TC-302",
+   "titulo": "hours: the part of the day decides, and 1 to 6 without it is the afternoon",
+   "aprobada": true
+  },
+  {
+   "id": "TC-303",
+   "titulo": "days: names, tomorrow and dates; a date that passed is of the next year",
+   "aprobada": true
+  },
+  {
+   "id": "TC-304",
+   "titulo": "the usual sentences become the exact change",
+   "aprobada": true
+  },
+  {
+   "id": "TC-305",
+   "titulo": "what is said about another person, denied or not understood never becomes a change",
+   "aprobada": true
+  },
+  {
+   "id": "TC-306",
+   "titulo": "words of an emergency win over everything else and show who to call",
+   "aprobada": true
+  },
+  {
+   "id": "TC-307",
+   "titulo": "when a piece is missing it asks, and the answer completes what was said",
+   "aprobada": true
+  },
+  {
+   "id": "TC-308",
+   "titulo": "nothing is saved until the person says yes, and then exactly what was read aloud",
+   "aprobada": true
+  },
+  {
+   "id": "TC-309",
+   "titulo": "every change of the assistant can be saved by the session",
+   "aprobada": true
+  },
+  {
+   "id": "TC-310",
+   "titulo": "the questions answer with the data of the person",
+   "aprobada": true
+  },
+  {
+   "id": "TC-311",
+   "titulo": "of several versions of what was heard, the one that makes sense is used",
+   "aprobada": true
+  },
+  {
+   "id": "TC-312",
+   "titulo": "a medicine is found with one letter wrong, and the strength decides between two",
+   "aprobada": true
+  },
+  {
+   "id": "TC-313",
+   "titulo": "the classifier suggests at most three intentions and cannot write anything",
+   "aprobada": true
+  },
+  {
+   "id": "TC-314",
+   "titulo": "property: any text gets an answer without errors, and a change always repeats its data in the question",
+   "aprobada": true
+  },
+  {
+   "id": "TC-328",
+   "titulo": "before the yes, Medi says the medicine with the name that was used and until when it is taken",
+   "aprobada": true
+  },
+  {
+   "id": "TC-329",
+   "titulo": "amounts and hours stay in one line and the point of &quot;a. m.&quot; is not repeated",
+   "aprobada": true
+  },
+  {
+   "id": "TC-330",
+   "titulo": "every question about the own data is answered with that data, before and after having it",
+   "aprobada": true
+  },
+  {
+   "id": "TC-331",
+   "titulo": "what Medi cannot know is said, never invented",
+   "aprobada": true
+  },
+  {
+   "id": "TC-332",
+   "titulo": "pressure said in a few words, and one that is not possible",
+   "aprobada": true
+  },
+  {
+   "id": "TC-333",
+   "titulo": "days and hours in every usual way of saying them",
+   "aprobada": true
+  },
+  {
+   "id": "TC-334",
+   "titulo": "Medi asks for each missing piece and joins every kind of answer",
+   "aprobada": true
+  },
+  {
+   "id": "TC-335",
+   "titulo": "feelings: the level that was said, several symptoms, and a headache is not counted twice",
+   "aprobada": true
+  },
+  {
+   "id": "TC-201",
+   "titulo": "prescription: &quot;Amoxicilina 500 mg, 1 cápsula cada 8 horas por 7 días&quot;",
+   "aprobada": true
+  },
+  {
+   "id": "TC-202",
+   "titulo": "prescription: &quot;Amoxicillin 500 mg, take one capsule every 8 hours for 7 days&quot;",
+   "aprobada": true
+  },
+  {
+   "id": "TC-203",
+   "titulo": "prescription: &quot;Tomar 2 tabletas de paracetamol 500 mg c/6h x 3 dias&quot;",
+   "aprobada": true
+  },
+  {
+   "id": "TC-204",
+   "titulo": "prescription: &quot;Rx: Losartán 50 mg. Una tableta una vez al día durante 1 mes a las 8 am&quot;",
+   "aprobada": true
+  },
+  {
+   "id": "TC-205",
+   "titulo": "prescription: &quot;Ibuprofeno jarabe 5 ml tres veces al día por dos semanas&quot;",
+   "aprobada": true
+  },
+  {
+   "id": "TC-206",
+   "titulo": "prescription: &quot;Metformin 850 mg 1 tablet twice daily at 7:30 pm&quot;",
+   "aprobada": true
+  },
+  {
+   "id": "TC-207",
+   "titulo": "prescription: &quot;Levotiroxina 50 mcg media tableta cada día desde las 06:15&quot;",
+   "aprobada": true
+  },
+  {
+   "id": "TC-208",
+   "titulo": "prescription: &quot;Salbutamol 2 puffs qid&quot;",
+   "aprobada": true
+  },
+  {
+   "id": "TC-209",
+   "titulo": "prescription: &quot;Atorvastatin 20 mg 1/2 tablet at bedtime&quot;",
+   "aprobada": true
+  },
+  {
+   "id": "TC-210",
+   "titulo": "prescription: &quot;Amoxicilina 250 mg/5 ml, 7,5 ml 3 veces al dia&quot;",
+   "aprobada": true
+  },
+  {
+   "id": "TC-211",
+   "titulo": "prescription: &quot;Omeprazol 20 mg 1 cap cada 24 h a las 12 am&quot;",
+   "aprobada": true
+  },
+  {
+   "id": "TC-212",
+   "titulo": "nothing is invented: what is not written stays empty",
+   "aprobada": true
+  },
+  {
+   "id": "TC-213",
+   "titulo": "property: any text is read without errors and never skips the validation of the form",
+   "aprobada": true
+  },
+  {
+   "id": "TC-214",
+   "titulo": "the name comes from the official catalogue, with the strength next to it",
+   "aprobada": true
+  },
+  {
+   "id": "TC-215",
+   "titulo": "one letter read wrong does not hide the medicine, and two medicines are both named",
+   "aprobada": true
+  },
+  {
+   "id": "TC-216",
+   "titulo": "an unknown text gives no name: the user types it",
+   "aprobada": true
+  },
+  {
+   "id": "TC-217",
+   "titulo": "the strength is the one closest to the name",
+   "aprobada": true
+  },
+  {
+   "id": "TC-218",
+   "titulo": "brightness follows the eye, and transparent pixels are white",
+   "aprobada": true
+  },
+  {
+   "id": "TC-219",
+   "titulo": "a pale picture recovers its full contrast; an empty one is left as it is",
+   "aprobada": true
+  },
+  {
+   "id": "TC-220",
+   "titulo": "the picture is enlarged up to 3 times, and a big photo is reduced to 1800 pixels",
+   "aprobada": true
+  },
+  {
+   "id": "TC-221",
+   "titulo": "resizing interpolates between neighbours and keeps flat areas flat",
+   "aprobada": true
+  },
+  {
+   "id": "TC-222",
+   "titulo": "the prepared picture is gray, opaque and has the new size",
+   "aprobada": true
+  },
+  {
+   "id": "TC-251",
+   "titulo": "what is saved is the dose that was logged, and not another one",
+   "aprobada": true
+  },
+  {
+   "id": "TC-252",
+   "titulo": "to postpone does not change the units at home, with or without a count",
+   "aprobada": true
+  },
+  {
+   "id": "TC-253",
+   "titulo": "the app does not start with a storage warning",
+   "aprobada": true
+  },
+  {
+   "id": "TC-254",
+   "titulo": "the estimate learns: a habit that the starting model does not know changes its weights",
+   "aprobada": true
+  },
+  {
+   "id": "TC-255",
+   "titulo": "doses of the same 4 hours share their history, and the next period does not (boundary at 12:00)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-256",
+   "titulo": "one wrong field is enough to refuse a schedule",
+   "aprobada": true
+  },
+  {
+   "id": "TC-257",
+   "titulo": "editing at the very moment of a dose keeps that dose",
+   "aprobada": true
+  },
+  {
+   "id": "TC-258",
+   "titulo": "a second reminder goes in its place, also when another medicine comes between",
+   "aprobada": true
+  },
+  {
+   "id": "TC-259",
+   "titulo": "the report lists a single dose not taken",
+   "aprobada": true
+  },
+  {
+   "id": "TC-260",
+   "titulo": "a name of 24 letters is kept and one of 25 is not (boundary)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-261",
+   "titulo": "a dose of midnight belongs to the day that starts",
+   "aprobada": true
+  },
+  {
+   "id": "TC-262",
+   "titulo": "a day with one dose taken, one skipped and one missed has three due doses",
+   "aprobada": true
+  },
+  {
+   "id": "TC-263",
+   "titulo": "the streak is cut by the last failure, ignores the future and does not depend on the order",
+   "aprobada": true
+  },
+  {
+   "id": "TC-264",
+   "titulo": "every number written with letters is understood, in both languages",
+   "aprobada": true
+  },
+  {
+   "id": "TC-265",
+   "titulo": "a name of 60 letters is accepted, and one of 61 or without words is not",
+   "aprobada": true
+  },
+  {
+   "id": "TC-266",
+   "titulo": "a backup with one field out of place is refused",
+   "aprobada": true
+  },
+  {
+   "id": "TC-267",
+   "titulo": "a daily medicine is one event of the calendar, in any order, and its long lines are cut at 75 bytes",
+   "aprobada": true
+  },
+  {
+   "id": "TC-268",
+   "titulo": "errors are accepted from 7 letters (one) and from 11 (two), and not before",
+   "aprobada": true
+  },
+  {
+   "id": "TC-269",
+   "titulo": "the date of the label is written as year, month and day",
+   "aprobada": true
+  },
+  {
+   "id": "TC-270",
+   "titulo": "the strength after the name wins unless it is more than 80 letters away",
+   "aprobada": true
+  },
+  {
+   "id": "TC-271",
+   "titulo": "the name says two ingredients at most, and the strength is the one of the first",
+   "aprobada": true
+  },
+  {
+   "id": "TC-272",
+   "titulo": "a picture of two by two is enlarged with the exact mean of its neighbours",
+   "aprobada": true
+  },
+  {
+   "id": "TC-273",
+   "titulo": "a plan that arrives while the device is failing is still delivered",
+   "aprobada": true
+  },
+  {
+   "id": "TC-274",
+   "titulo": "with the app open a reminder is also shown and sounds, and the icon has no counter",
+   "aprobada": true
+  },
+  {
+   "id": "TC-275",
+   "titulo": "one pixel in a hundred does not set the contrast, and two do (boundary)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-353",
+   "titulo": "both storages: doses added and removed later, with and without the stock of the medicine",
+   "aprobada": true
+  },
+  {
+   "id": "TC-354",
+   "titulo": "SQLite: every optional part of a medicine comes back, and nothing appears that was not saved",
+   "aprobada": true
+  },
+  {
+   "id": "TC-355",
+   "titulo": "a treatment without an end receives its next weeks when the app opens and while it stays open",
+   "aprobada": true
+  },
+  {
+   "id": "TC-356",
+   "titulo": "when the data of a backup cannot be saved, the diary that was there stays",
+   "aprobada": true
+  },
+  {
+   "id": "TC-357",
+   "titulo": "own reminders: done once, done today, and a daily one is planned for seven days",
+   "aprobada": true
+  },
+  {
+   "id": "TC-358",
+   "titulo": "the reminder of an appointment says if it is today or tomorrow",
+   "aprobada": true
+  },
+  {
+   "id": "TC-359",
+   "titulo": "the pillbox: from one hour ago until the end of the last day, with the units of each compartment",
+   "aprobada": true
+  },
+  {
+   "id": "TC-360",
+   "titulo": "the last day of a treatment and the days that are missing, in words",
+   "aprobada": true
+  },
+  {
+   "id": "TC-361",
+   "titulo": "a backup keeps each optional part of a medicine and refuses a wrong one",
+   "aprobada": true
+  },
+  {
+   "id": "TC-362",
+   "titulo": "the emergency card: only the list of medicines is cut, at the exact size of the code",
+   "aprobada": true
+  },
+  {
+   "id": "TC-363",
+   "titulo": "the link of the family: its limits and the exact minute",
+   "aprobada": true
+  },
+  {
+   "id": "TC-364",
+   "titulo": "the chart of the page for the doctor has one bar for each day, at its place and with its height",
+   "aprobada": true
+  },
+  {
+   "id": "TC-365",
+   "titulo": "the likeness of two pills, against a value calculated apart",
+   "aprobada": true
+  },
+  {
+   "id": "TC-366",
+   "titulo": "the photos of a medicine go by strength, also when it was written in grams",
+   "aprobada": true
+  },
+  {
+   "id": "TC-367",
+   "titulo": "names with errors: how many letters can change, and the closest name wins",
+   "aprobada": true
+  },
+  {
+   "id": "TC-368",
+   "titulo": "the text of an outside label is cut before it reaches the screen",
+   "aprobada": true
+  },
+  {
+   "id": "TC-46",
+   "titulo": "a valid form becomes a Medication with clean values",
+   "aprobada": true
+  },
+  {
+   "id": "TC-47",
+   "titulo": "a decimal comma is accepted (0,5 ml)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-48",
+   "titulo": "an empty number field is reported as an error",
+   "aprobada": true
+  },
+  {
+   "id": "TC-49",
+   "titulo": "a short time like 8:5 is normalized to 08:05 and shown back the same way",
+   "aprobada": true
+  },
+  {
+   "id": "TC-50",
+   "titulo": "an invalid form returns the errors and no medication",
+   "aprobada": true
+  },
+  {
+   "id": "TC-88",
+   "titulo": "both languages have the same texts and none is empty",
+   "aprobada": true
+  },
+  {
+   "id": "TC-89",
+   "titulo": "no text is left untranslated, except values that are equal in both languages",
+   "aprobada": true
+  },
+  {
+   "id": "TC-90",
+   "titulo": "validation messages come in the chosen language",
+   "aprobada": true
+  },
+  {
+   "id": "TC-91",
+   "titulo": "the doctor report is written in Spanish with the same figures",
+   "aprobada": true
+  },
+  {
+   "id": "TC-92",
+   "titulo": "reminders and the undo message use the chosen language",
+   "aprobada": true
+  },
+  {
+   "id": "TC-93",
+   "titulo": "common units change language in both directions; other units stay as typed",
+   "aprobada": true
+  },
+  {
+   "id": "TC-111",
+   "titulo": "an amount has its unit in singular or plural",
+   "aprobada": true
+  },
+  {
+   "id": "TC-94",
+   "titulo": "sample medicines change language; names typed by the user never change",
+   "aprobada": true
+  },
+  {
+   "id": "TC-223",
+   "titulo": "the catalogue is the one that was generated: its content matches its hash",
+   "aprobada": true
+  },
+  {
+   "id": "TC-224",
+   "titulo": "every record of the catalogue is complete and refers to known ingredients",
+   "aprobada": true
+  },
+  {
+   "id": "TC-225",
+   "titulo": "a medicine is found by its name in English or Spanish, with or without accents",
+   "aprobada": true
+  },
+  {
+   "id": "TC-226",
+   "titulo": "typing errors are accepted only in long names: similar short names are other medicines",
+   "aprobada": true
+  },
+  {
+   "id": "TC-227",
+   "titulo": "prednisolone, which is not in the catalogue, is never taken for prednisone",
+   "aprobada": true
+  },
+  {
+   "id": "TC-228",
+   "titulo": "every ingredient of the catalogue is found by its own name, alone",
+   "aprobada": true
+  },
+  {
+   "id": "TC-229",
+   "titulo": "distance between words",
+   "aprobada": true
+  },
+  {
+   "id": "TC-230",
+   "titulo": "the same medicine twice comes first, and the same group last",
+   "aprobada": true
+  },
+  {
+   "id": "TC-231",
+   "titulo": "the quoted sentence is the shortest of both labels and does not depend on the order",
+   "aprobada": true
+  },
+  {
+   "id": "TC-232",
+   "titulo": "creams, eye drops and similar forms do not make two medicines equal in group",
+   "aprobada": true
+  },
+  {
+   "id": "TC-233",
+   "titulo": "a medicine outside the catalogue is reported as not checked, never as safe",
+   "aprobada": true
+  },
+  {
+   "id": "TC-234",
+   "titulo": "the calendar has one alarm per future dose, grouped by time of the day",
+   "aprobada": true
+  },
+  {
+   "id": "TC-235",
+   "titulo": "logged and past doses are not in the calendar",
+   "aprobada": true
+  },
+  {
+   "id": "TC-236",
+   "titulo": "property: any name gives a valid file, with lines of at most 75 bytes and no injected content",
+   "aprobada": true
+  },
+  {
+   "id": "TC-237",
+   "titulo": "the clinical file follows the official HL7 FHIR R4 schema",
+   "aprobada": true
+  },
+  {
+   "id": "TC-238",
+   "titulo": "the clinical file says what was taken, skipped and missed, with the official code of the medicine",
+   "aprobada": true
+  },
+  {
+   "id": "TC-239",
+   "titulo": "a medicine without doses or outside the catalogue is still a valid record, and nobody is identified",
+   "aprobada": true
+  },
+  {
+   "id": "TC-240",
+   "titulo": "a backup returns exactly the same data",
+   "aprobada": true
+  },
+  {
+   "id": "TC-241",
+   "titulo": "a damaged or foreign file is refused as a whole",
+   "aprobada": true
+  },
+  {
+   "id": "TC-242",
+   "titulo": "property: no text can make the restore fail with an error",
+   "aprobada": true
+  },
+  {
+   "id": "TC-289",
+   "titulo": "a measurement outside what a home device can show is a typing mistake (boundaries)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-290",
+   "titulo": "each level starts exactly at its published limit",
+   "aprobada": true
+  },
+  {
+   "id": "TC-291",
+   "titulo": "the diary is saved, comes back when the app opens again, and an impossible value is refused",
+   "aprobada": true
+  },
+  {
+   "id": "TC-292",
+   "titulo": "with a full storage nothing of the diary changes on screen and the person is told",
+   "aprobada": true
+  },
+  {
+   "id": "TC-293",
+   "titulo": "a daily reminder starts again the next day; one of a single day ends when it is done",
+   "aprobada": true
+  },
+  {
+   "id": "TC-294",
+   "titulo": "an appointment is reminded the day before and two hours before; one that passed is not",
+   "aprobada": true
+  },
+  {
+   "id": "TC-295",
+   "titulo": "property: any saved text opens as a valid diary, and a valid diary does not change",
+   "aprobada": true
+  },
+  {
+   "id": "TC-296",
+   "titulo": "the pressure is compared only with five days in each group, and it uses the average of each day",
+   "aprobada": true
+  },
+  {
+   "id": "TC-297",
+   "titulo": "the link of the family carries the day exactly, after the # that is never sent to a server",
+   "aprobada": true
+  },
+  {
+   "id": "TC-298",
+   "titulo": "a damaged or invented link opens the app as always",
+   "aprobada": true
+  },
+  {
+   "id": "TC-299",
+   "titulo": "the text of the emergency card has only what was written, and fits in a code that a camera can read",
+   "aprobada": true
+  },
+  {
+   "id": "TC-300",
+   "titulo": "the page for the doctor has the same figures, and a name can never become part of the page",
+   "aprobada": true
+  },
+  {
+   "id": "TC-377",
+   "titulo": "the menu of Windows calls only commands that exist, and both files keep the form that Windows needs (DEF-54)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-51",
+   "titulo": "a name of exactly 60 characters is valid (upper boundary)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-52",
+   "titulo": "a name of 61 characters is rejected",
+   "aprobada": true
+  },
+  {
+   "id": "TC-53",
+   "titulo": "a dose of exactly 1000 is valid (upper boundary)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-54",
+   "titulo": "a dose over 1000 is rejected",
+   "aprobada": true
+  },
+  {
+   "id": "TC-55",
+   "titulo": "a unit longer than 20 characters is rejected",
+   "aprobada": true
+  },
+  {
+   "id": "TC-56",
+   "titulo": "spaces around the name do not count for its length",
+   "aprobada": true
+  },
+  {
+   "id": "TC-01",
+   "titulo": "valid medication has no errors",
+   "aprobada": true
+  },
+  {
+   "id": "TC-02",
+   "titulo": "empty name is rejected",
+   "aprobada": true
+  },
+  {
+   "id": "TC-03",
+   "titulo": "wrong time format is rejected",
+   "aprobada": true
+  },
+  {
+   "id": "TC-04",
+   "titulo": "frequency boundaries",
+   "aprobada": true
+  },
+  {
+   "id": "TC-05",
+   "titulo": "dose amount and duration limits",
+   "aprobada": true
+  },
+  {
+   "id": "TC-11",
+   "titulo": "a one-character name is rejected",
+   "aprobada": true
+  },
+  {
+   "id": "TC-12",
+   "titulo": "a two-character name is accepted",
+   "aprobada": true
+  },
+  {
+   "id": "TC-13",
+   "titulo": "midnight 00:00 is a valid time",
+   "aprobada": true
+  },
+  {
+   "id": "TC-14",
+   "titulo": "23:59 is a valid time",
+   "aprobada": true
+  },
+  {
+   "id": "TC-15",
+   "titulo": "24:00 is rejected",
+   "aprobada": true
+  },
+  {
+   "id": "TC-16",
+   "titulo": "a one-digit hour like 8:00 is rejected by the model",
+   "aprobada": true
+  },
+  {
+   "id": "TC-17",
+   "titulo": "minute 60 is rejected",
+   "aprobada": true
+  },
+  {
+   "id": "TC-18",
+   "titulo": "duration boundaries 1 and 365 days are accepted",
+   "aprobada": true
+  },
+  {
+   "id": "TC-19",
+   "titulo": "a decimal frequency like 1.5 hours is rejected",
+   "aprobada": true
+  },
+  {
+   "id": "TC-20",
+   "titulo": "every wrong field is reported at the same time",
+   "aprobada": true
+  },
+  {
+   "id": "TC-101",
+   "titulo": "a dose due at this very moment is not scheduled again",
+   "aprobada": true
+  },
+  {
+   "id": "TC-102",
+   "titulo": "reminders are in time order even when the doses are not",
+   "aprobada": true
+  },
+  {
+   "id": "TC-103",
+   "titulo": "the next dose is the earliest one even when the doses are not in order",
+   "aprobada": true
+  },
+  {
+   "id": "TC-104",
+   "titulo": "the report includes a dose taken exactly at each end of the period",
+   "aprobada": true
+  },
+  {
+   "id": "TC-105",
+   "titulo": "the report leaves out a dose 1 ms before the period and 1 ms after now",
+   "aprobada": true
+  },
+  {
+   "id": "TC-106",
+   "titulo": "a medicine with exactly one due dose appears in the report",
+   "aprobada": true
+  },
+  {
+   "id": "TC-107",
+   "titulo": "the doses not taken are listed from the oldest to the newest",
+   "aprobada": true
+  },
+  {
+   "id": "TC-108",
+   "titulo": "the grace time ends exactly 60 minutes after the dose",
+   "aprobada": true
+  },
+  {
+   "id": "TC-109",
+   "titulo": "the first dose of the list can also be logged by its id",
+   "aprobada": true
+  },
+  {
+   "id": "TC-158",
+   "titulo": "quick changes never leave duplicated or old reminders: the last plan wins (DEF-15)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-159",
+   "titulo": "a change that arrives in the middle of a plan stops it and starts the new one",
+   "aprobada": true
+  },
+  {
+   "id": "TC-160",
+   "titulo": "two plans one after the other are both delivered",
+   "aprobada": true
+  },
+  {
+   "id": "TC-161",
+   "titulo": "a device that refuses a reminder is reported, and the next plan is tried again",
+   "aprobada": true
+  },
+  {
+   "id": "TC-162",
+   "titulo": "an error while asking for permission means that reminders are not available",
+   "aprobada": true
+  },
+  {
+   "id": "TC-163",
+   "titulo": "Android: exact reminders need the alarm permission, and without it the app says so (DEF-17)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-164",
+   "titulo": "iOS: there is no channel and no alarm permission",
+   "aprobada": true
+  },
+  {
+   "id": "TC-165",
+   "titulo": "each reminder reaches the phone with its time, its texts and the delivery of an alarm clock (DEF-17)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-166",
+   "titulo": "browser: the permission is asked only when the user wants, and once",
+   "aprobada": true
+  },
+  {
+   "id": "TC-167",
+   "titulo": "browser: a reminder of the next 24 hours is shown at its time; later ones wait for the next plan",
+   "aprobada": true
+  },
+  {
+   "id": "TC-168",
+   "titulo": "browser: a new plan removes the timers of the old one, and without permission nothing is shown",
+   "aprobada": true
+  },
+  {
+   "id": "TC-336",
+   "titulo": "Today says it when the reminders will not ring or can ring late",
+   "aprobada": true
+  },
+  {
+   "id": "TC-337",
+   "titulo": "the Android package has a white icon for the reminders and asks for what they need",
+   "aprobada": true
+  },
+  {
+   "id": "TC-243",
+   "titulo": "colour boundaries: none, first and last are valid; below, above and fractions are not",
+   "aprobada": true
+  },
+  {
+   "id": "TC-244",
+   "titulo": "a new medicine gets the first free colour; with all taken, the least used one",
+   "aprobada": true
+  },
+  {
+   "id": "TC-245",
+   "titulo": "the colour goes through the form and the backup, and stays absent when it was never chosen",
+   "aprobada": true
+  },
+  {
+   "id": "TC-246",
+   "titulo": "parts of the day change at 5:00, 12:00 and 19:00",
+   "aprobada": true
+  },
+  {
+   "id": "TC-247",
+   "titulo": "the plant grows exactly at its days and never goes past the last drawing",
+   "aprobada": true
+  },
+  {
+   "id": "TC-248",
+   "titulo": "the drawing follows the unit in both languages; an unknown unit is a tablet",
+   "aprobada": true
+  },
+  {
+   "id": "TC-249",
+   "titulo": "each medicine colour is different, in both modes, and a wrong number never breaks the screen",
+   "aprobada": true
+  },
+  {
+   "id": "TC-250",
+   "titulo": "name and sounds are optional: sounds on, no name, and a long or damaged name never breaks the greeting",
+   "aprobada": true
+  },
+  {
+   "id": "TC-369",
+   "titulo": "the measurement of fourteen photos is exactly the one that the experiment evaluated",
+   "aprobada": true
+  },
+  {
+   "id": "TC-370",
+   "titulo": "what is measured is what was drawn: sides, outline, colours and place",
+   "aprobada": true
+  },
+  {
+   "id": "TC-371",
+   "titulo": "colours against values calculated apart with the formulas of the standard",
+   "aprobada": true
+  },
+  {
+   "id": "TC-372",
+   "titulo": "a large photo is made small with the average of each block, and no pixel is left out",
+   "aprobada": true
+  },
+  {
+   "id": "TC-373",
+   "titulo": "official photos: every object apart, with its holes filled and without the dust",
+   "aprobada": true
+  },
+  {
+   "id": "TC-374",
+   "titulo": "touching the edge, half turn and diagonal: the small geometry",
+   "aprobada": true
+  },
+  {
+   "id": "TC-375",
+   "titulo": "a shadow is the table with less light; a darker object of another colour is not",
+   "aprobada": true
+  },
+  {
+   "id": "TC-376",
+   "titulo": "two objects at opposite edges are two, even if their pixels are consecutive in memory",
+   "aprobada": true
+  },
+  {
+   "id": "TC-315",
+   "titulo": "colour is measured as a person sees it: known values of CIELAB",
+   "aprobada": true
+  },
+  {
+   "id": "TC-316",
+   "titulo": "one pill is found and its shape does not depend on how it was turned",
+   "aprobada": true
+  },
+  {
+   "id": "TC-317",
+   "titulo": "a capsule of two colours keeps both, the lighter one first",
+   "aprobada": true
+  },
+  {
+   "id": "TC-318",
+   "titulo": "a photo that cannot be measured says why, and never guesses",
+   "aprobada": true
+  },
+  {
+   "id": "TC-319",
+   "titulo": "the photo that is kept is a square inside the picture, around the pill",
+   "aprobada": true
+  },
+  {
+   "id": "TC-320",
+   "titulo": "data contract of the official list: complete, unique and inside its ranges",
+   "aprobada": true
+  },
+  {
+   "id": "TC-321",
+   "titulo": "every official pill is the most alike to itself",
+   "aprobada": true
+  },
+  {
+   "id": "TC-322",
+   "titulo": "the code of a pill is accepted as people type it",
+   "aprobada": true
+  },
+  {
+   "id": "TC-323",
+   "titulo": "photos offered for a medicine: its ingredient, its strength first, and none for a combination",
+   "aprobada": true
+  },
+  {
+   "id": "TC-324",
+   "titulo": "an answer with another form is left out: no address of another site reaches the screen",
+   "aprobada": true
+  },
+  {
+   "id": "TC-325",
+   "titulo": "the app sends only the name of the medicine, in the body and never in the address",
+   "aprobada": true
+  },
+  {
+   "id": "TC-326",
+   "titulo": "the server asks the official sources and returns only pictures with a safe name",
+   "aprobada": true
+  },
+  {
+   "id": "TC-327",
+   "titulo": "the server is not a door to other addresses, and a source that fails is said clearly",
+   "aprobada": true
+  },
+  {
+   "id": "TC-276",
+   "titulo": "fixed hours: every chosen hour of every day, and the hour that already passed today is left out",
+   "aprobada": true
+  },
+  {
+   "id": "TC-277",
+   "titulo": "days of the week: only the chosen ones have doses",
+   "aprobada": true
+  },
+  {
+   "id": "TC-278",
+   "titulo": "property: a schedule of fixed hours has only the chosen hours and days, in order",
+   "aprobada": true
+  },
+  {
+   "id": "TC-279",
+   "titulo": "the optional parts of a medicine have limits",
+   "aprobada": true
+  },
+  {
+   "id": "TC-280",
+   "titulo": "as needed: the wait between two doses and the limit of a day (boundaries)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-281",
+   "titulo": "property: following the app, nobody passes the limit of any 24 hours nor breaks the wait",
+   "aprobada": true
+  },
+  {
+   "id": "TC-282",
+   "titulo": "a dose taken when needed does not change the adherence, moves the stock, and disappears when undone",
+   "aprobada": true
+  },
+  {
+   "id": "TC-283",
+   "titulo": "without an end: new doses appear when half of the planned days are gone, with no gap and no repeated dose",
+   "aprobada": true
+  },
+  {
+   "id": "TC-284",
+   "titulo": "the form keeps every part of a schedule when a medicine is edited",
+   "aprobada": true
+  },
+  {
+   "id": "TC-285",
+   "titulo": "only a change of the hours or of the days rebuilds the schedule",
+   "aprobada": true
+  },
+  {
+   "id": "TC-286",
+   "titulo": "the plan is written with the words and the clock that people use",
+   "aprobada": true
+  },
+  {
+   "id": "TC-287",
+   "titulo": "weekly box: the right units in each compartment, what is missing, and no liquids",
+   "aprobada": true
+  },
+  {
+   "id": "TC-288",
+   "titulo": "days of stock follow the real plan, and a medicine taken when needed has no forecast",
+   "aprobada": true
+  },
+  {
+   "id": "TC-338",
+   "titulo": "the plan is written as people say it, also every hour",
+   "aprobada": true
+  },
+  {
+   "id": "TC-95",
+   "titulo": "first use: language of the device, day mode, introduction not seen",
+   "aprobada": true
+  },
+  {
+   "id": "TC-96",
+   "titulo": "saved preferences are read back and win over the device language",
+   "aprobada": true
+  },
+  {
+   "id": "TC-97",
+   "titulo": "damaged or unknown preferences fall back to the default values",
+   "aprobada": true
+  },
+  {
+   "id": "TC-98",
+   "titulo": "every text and outline of the light mode has enough contrast (WCAG 2.2 AA)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-99",
+   "titulo": "every text and outline of the dark mode has enough contrast (WCAG 2.2 AA)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-83",
+   "titulo": "only future pending doses get a reminder, earliest first",
+   "aprobada": true
+  },
+  {
+   "id": "TC-84",
+   "titulo": "each reminder is planned for the exact dose time, with name and amount (RNF-02)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-85",
+   "titulo": "a postponed dose is reminded at its new time",
+   "aprobada": true
+  },
+  {
+   "id": "TC-86",
+   "titulo": "doses of a removed medicine get no reminder",
+   "aprobada": true
+  },
+  {
+   "id": "TC-116",
+   "titulo": "medicines of the same minute share one reminder",
+   "aprobada": true
+  },
+  {
+   "id": "TC-117",
+   "titulo": "a dose with a high risk gets a second reminder 20 minutes later, and only that dose",
+   "aprobada": true
+  },
+  {
+   "id": "TC-118",
+   "titulo": "a plan longer than the limit ends with a reminder to open the app, 1 minute after the last dose (DEF-14)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-119",
+   "titulo": "a plan of exactly the limit is complete and needs no renewal (boundary)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-120",
+   "titulo": "the plan never reaches the limit of 64 notifications of iOS, which would drop the rest in silence",
+   "aprobada": true
+  },
+  {
+   "id": "TC-121",
+   "titulo": "every reminder has its own id, so scheduling it again replaces it",
+   "aprobada": true
+  },
+  {
+   "id": "TC-73",
+   "titulo": "the report shows the period and the overall adherence",
+   "aprobada": true
+  },
+  {
+   "id": "TC-74",
+   "titulo": "the report lists each medicine with taken and due doses",
+   "aprobada": true
+  },
+  {
+   "id": "TC-75",
+   "titulo": "the report lists each dose not taken with date, time and reason",
+   "aprobada": true
+  },
+  {
+   "id": "TC-76",
+   "titulo": "with every dose taken the report says so",
+   "aprobada": true
+  },
+  {
+   "id": "TC-77",
+   "titulo": "future doses and doses older than 7 days are left out",
+   "aprobada": true
+  },
+  {
+   "id": "TC-78",
+   "titulo": "the report carries the health disclaimer",
+   "aprobada": true
+  },
+  {
+   "id": "TC-113",
+   "titulo": "the report marks sample data, so it is never read as a real patient (DEF-13)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-114",
+   "titulo": "the report says how many doses were logged from memory (DEF-12)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-115",
+   "titulo": "without due doses the report says so instead of 0 % (DEF-10)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-82",
+   "titulo": "a dose whose medicine was removed is reported as unknown medicine",
+   "aprobada": true
+  },
+  {
+   "id": "TC-186",
+   "titulo": "one step of learning equals the closed form with one weight",
+   "aprobada": true
+  },
+  {
+   "id": "TC-187",
+   "titulo": "the covariance equals the inverse of the updated precision (independent 2x2 computation)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-188",
+   "titulo": "uncertainty pulls the estimate towards 50 %",
+   "aprobada": true
+  },
+  {
+   "id": "TC-189",
+   "titulo": "property: every estimate is a probability and the belief stays valid with any history",
+   "aprobada": true
+  },
+  {
+   "id": "TC-190",
+   "titulo": "each input of the model has the value of its definition",
+   "aprobada": true
+  },
+  {
+   "id": "TC-191",
+   "titulo": "only the last 10 doses, and the last 8 of the same period, count as recent",
+   "aprobada": true
+  },
+  {
+   "id": "TC-192",
+   "titulo": "many doses in one day count at most as 12",
+   "aprobada": true
+  },
+  {
+   "id": "TC-193",
+   "titulo": "the estimate of a dose uses only what happened before it",
+   "aprobada": true
+  },
+  {
+   "id": "TC-194",
+   "titulo": "no estimate is shown with less than 14 due doses (boundary)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-195",
+   "titulo": "the estimate finds the forgotten time of the day and explains why",
+   "aprobada": true
+  },
+  {
+   "id": "TC-196",
+   "titulo": "only pending doses from 1 hour ago to 7 days ahead are assessed (boundaries)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-197",
+   "titulo": "the score of past estimates is their mean squared error",
+   "aprobada": true
+  },
+  {
+   "id": "TC-198",
+   "titulo": "the reasons are the inputs that raise the risk, strongest first",
+   "aprobada": true
+  },
+  {
+   "id": "TC-199",
+   "titulo": "undoing a dose undoes what it taught, and the same history gives the same estimate",
+   "aprobada": true
+  },
+  {
+   "id": "TC-200",
+   "titulo": "the estimate follows a patient whose habits change",
+   "aprobada": true
+  },
+  {
+   "id": "TC-79",
+   "titulo": "sample data has 4 valid medicines with taken, skipped and missed history",
+   "aprobada": true
+  },
+  {
+   "id": "TC-80",
+   "titulo": "sample medicines are recognised, and own medicines are not",
+   "aprobada": true
+  },
+  {
+   "id": "TC-112",
+   "titulo": "the sample shows every function: risk estimate, stock and a label that mentions another medicine",
+   "aprobada": true
+  },
+  {
+   "id": "TC-122",
+   "titulo": "registering at 22:34 with the default 08:00 creates no missed dose (DEF-10)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-123",
+   "titulo": "the dose of this moment is still offered up to 60 minutes late (boundary)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-124",
+   "titulo": "property: a new treatment never starts with a missed dose, and keeps its rhythm and its length",
+   "aprobada": true
+  },
+  {
+   "id": "TC-125",
+   "titulo": "the dose of 08:00 stays at 08:00 after the clock changes to winter time",
+   "aprobada": true
+  },
+  {
+   "id": "TC-126",
+   "titulo": "a log is early, on time, late or closed, with exact limits (DEF-11, DEF-12)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-127",
+   "titulo": "a log keeps its moment, and undo removes it",
+   "aprobada": true
+  },
+  {
+   "id": "TC-128",
+   "titulo": "editing the times keeps the history and replaces only the future doses (RF-16)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-129",
+   "titulo": "a dose taken in advance is not asked again after editing",
+   "aprobada": true
+  },
+  {
+   "id": "TC-130",
+   "titulo": "editing a treatment without doses starts it now, and its length is respected",
+   "aprobada": true
+  },
+  {
+   "id": "TC-131",
+   "titulo": "an edited treatment that already ended gets no new dose",
+   "aprobada": true
+  },
+  {
+   "id": "TC-132",
+   "titulo": "the form opens with the saved values and saves them back unchanged",
+   "aprobada": true
+  },
+  {
+   "id": "TC-133",
+   "titulo": "daily adherence covers the last days, oldest first, and a day without doses has no rate (RF-15)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-134",
+   "titulo": "the streak counts complete days, skips days without doses and stops at the first failure",
+   "aprobada": true
+  },
+  {
+   "id": "TC-135",
+   "titulo": "the streak reaches the first day even when it started late at night",
+   "aprobada": true
+  },
+  {
+   "id": "TC-136",
+   "titulo": "days covered by the units at home (RF-17)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-137",
+   "titulo": "taking a dose uses units and never goes below zero",
+   "aprobada": true
+  },
+  {
+   "id": "TC-138",
+   "titulo": "units at home accept 0 to 10000 (boundaries)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-06",
+   "titulo": "every 8 hours for 7 days creates 21 reminders",
+   "aprobada": true
+  },
+  {
+   "id": "TC-07",
+   "titulo": "first reminder uses the registered time",
+   "aprobada": true
+  },
+  {
+   "id": "TC-08",
+   "titulo": "invalid medication does not create a schedule",
+   "aprobada": true
+  },
+  {
+   "id": "TC-09",
+   "titulo": "a logged dose cannot be logged again",
+   "aprobada": true
+  },
+  {
+   "id": "TC-10",
+   "titulo": "a dose that is not due yet does not count, and without due doses there is no adherence (DEF-10)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-21",
+   "titulo": "every 24 hours for 1 day creates 1 reminder",
+   "aprobada": true
+  },
+  {
+   "id": "TC-22",
+   "titulo": "every hour for 1 day creates 24 reminders",
+   "aprobada": true
+  },
+  {
+   "id": "TC-23",
+   "titulo": "every 12 hours for 365 days creates 730 reminders",
+   "aprobada": true
+  },
+  {
+   "id": "TC-24",
+   "titulo": "every 5 hours for 1 day creates 5 reminders (0, 5, 10, 15, 20 h)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-25",
+   "titulo": "every reminder has a unique id",
+   "aprobada": true
+  },
+  {
+   "id": "TC-26",
+   "titulo": "every new reminder starts as pending",
+   "aprobada": true
+  },
+  {
+   "id": "TC-27",
+   "titulo": "reminders are spaced by the same interval",
+   "aprobada": true
+  },
+  {
+   "id": "TC-28",
+   "titulo": "a medicine registered in the afternoon starts with the next dose, not with a missed one (DEF-10)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-29",
+   "titulo": "a schedule that starts at 22:00 continues the next day at 06:00",
+   "aprobada": true
+  },
+  {
+   "id": "TC-30",
+   "titulo": "logging a dose returns a new object and keeps the original",
+   "aprobada": true
+  },
+  {
+   "id": "TC-31",
+   "titulo": "adherence is 100% when every logged dose was taken",
+   "aprobada": true
+  },
+  {
+   "id": "TC-32",
+   "titulo": "adherence is 0% when every logged dose was skipped",
+   "aprobada": true
+  },
+  {
+   "id": "TC-33",
+   "titulo": "adherence is rounded to a whole number (1 of 3 = 33%)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-110",
+   "titulo": "data saved by the first version is kept after every database upgrade",
+   "aprobada": true
+  },
+  {
+   "id": "TC-169",
+   "titulo": "a registered medicine is on screen, saved and reminded",
+   "aprobada": true
+  },
+  {
+   "id": "TC-170",
+   "titulo": "starting the app plans the reminders without asking for permission; the button asks",
+   "aprobada": true
+  },
+  {
+   "id": "TC-171",
+   "titulo": "logging a dose uses one unit, and undo returns it",
+   "aprobada": true
+  },
+  {
+   "id": "TC-172",
+   "titulo": "a skipped dose keeps the units at home, also after undo",
+   "aprobada": true
+  },
+  {
+   "id": "TC-173",
+   "titulo": "five quick taps log one dose, not five (DEF-11)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-174",
+   "titulo": "a forgotten log can be corrected for 48 hours, and not later (DEF-12)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-175",
+   "titulo": "a dose is postponed 3 times at most, and its reminder moves",
+   "aprobada": true
+  },
+  {
+   "id": "TC-176",
+   "titulo": "sample and own medicines never coexist (DEF-13)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-177",
+   "titulo": "when the storage fails, the screen keeps the saved data and says so (DEF-16)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-178",
+   "titulo": "changing only the name or the stock keeps every dose; changing the times plans again (RF-16)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-179",
+   "titulo": "removing a medicine removes its doses and its reminders",
+   "aprobada": true
+  },
+  {
+   "id": "TC-180",
+   "titulo": "a backup is restored complete; another file changes nothing (RF-20)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-181",
+   "titulo": "preferences are kept, and a new language renews the texts of the reminders",
+   "aprobada": true
+  },
+  {
+   "id": "TC-182",
+   "titulo": "the second reminder of the doses at risk can be turned off (RF-13)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-183",
+   "titulo": "the clock moves the screen, and the plan is renewed each hour",
+   "aprobada": true
+  },
+  {
+   "id": "TC-184",
+   "titulo": "the undo banner goes away, and only tells the screen when there was one",
+   "aprobada": true
+  },
+  {
+   "id": "TC-185",
+   "titulo": "when the device refuses the reminders, the user is told",
+   "aprobada": true
+  },
+  {
+   "id": "TC-139",
+   "titulo": "SQLite: a medicine and its doses are read back identical",
+   "aprobada": true
+  },
+  {
+   "id": "TC-140",
+   "titulo": "SQLite: logging and undoing a dose is saved, together with the stock",
+   "aprobada": true
+  },
+  {
+   "id": "TC-141",
+   "titulo": "SQLite: an edited medicine is saved, and its doses only when they are given",
+   "aprobada": true
+  },
+  {
+   "id": "TC-142",
+   "titulo": "SQLite: removing a medicine removes its doses and nothing else",
+   "aprobada": true
+  },
+  {
+   "id": "TC-143",
+   "titulo": "SQLite: a backup replaces everything",
+   "aprobada": true
+  },
+  {
+   "id": "TC-144",
+   "titulo": "SQLite: preferences are saved and replaced",
+   "aprobada": true
+  },
+  {
+   "id": "TC-145",
+   "titulo": "browser: a medicine and its doses are read back identical",
+   "aprobada": true
+  },
+  {
+   "id": "TC-146",
+   "titulo": "browser: logging and undoing a dose is saved, together with the stock",
+   "aprobada": true
+  },
+  {
+   "id": "TC-147",
+   "titulo": "browser: an edited medicine is saved, and its doses only when they are given",
+   "aprobada": true
+  },
+  {
+   "id": "TC-148",
+   "titulo": "browser: removing a medicine removes its doses and nothing else",
+   "aprobada": true
+  },
+  {
+   "id": "TC-149",
+   "titulo": "browser: a backup replaces everything",
+   "aprobada": true
+  },
+  {
+   "id": "TC-150",
+   "titulo": "browser: preferences are saved and replaced",
+   "aprobada": true
+  },
+  {
+   "id": "TC-151",
+   "titulo": "a write that fails in the middle changes nothing (atomic)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-152",
+   "titulo": "a database of v1.1.0 is upgraded without losing doses, only once",
+   "aprobada": true
+  },
+  {
+   "id": "TC-153",
+   "titulo": "medicines are read by name and doses by time",
+   "aprobada": true
+  },
+  {
+   "id": "TC-154",
+   "titulo": "a full or missing browser storage raises an error: a dose is never lost in silence (DEF-16)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-155",
+   "titulo": "damaged data or a blocked storage does not stop the app from opening",
+   "aprobada": true
+  },
+  {
+   "id": "TC-156",
+   "titulo": "data saved by v1.1.0 in the browser is still read",
+   "aprobada": true
+  },
+  {
+   "id": "TC-157",
+   "titulo": "the browser storage is used only when the browser allows it",
+   "aprobada": true
+  },
+  {
+   "id": "TC-34",
+   "titulo": "a dose before its time is pending",
+   "aprobada": true
+  },
+  {
+   "id": "TC-35",
+   "titulo": "a dose 30 minutes late is still pending",
+   "aprobada": true
+  },
+  {
+   "id": "TC-36",
+   "titulo": "a dose 61 minutes late is missed",
+   "aprobada": true
+  },
+  {
+   "id": "TC-37",
+   "titulo": "exactly 60 minutes late is the last pending moment (boundary)",
+   "aprobada": true
+  },
+  {
+   "id": "TC-38",
+   "titulo": "a taken dose stays taken after the grace time",
+   "aprobada": true
+  },
+  {
+   "id": "TC-39",
+   "titulo": "a custom grace of 0 minutes marks the dose missed 1 minute later",
+   "aprobada": true
+  },
+  {
+   "id": "TC-40",
+   "titulo": "next dose is the earliest one the user can still take",
+   "aprobada": true
+  },
+  {
+   "id": "TC-41",
+   "titulo": "there is no next dose when every dose is logged",
+   "aprobada": true
+  },
+  {
+   "id": "TC-42",
+   "titulo": "doses of one day are filtered and sorted by time",
+   "aprobada": true
+  },
+  {
+   "id": "TC-43",
+   "titulo": "summary counts taken, skipped, missed and pending doses",
+   "aprobada": true
+  },
+  {
+   "id": "TC-44",
+   "titulo": "logging by id changes only that dose and returns a new list",
+   "aprobada": true
+  },
+  {
+   "id": "TC-45",
+   "titulo": "logging an unknown id is rejected",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-58",
+   "titulo": "one sentence registers a medicine in 3 taps, and only after the yes",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-59",
+   "titulo": "the voice is recognised on the device and, of several versions, the one that makes sense is used",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-60",
+   "titulo": "the service of the browser is used only after accepting it; typing is always possible",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-61",
+   "titulo": "a failure of the voice is explained and nothing is lost: not-allowed",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-62",
+   "titulo": "a failure of the voice is explained and nothing is lost: no-speech",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-63",
+   "titulo": "a failure of the voice is explained and nothing is lost: network",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-64",
+   "titulo": "Medi opens also where the engine of the browser is broken (DEF-33)",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-65",
+   "titulo": "an emergency is answered with the numbers to call, never with a form",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-66",
+   "titulo": "a sentence that is not understood changes nothing and offers what it could be",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-67",
+   "titulo": "what another person took is not logged as a dose of the user (DEF-31)",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-68",
+   "titulo": "a missing datum is asked, and \"no\" saves nothing",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-69",
+   "titulo": "the same in Spanish",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-70",
+   "titulo": "a medicine of some days of the week appears only on those days",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-71",
+   "titulo": "a medicine of when it is needed respects the hours between doses and the limit of the day",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-72",
+   "titulo": "a measurement is compared with published limits and an impossible one is refused",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-73",
+   "titulo": "an appointment keeps its questions, and both go to the report for the doctor",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-74",
+   "titulo": "an own reminder appears in Today until it is done",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-75",
+   "titulo": "how the person feels is saved with its symptoms",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-76",
+   "titulo": "the emergency card is read by any camera, without internet and without the app",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-77",
+   "titulo": "the family opens the link and sees the day; no server receives it",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-78",
+   "titulo": "a damaged link opens the app, without errors",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-79",
+   "titulo": "the pillbox counts the week and is filled one compartment at a time",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-80",
+   "titulo": "the official photo chosen for a medicine is the one seen at the time of the dose",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-81",
+   "titulo": "the code of a loose pill finds it in the official list, with the warning",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-82",
+   "titulo": "the photo of a pill is measured on the device and compared with the medicines of the person",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-83",
+   "titulo": "the box and its current label are asked only on a tap, and only the name is sent",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-84",
+   "titulo": "a second medicine gets another colour, to tell them apart",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-33",
+   "titulo": "everything is still there after the app is closed and opened again (RF-07)",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-01",
+   "titulo": "a first-time user registers a medicine answering one question per screen, with the usual plan ready",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-02",
+   "titulo": "a question with a wrong answer is explained, does not let go on and saves nothing",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-03",
+   "titulo": "one tap logs the dose and undo returns it to pending",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-34",
+   "titulo": "a dose skipped on purpose is not counted as taken",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-04",
+   "titulo": "a reminder can be postponed 10 minutes up to 3 times",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-05",
+   "titulo": "a dose not logged in 60 minutes is missed, and can still be corrected (DEF-12)",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-06",
+   "titulo": "a medicine registered in the afternoon does not create missed doses (DEF-10)",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-07",
+   "titulo": "a dose of later asks before it is logged: no accidental double dose (DEF-11)",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-08",
+   "titulo": "a quick double tap on save creates only one medicine (DEF-15)",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-09",
+   "titulo": "the text of a prescription fills the form",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-10",
+   "titulo": "the photo of a box is read on the device, under the real content policy",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-11",
+   "titulo": "a photo without medicine changes nothing and says it",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-12",
+   "titulo": "a medicine is edited, its past is kept and its stock goes down with each dose",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-13",
+   "titulo": "removing a medicine asks first",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-14",
+   "titulo": "two medicines whose label warns about each other are flagged with the sentence and its source",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-15",
+   "titulo": "a name outside the catalogue is never shown as safe",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-16",
+   "titulo": "the first own medicine replaces the samples (DEF-13)",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-17",
+   "titulo": "the report has the figures of the period and is copied where there is no share sheet",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-18",
+   "titulo": "the calendar shows each day and its doses, and the curve gives the same average as text",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-19",
+   "titulo": "the app estimates the dose at risk from the history and explains why",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-20",
+   "titulo": "the app does not estimate anything without enough history",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-21",
+   "titulo": "the calendar file and the clinical file have the doses of the user",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-22",
+   "titulo": "a backup brings everything back after deleting the data; another file changes nothing",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-23",
+   "titulo": "Spanish on every screen, also for data already saved, and the choice is kept",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-24",
+   "titulo": "night mode and large text are kept after closing",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-25",
+   "titulo": "the introduction is shown only the first time and can be seen again",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-26",
+   "titulo": "the greeting follows the hour and the name, and the name is not in the report",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-27",
+   "titulo": "sounds play when a dose is logged, and not after turning them off",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-28",
+   "titulo": "the dose is read aloud only with a voice of the device",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-29",
+   "titulo": "finishing the day is celebrated, and with reduced motion there is no confetti",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-30",
+   "titulo": "the help video of each language can be played",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-31",
+   "titulo": "with permission, the reminder sounds at the time of the dose and not before",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-32",
+   "titulo": "a user who blocked the reminders is told, instead of trusting an alarm that will not sound",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-85",
+   "titulo": "nothing moves by itself for more than five seconds (WCAG 2.2.2)",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-40",
+   "titulo": "no accessibility problem on any screen: day",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-41",
+   "titulo": "no accessibility problem on any screen: night",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-42",
+   "titulo": "no accessibility problem on any screen: large text",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-43",
+   "titulo": "every control has a name and is at least 44 px high",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-44",
+   "titulo": "the main task is done with the keyboard alone, and the focus is always visible",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-45",
+   "titulo": "no side scrolling on a 320 px screen with large text (WCAG 1.4.10)",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-46",
+   "titulo": "without internet the app opens, logs a dose and keeps it",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-47",
+   "titulo": "when the storage is full the user is told and the dose is not shown as logged (DEF-16)",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-48",
+   "titulo": "damaged data does not stop the app from opening",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-49",
+   "titulo": "the answer has the security headers of the real deployment",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-50",
+   "titulo": "the browser refuses to send the data to another server, even if the code tried (RNF-04)",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-51",
+   "titulo": "a name with code is shown as text",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-52",
+   "titulo": "the app opens and every action answers in 2 seconds or less",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-53",
+   "titulo": "one year of history with eight medicines still answers in 2 seconds",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-54",
+   "titulo": "the same app on a desktop: side navigation, two columns and the same tasks",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-55",
+   "titulo": "it can be installed: complete manifest and icons",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-56",
+   "titulo": "the first visit downloads less than 1 MB",
+   "aprobada": true
+  },
+  {
+   "id": "E2E-57",
+   "titulo": "the quality dashboard opens beside the installed app, readable and without findings (DEF-28)",
+   "aprobada": true
+  }
+ ],
+ "cobertura": [
+  {
+   "capa": "ai",
+   "lineas": 100,
+   "ramas": 100
+  },
+  {
+   "capa": "application",
+   "lineas": 100,
+   "ramas": 98
+  },
+  {
+   "capa": "assistant",
+   "lineas": 100,
+   "ramas": 98
+  },
+  {
+   "capa": "domain",
+   "lineas": 100,
+   "ramas": 98.7
+  },
+  {
+   "capa": "interop",
+   "lineas": 100,
+   "ramas": 99.5
+  },
+  {
+   "capa": "knowledge",
+   "lineas": 100,
+   "ramas": 100
+  },
+  {
+   "capa": "notifications",
+   "lineas": 100,
+   "ramas": 100
+  },
+  {
+   "capa": "storage",
+   "lineas": 100,
+   "ramas": 97.4
+  },
+  {
+   "capa": "vision",
+   "lineas": 100,
+   "ramas": 98.4
+  }
+ ],
+ "mutacion": {
+  "total": 2563,
+  "detectados": 2358,
+  "porcentaje": 92,
+  "porCapa": [
+   {
+    "name": "ai",
+    "total": 107,
+    "killed": 105,
+    "score": 98.1
+   },
+   {
+    "name": "application",
+    "total": 114,
+    "killed": 110,
+    "score": 96.5
+   },
+   {
+    "name": "assistant",
+    "total": 534,
+    "killed": 505,
+    "score": 94.6
+   },
+   {
+    "name": "domain",
+    "total": 633,
+    "killed": 577,
+    "score": 91.2
+   },
+   {
+    "name": "interop",
+    "total": 222,
+    "killed": 206,
+    "score": 92.8
+   },
+   {
+    "name": "knowledge",
+    "total": 180,
+    "killed": 170,
+    "score": 94.4
+   },
+   {
+    "name": "notifications",
+    "total": 68,
+    "killed": 66,
+    "score": 97.1
+   },
+   {
+    "name": "storage",
+    "total": 57,
+    "killed": 55,
+    "score": 96.5
+   },
+   {
+    "name": "vision",
+    "total": 648,
+    "killed": 564,
+    "score": 87
+   }
+  ],
+  "porOperador": [
+   {
+    "name": "arithmetic",
+    "total": 550,
+    "killed": 531,
+    "score": 96.5
+   },
+   {
+    "name": "boolean",
+    "total": 59,
+    "killed": 58,
+    "score": 98.3
+   },
+   {
+    "name": "call",
+    "total": 178,
+    "killed": 176,
+    "score": 98.9
+   },
+   {
+    "name": "constant",
+    "total": 962,
+    "killed": 856,
+    "score": 89
+   },
+   {
+    "name": "equality",
+    "total": 287,
+    "killed": 282,
+    "score": 98.3
+   },
+   {
+    "name": "logical",
+    "total": 221,
+    "killed": 203,
+    "score": 91.9
+   },
+   {
+    "name": "negation",
+    "total": 114,
+    "killed": 114,
+    "score": 100
+   },
+   {
+    "name": "relational",
+    "total": 192,
+    "killed": 138,
+    "score": 71.9
+   }
+  ]
+ },
+ "sensibilidad": {
+  "total": 24,
+  "detectados": 24,
+  "resultados": [
+   {
+    "id": "S-01",
+    "fallo": "Ningún aviso llega al teléfono",
+    "capa": "Avisos",
+    "detectado": true,
+    "etapa": "Unitarias",
+    "evidencia": "TC-165 each reminder reaches the phone with its time, its texts and the delivery of an alarm clock"
+   },
+   {
+    "id": "S-02",
+    "fallo": "Los avisos viejos no se quitan: suenan dosis ya tomadas",
+    "capa": "Avisos",
+    "detectado": true,
+    "etapa": "Unitarias",
+    "evidencia": "TC-165 each reminder reaches the phone with its time, its texts and the delivery of an alarm clock"
+   },
+   {
+    "id": "S-03",
+    "fallo": "Falta el canal de Android: el sistema no muestra los avisos",
+    "capa": "Avisos",
+    "detectado": true,
+    "etapa": "Unitarias",
+    "evidencia": "TC-163 Android: exact reminders need the alarm permission, and without it the app says so"
+   },
+   {
+    "id": "S-04",
+    "fallo": "Un permiso negado se informa como concedido",
+    "capa": "Avisos",
+    "detectado": true,
+    "etapa": "Unitarias",
+    "evidencia": "TC-163 Android: exact reminders need the alarm permission, and without it the app says so"
+   },
+   {
+    "id": "S-05",
+    "fallo": "SQLite no guarda la dosis registrada",
+    "capa": "Almacenamiento",
+    "detectado": true,
+    "etapa": "Unitarias",
+    "evidencia": "TC-140 SQLite: logging and undoing a dose is saved, together with the stock"
+   },
+   {
+    "id": "S-06",
+    "fallo": "SQLite deja las dosis de una medicina eliminada",
+    "capa": "Almacenamiento",
+    "detectado": true,
+    "etapa": "Unitarias",
+    "evidencia": "TC-142 SQLite: removing a medicine removes its doses and nothing else"
+   },
+   {
+    "id": "S-07",
+    "fallo": "El navegador no guarda la dosis registrada",
+    "capa": "Almacenamiento",
+    "detectado": true,
+    "etapa": "Unitarias",
+    "evidencia": "TC-251 what is saved is the dose that was logged, and not another one"
+   },
+   {
+    "id": "S-08",
+    "fallo": "Una dosis se declara perdida a los 90 minutos y no a los 60",
+    "capa": "Dominio",
+    "detectado": true,
+    "etapa": "Unitarias",
+    "evidencia": "TC-61 a postponed dose is not missed while its new grace time runs"
+   },
+   {
+    "id": "S-09",
+    "fallo": "El botón Omitir registra la dosis como tomada",
+    "capa": "Pantallas",
+    "detectado": true,
+    "etapa": "Punta a punta",
+    "evidencia": "E2E-34 a dose skipped on purpose is not counted as taken"
+   },
+   {
+    "id": "S-10",
+    "fallo": "La app envía datos a otro servidor al abrir",
+    "capa": "Pantallas",
+    "detectado": true,
+    "etapa": "Punta a punta",
+    "evidencia": "E2E-58 one sentence registers a medicine in 3 taps, and only after the yes"
+   },
+   {
+    "id": "S-11",
+    "fallo": "Los botones pierden el nombre que lee el lector de pantalla",
+    "capa": "Pantallas",
+    "detectado": true,
+    "etapa": "Análisis estático",
+    "evidencia": "35:43  error  'label' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars"
+   },
+   {
+    "id": "S-12",
+    "fallo": "Texto ilegible en modo noche",
+    "capa": "Pantallas",
+    "detectado": true,
+    "etapa": "Unitarias",
+    "evidencia": "TC-99 every text and outline of the dark mode has enough contrast"
+   },
+   {
+    "id": "S-13",
+    "fallo": "Registrar una dosis congela la pantalla unos segundos",
+    "capa": "Pantallas",
+    "detectado": true,
+    "etapa": "Punta a punta",
+    "evidencia": "E2E-52 the app opens and every action answers in 2 seconds or less"
+   },
+   {
+    "id": "S-14",
+    "fallo": "Falta un texto en español",
+    "capa": "Textos",
+    "detectado": true,
+    "etapa": "Tipos",
+    "evidencia": "src/i18n/es.ts(253,3): error TS2741: Property 'disclaimer' is missing in type '{ sample: string; title: string; period: (from: string, to: string, days: number)"
+   },
+   {
+    "id": "S-15",
+    "fallo": "Se publica sin política de contenido",
+    "capa": "Despliegue",
+    "detectado": true,
+    "etapa": "Punta a punta",
+    "evidencia": "E2E-49 the answer has the security headers of the real deployment"
+   },
+   {
+    "id": "S-16",
+    "fallo": "Sin internet la app no abre",
+    "capa": "Despliegue",
+    "detectado": true,
+    "etapa": "Punta a punta",
+    "evidencia": "E2E-31 with permission, the reminder sounds at the time of the dose and not before"
+   },
+   {
+    "id": "S-17",
+    "fallo": "Con un año de historial la app tarda más de 2 segundos",
+    "capa": "Dominio",
+    "detectado": true,
+    "etapa": "Punta a punta",
+    "evidencia": "E2E-53 one year of history with eight medicines still answers in 2 seconds"
+   },
+   {
+    "id": "S-18",
+    "fallo": "La lectura de la caja inventa un nombre que no está en el catálogo",
+    "capa": "Lectura",
+    "detectado": true,
+    "etapa": "Unitarias",
+    "evidencia": "TC-216 an unknown text gives no name: the user types it"
+   },
+   {
+    "id": "S-19",
+    "fallo": "Medi guarda el cambio sin esperar el «sí»",
+    "capa": "Pantallas",
+    "detectado": true,
+    "etapa": "Punta a punta",
+    "evidencia": "E2E-58 one sentence registers a medicine in 3 taps, and only after the yes"
+   },
+   {
+    "id": "S-20",
+    "fallo": "Se permite otra toma sin esperar las horas indicadas",
+    "capa": "Dominio",
+    "detectado": true,
+    "etapa": "Unitarias",
+    "evidencia": "TC-309 every change of the assistant can be saved by the session"
+   },
+   {
+    "id": "S-21",
+    "fallo": "Una emergencia dicha a Medi se trata como una frase cualquiera",
+    "capa": "Asistente",
+    "detectado": true,
+    "etapa": "Análisis estático",
+    "evidencia": "33:7  error  'DANGER' is assigned a value but never used. Allowed unused vars must match /^(_|React$)/u  @typescript-eslint/no-unused-vars"
+   },
+   {
+    "id": "S-22",
+    "fallo": "El enlace de la familia envía el día al servidor",
+    "capa": "Formatos",
+    "detectado": true,
+    "etapa": "Unitarias",
+    "evidencia": "TC-297 the link of the family carries the day exactly, after the \\# that is never sent to a server"
+   },
+   {
+    "id": "S-23",
+    "fallo": "La voz se envía al servicio del navegador sin pedir permiso",
+    "capa": "Pantallas",
+    "detectado": true,
+    "etapa": "Punta a punta",
+    "evidencia": "E2E-60 the service of the browser is used only after accepting it; typing is always possible"
+   },
+   {
+    "id": "S-24",
+    "fallo": "El buscador de pastillas pierde la advertencia",
+    "capa": "Pantallas",
+    "detectado": true,
+    "etapa": "Punta a punta",
+    "evidencia": "E2E-81 the code of a loose pill finds it in the official list, with the warning"
+   }
+  ]
+ },
+ "requisitos": [
+  {
+   "id": "RF-01",
+   "nombre": "Registrar un medicamento con datos validados",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Alcance inicial (v0.2)",
+   "criterios": [
+    "Dado un nombre, cuando se responde cada pregunta o se acepta lo propuesto, entonces la medicina aparece en Hoy con su próxima dosis.",
+    "Dada una respuesta fuera de sus límites, entonces se explica el error en palabras, no se pasa a la siguiente pregunta y no se guarda nada.",
+    "Dado un doble toque rápido en Guardar, entonces se crea una sola medicina."
+   ],
+   "pruebas": [
+    "TC-01",
+    "TC-02",
+    "TC-03",
+    "TC-04",
+    "TC-05",
+    "TC-08",
+    "TC-11",
+    "TC-12",
+    "TC-13",
+    "TC-14",
+    "TC-15",
+    "TC-16",
+    "TC-17",
+    "TC-18",
+    "TC-19",
+    "TC-20",
+    "TC-46",
+    "TC-47",
+    "TC-48",
+    "TC-49",
+    "TC-50",
+    "TC-51",
+    "TC-52",
+    "TC-53",
+    "TC-54",
+    "TC-55",
+    "TC-56",
+    "TC-90",
+    "TC-169",
+    "TC-256",
+    "E2E-01",
+    "E2E-02",
+    "E2E-08",
+    "E2E-84"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-02",
+   "nombre": "Generar el calendario de todo el tratamiento",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Alcance inicial (v0.2)",
+   "criterios": [
+    "Dado un tratamiento válido, entonces el número de dosis es días × 24 / frecuencia, redondeado hacia arriba, y todas están al mismo intervalo.",
+    "Dado un registro hecho después de la primera hora, entonces el calendario empieza en la próxima dosis y ninguna nace perdida.",
+    "Dado un cambio de hora de verano, entonces la dosis de las 08:00 sigue a las 08:00."
+   ],
+   "pruebas": [
+    "TC-06",
+    "TC-07",
+    "TC-21",
+    "TC-22",
+    "TC-23",
+    "TC-24",
+    "TC-25",
+    "TC-26",
+    "TC-27",
+    "TC-28",
+    "TC-29",
+    "TC-122",
+    "TC-123",
+    "TC-124",
+    "TC-125",
+    "E2E-01",
+    "E2E-06"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-03",
+   "nombre": "Recordar cada dosis con una notificación local",
+   "prioridad": "M",
+   "caracteristica": "Fiabilidad",
+   "origen": "Alcance inicial (v0.2)",
+   "criterios": [
+    "Dadas dosis pendientes futuras, entonces el teléfono recibe un aviso por hora, con nombre y cantidad, sin pasar del límite del sistema.",
+    "Dado un tratamiento más largo que el límite, entonces el último aviso pide abrir la app: los avisos nunca terminan en silencio.",
+    "Dados varios cambios seguidos, entonces solo queda programado el último plan, sin avisos duplicados.",
+    "Dado un permiso negado, entonces la app lo dice en vez de prometer una alarma que no sonará.",
+    "Dado un teléfono que no permite alarmas exactas, entonces Hoy dice que el aviso puede llegar hasta una hora tarde y ofrece el permiso."
+   ],
+   "pruebas": [
+    "TC-83",
+    "TC-84",
+    "TC-85",
+    "TC-86",
+    "TC-92",
+    "TC-101",
+    "TC-102",
+    "TC-116",
+    "TC-118",
+    "TC-119",
+    "TC-120",
+    "TC-121",
+    "TC-158",
+    "TC-159",
+    "TC-160",
+    "TC-161",
+    "TC-162",
+    "TC-163",
+    "TC-164",
+    "TC-165",
+    "TC-166",
+    "TC-167",
+    "TC-168",
+    "TC-170",
+    "TC-183",
+    "TC-185",
+    "TC-273",
+    "TC-274",
+    "E2E-31",
+    "E2E-32",
+    "TC-336",
+    "TC-337"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-04",
+   "nombre": "Registrar cada dosis como tomada u omitida",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Alcance inicial (v0.2)",
+   "criterios": [
+    "Dada una dosis que toca ahora, cuando se pulsa Ya la tomé, entonces queda registrada con un toque y se muestra la siguiente.",
+    "Dada una dosis de más tarde, entonces la app pregunta antes de registrarla.",
+    "Dada una dosis olvidada de las últimas 48 horas, entonces se puede corregir y queda marcada como registrada tarde."
+   ],
+   "pruebas": [
+    "TC-09",
+    "TC-30",
+    "TC-34",
+    "TC-35",
+    "TC-36",
+    "TC-37",
+    "TC-38",
+    "TC-39",
+    "TC-40",
+    "TC-41",
+    "TC-42",
+    "TC-44",
+    "TC-45",
+    "TC-103",
+    "TC-109",
+    "TC-111",
+    "TC-123",
+    "TC-126",
+    "TC-127",
+    "TC-173",
+    "TC-174",
+    "TC-251",
+    "TC-261",
+    "E2E-03",
+    "E2E-05",
+    "E2E-07",
+    "E2E-34"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-05",
+   "nombre": "Mostrar historial, dosis perdidas y adherencia",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Alcance inicial (v0.2)",
+   "criterios": [
+    "Dada una dosis sin registrar, cuando pasan más de 60 minutos, entonces se cuenta como perdida.",
+    "La adherencia es tomadas / (tomadas + omitidas + perdidas); sin dosis vencidas no hay porcentaje, ni siquiera 0 %."
+   ],
+   "pruebas": [
+    "TC-10",
+    "TC-31",
+    "TC-32",
+    "TC-33",
+    "TC-43",
+    "TC-67",
+    "TC-68",
+    "TC-69",
+    "TC-70",
+    "TC-71",
+    "TC-72",
+    "TC-81",
+    "TC-87",
+    "TC-108",
+    "E2E-05"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-06",
+   "nombre": "Posponer un recordatorio 10 minutos, hasta 3 veces",
+   "prioridad": "M",
+   "caracteristica": "Protección",
+   "origen": "Análisis de riesgos (v1.0)",
+   "criterios": [
+    "Cada posposición mueve la dosis 10 minutos desde ahora o desde su hora, la que sea más tarde; después de la tercera la opción desaparece."
+   ],
+   "pruebas": [
+    "TC-57",
+    "TC-58",
+    "TC-59",
+    "TC-60",
+    "TC-61",
+    "TC-62",
+    "TC-85",
+    "TC-175",
+    "TC-252",
+    "E2E-04"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-07",
+   "nombre": "Corregir errores: deshacer y confirmar lo que borra",
+   "prioridad": "M",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "DEF-02 y DEF-03 (v1.0)",
+   "criterios": [
+    "Deshacer devuelve la dosis a pendiente y la unidad al stock.",
+    "Quitar una medicina pide confirmación y borra también sus dosis y avisos."
+   ],
+   "pruebas": [
+    "TC-63",
+    "TC-64",
+    "TC-65",
+    "TC-66",
+    "TC-127",
+    "TC-171",
+    "TC-172",
+    "TC-179",
+    "TC-184",
+    "E2E-03",
+    "E2E-13"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-08",
+   "nombre": "Compartir un reporte de adherencia con el médico",
+   "prioridad": "M",
+   "caracteristica": "Compatibilidad",
+   "origen": "v1.0",
+   "criterios": [
+    "El reporte de 7 días es texto plano con adherencia general y por medicina, dosis no tomadas, registros tardíos y aviso de salud.",
+    "Si los datos son de muestra, la primera línea lo dice."
+   ],
+   "pruebas": [
+    "TC-73",
+    "TC-74",
+    "TC-75",
+    "TC-76",
+    "TC-77",
+    "TC-78",
+    "TC-82",
+    "TC-91",
+    "TC-104",
+    "TC-105",
+    "TC-106",
+    "TC-107",
+    "TC-113",
+    "TC-114",
+    "TC-115",
+    "TC-259",
+    "E2E-17",
+    "TC-364"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-09",
+   "nombre": "Usar la app en español o inglés",
+   "prioridad": "S",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v1.1",
+   "criterios": [
+    "Un toque cambia todas las pantallas, el reporte y los avisos; la elección se conserva al reabrir."
+   ],
+   "pruebas": [
+    "TC-88",
+    "TC-89",
+    "TC-90",
+    "TC-91",
+    "TC-92",
+    "TC-93",
+    "TC-94",
+    "TC-97",
+    "TC-181",
+    "E2E-23"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-10",
+   "nombre": "Cambiar entre día y noche, y agrandar el texto",
+   "prioridad": "S",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v1.1; texto grande en v2.0",
+   "criterios": [
+    "Un toque cambia todas las pantallas; el contraste se mantiene en ambos modos y la elección se conserva."
+   ],
+   "pruebas": [
+    "TC-95",
+    "TC-96",
+    "TC-97",
+    "TC-98",
+    "TC-99",
+    "E2E-24"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-11",
+   "nombre": "Introducción en el primer uso",
+   "prioridad": "S",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v1.1",
+   "criterios": [
+    "Aparece solo la primera vez y se puede volver a ver desde Ajustes."
+   ],
+   "pruebas": [
+    "TC-95",
+    "E2E-25"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-12",
+   "nombre": "Llenar el formulario con la foto de la caja o el texto de la receta",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "v2.0: escribir es la parte más difícil del registro",
+   "criterios": [
+    "Dada la foto de una caja con un principio activo del catálogo, entonces se llenan nombre y concentración, y la persona revisa antes de guardar.",
+    "Dado un texto que no se entiende, entonces no se inventa ningún dato: el campo queda vacío y la app lo dice.",
+    "La foto se lee en el dispositivo y no se guarda ni se envía."
+   ],
+   "pruebas": [
+    "TC-201",
+    "TC-202",
+    "TC-203",
+    "TC-204",
+    "TC-205",
+    "TC-206",
+    "TC-207",
+    "TC-208",
+    "TC-209",
+    "TC-210",
+    "TC-211",
+    "TC-212",
+    "TC-213",
+    "TC-214",
+    "TC-215",
+    "TC-216",
+    "TC-217",
+    "TC-218",
+    "TC-219",
+    "TC-220",
+    "TC-221",
+    "TC-222",
+    "TC-264",
+    "TC-265",
+    "TC-268",
+    "TC-270",
+    "TC-271",
+    "TC-272",
+    "TC-275",
+    "E2E-09",
+    "E2E-10",
+    "E2E-11"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-13",
+   "nombre": "Estimar qué dosis puede olvidarse y reforzar su aviso",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "v2.0",
+   "criterios": [
+    "Con menos de 14 dosis vencidas no se muestra ninguna estimación.",
+    "Dado un riesgo alto, entonces la app dice por qué y envía un segundo aviso a los 20 minutos, que se puede desactivar.",
+    "La estimación de una dosis usa solo lo ocurrido antes de ella y se calcula en el dispositivo."
+   ],
+   "pruebas": [
+    "TC-117",
+    "TC-182",
+    "TC-186",
+    "TC-187",
+    "TC-188",
+    "TC-189",
+    "TC-190",
+    "TC-191",
+    "TC-192",
+    "TC-193",
+    "TC-194",
+    "TC-195",
+    "TC-196",
+    "TC-197",
+    "TC-198",
+    "TC-199",
+    "TC-200",
+    "TC-254",
+    "TC-255",
+    "TC-258",
+    "E2E-19",
+    "E2E-20"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-14",
+   "nombre": "Avisar cuando la etiqueta oficial de una medicina menciona otra",
+   "prioridad": "S",
+   "caracteristica": "Protección",
+   "origen": "v2.0",
+   "criterios": [
+    "El aviso cita la frase de la etiqueta de la FDA y su fuente, y pide consultar al médico; nunca ordena suspender.",
+    "Una medicina fuera del catálogo se muestra como no revisada, nunca como segura."
+   ],
+   "pruebas": [
+    "TC-223",
+    "TC-224",
+    "TC-225",
+    "TC-226",
+    "TC-227",
+    "TC-228",
+    "TC-229",
+    "TC-230",
+    "TC-231",
+    "TC-232",
+    "TC-233",
+    "TC-268",
+    "TC-269",
+    "E2E-14",
+    "E2E-15",
+    "TC-367"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-15",
+   "nombre": "Ver la evolución de la adherencia",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "v2.0",
+   "criterios": [
+    "Calendario y curva por día, racha de días completos y lo mismo en texto; un día sin dosis no cuenta como falla."
+   ],
+   "pruebas": [
+    "TC-133",
+    "TC-134",
+    "TC-135",
+    "TC-247",
+    "TC-262",
+    "TC-263",
+    "E2E-18"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-16",
+   "nombre": "Editar un medicamento sin perder su historial",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "v2.0: antes había que borrar y perder todo",
+   "criterios": [
+    "Lo ya registrado no cambia; solo se reemplazan las dosis futuras y una dosis adelantada no se pide otra vez."
+   ],
+   "pruebas": [
+    "TC-128",
+    "TC-129",
+    "TC-130",
+    "TC-131",
+    "TC-132",
+    "TC-178",
+    "TC-257",
+    "E2E-12"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-17",
+   "nombre": "Llevar la cuenta de las unidades que quedan",
+   "prioridad": "C",
+   "caracteristica": "Adecuación funcional",
+   "origen": "v2.0",
+   "criterios": [
+    "Cada toma resta una unidad de dosis y deshacer la devuelve; la cuenta nunca baja de cero y avisa cuando quedan pocos días."
+   ],
+   "pruebas": [
+    "TC-136",
+    "TC-137",
+    "TC-138",
+    "TC-171",
+    "TC-172",
+    "E2E-12"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-18",
+   "nombre": "Llevar los avisos al calendario del teléfono",
+   "prioridad": "C",
+   "caracteristica": "Compatibilidad",
+   "origen": "v2.0",
+   "criterios": [
+    "El archivo cumple RFC 5545, con una alarma por dosis futura, y lo abre cualquier calendario."
+   ],
+   "pruebas": [
+    "TC-234",
+    "TC-235",
+    "TC-236",
+    "TC-267",
+    "E2E-21"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-19",
+   "nombre": "Entregar el historial en el estándar clínico HL7 FHIR R4",
+   "prioridad": "C",
+   "caracteristica": "Compatibilidad",
+   "origen": "v2.0",
+   "criterios": [
+    "El archivo valida contra el esquema oficial de HL7, usa códigos RxNorm y no identifica a la persona."
+   ],
+   "pruebas": [
+    "TC-237",
+    "TC-238",
+    "TC-239",
+    "E2E-21"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-20",
+   "nombre": "Guardar, recuperar y borrar los datos propios",
+   "prioridad": "M",
+   "caracteristica": "Seguridad",
+   "origen": "v2.0: los datos solo están en el teléfono",
+   "criterios": [
+    "La copia recupera exactamente lo mismo.",
+    "Un archivo dañado o ajeno se rechaza entero y no cambia nada.",
+    "Borrar todo pide confirmación."
+   ],
+   "pruebas": [
+    "TC-180",
+    "TC-240",
+    "TC-241",
+    "TC-242",
+    "TC-266",
+    "E2E-22",
+    "TC-356",
+    "TC-361"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-21",
+   "nombre": "Reconocer cada medicina por su color y su forma",
+   "prioridad": "S",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v2.0: usuarios que no leen bien un nombre largo",
+   "criterios": [
+    "Cada medicina nueva recibe un color libre y el dibujo de su forma; el nombre siempre acompaña al color."
+   ],
+   "pruebas": [
+    "TC-243",
+    "TC-244",
+    "TC-245",
+    "TC-248",
+    "TC-249",
+    "E2E-12"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-22",
+   "nombre": "Acompañar: saludo, voz, sonidos, planta y video de ayuda",
+   "prioridad": "C",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v2.0",
+   "criterios": [
+    "El nombre es opcional y no sale en el reporte.",
+    "Los sonidos se pueden apagar y con movimiento reducido no hay confeti.",
+    "La voz solo usa voces instaladas en el dispositivo."
+   ],
+   "pruebas": [
+    "TC-246",
+    "TC-247",
+    "TC-250",
+    "TC-260",
+    "E2E-26",
+    "E2E-27",
+    "E2E-28",
+    "E2E-29",
+    "E2E-30",
+    "TC-329"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-23",
+   "nombre": "Conocer la app con datos de muestra",
+   "prioridad": "S",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v1.0; separado de los datos propios en v2.0",
+   "criterios": [
+    "La muestra está señalada, no hace sonar avisos y se retira sola con la primera medicina propia."
+   ],
+   "pruebas": [
+    "TC-79",
+    "TC-80",
+    "TC-112",
+    "TC-176",
+    "E2E-16"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-24",
+   "nombre": "Ver la foto oficial de cada pastilla y la etiqueta vigente de la caja",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dado un nombre del catálogo, entonces se ofrecen fotos oficiales de ese principio activo, primero las de la misma concentración.",
+    "Dada una foto elegida, entonces es la que se ve a la hora de la dosis.",
+    "Dado un toque en «Buscar ahora», entonces se consulta la fuente oficial enviando solo el nombre; sin el toque no sale nada."
+   ],
+   "pruebas": [
+    "TC-320",
+    "TC-323",
+    "TC-324",
+    "TC-325",
+    "TC-326",
+    "TC-327",
+    "E2E-80",
+    "E2E-83",
+    "TC-366",
+    "TC-368"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-25",
+   "nombre": "Reconocer una pastilla suelta por su foto o su código",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dada la foto de una sola pastilla, entonces se mide en el teléfono y se comparan las medicinas propias y la lista oficial.",
+    "Dada una foto que no sirve, entonces se dice por qué y cómo repetirla.",
+    "Siempre se dice «se parece», nunca «es» ni «no es la tuya», y se pide confirmar con el farmacéutico."
+   ],
+   "pruebas": [
+    "TC-315",
+    "TC-316",
+    "TC-317",
+    "TC-318",
+    "TC-319",
+    "TC-321",
+    "TC-322",
+    "E2E-81",
+    "E2E-82",
+    "TC-365",
+    "TC-369",
+    "TC-370",
+    "TC-371",
+    "TC-372",
+    "TC-373",
+    "TC-374",
+    "TC-375",
+    "TC-376"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-26",
+   "nombre": "Horarios como los de la receta: horas fijas, días de la semana, con comida y sin fecha de fin",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dadas horas y días elegidos, entonces solo hay dosis en ellos.",
+    "Dado un tratamiento sin fin, entonces las dosis nunca se terminan ni se repiten."
+   ],
+   "pruebas": [
+    "TC-276",
+    "TC-277",
+    "TC-278",
+    "TC-279",
+    "TC-283",
+    "TC-284",
+    "TC-285",
+    "TC-286",
+    "E2E-12",
+    "E2E-70",
+    "TC-338",
+    "TC-355",
+    "TC-360"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-27",
+   "nombre": "Medicinas de «solo cuando la necesito» con espera y límite diario",
+   "prioridad": "M",
+   "caracteristica": "Protección",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dada una toma, entonces la siguiente no se ofrece antes de las horas indicadas ni sobre el máximo de 24 horas."
+   ],
+   "pruebas": [
+    "TC-280",
+    "TC-281",
+    "TC-282",
+    "E2E-71"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-28",
+   "nombre": "Anotar presión, glucosa, peso y cómo se siente",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dado un valor imposible, entonces se rechaza y se explica.",
+    "Dado un valor fuera de los límites publicados, entonces se dice con su fuente y qué hacer."
+   ],
+   "pruebas": [
+    "TC-289",
+    "TC-290",
+    "TC-291",
+    "TC-295",
+    "TC-296",
+    "E2E-72",
+    "E2E-75"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-29",
+   "nombre": "Citas médicas con sus preguntas",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dada una cita, entonces se avisa un día y dos horas antes, y sus preguntas salen en el reporte."
+   ],
+   "pruebas": [
+    "TC-294",
+    "TC-300",
+    "E2E-73",
+    "TC-358"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-30",
+   "nombre": "Ficha de emergencia que cualquier cámara lee sin internet",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dada la ficha llena, entonces el código contiene lo escrito y las medicinas, y nada más."
+   ],
+   "pruebas": [
+    "TC-299",
+    "E2E-76",
+    "TC-362"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-31",
+   "nombre": "Recordatorios propios",
+   "prioridad": "C",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dado un recordatorio diario, entonces vuelve al día siguiente; uno de un solo día termina al marcarlo."
+   ],
+   "pruebas": [
+    "TC-293",
+    "E2E-74",
+    "TC-357"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-32",
+   "nombre": "Hablar o escribir a Medi y que guarde lo que se dijo",
+   "prioridad": "M",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dada una frase, entonces se repite el cambio exacto y solo se guarda después del «sí».",
+    "Dado un dato que falta, entonces se pregunta.",
+    "Dada una emergencia, entonces se muestran los números para llamar antes que cualquier otra cosa.",
+    "Dada una voz que no se entiende, un permiso negado o un motor dañado, entonces se explica y se puede escribir.",
+    "La voz se convierte en texto en el dispositivo; el servicio del fabricante se usa solo después de aceptarlo."
+   ],
+   "pruebas": [
+    "TC-301",
+    "TC-302",
+    "TC-303",
+    "TC-304",
+    "TC-305",
+    "TC-306",
+    "TC-307",
+    "TC-308",
+    "TC-309",
+    "TC-310",
+    "TC-311",
+    "TC-312",
+    "TC-313",
+    "TC-314",
+    "TC-328",
+    "E2E-58",
+    "E2E-59",
+    "E2E-60",
+    "E2E-61",
+    "E2E-62",
+    "E2E-63",
+    "E2E-64",
+    "E2E-65",
+    "E2E-66",
+    "E2E-67",
+    "E2E-68",
+    "E2E-69",
+    "TC-330",
+    "TC-331",
+    "TC-332",
+    "TC-333",
+    "TC-334",
+    "TC-335",
+    "TC-339",
+    "TC-340",
+    "TC-341",
+    "TC-342",
+    "TC-343",
+    "TC-344",
+    "TC-345",
+    "TC-346",
+    "TC-347",
+    "TC-348",
+    "TC-349",
+    "TC-350",
+    "TC-351",
+    "TC-352"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-33",
+   "nombre": "Llenar el pastillero de la semana sin contar de memoria",
+   "prioridad": "C",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dada la semana, entonces cada compartimiento muestra las unidades exactas y se avisa cuántas faltan."
+   ],
+   "pruebas": [
+    "TC-287",
+    "TC-288",
+    "E2E-79",
+    "TC-359"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RF-34",
+   "nombre": "Enviar el día a un familiar sin cuenta ni servidor",
+   "prioridad": "S",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Comparación con las apps del mercado y con la receta real (v2.0)",
+   "criterios": [
+    "Dado el enlace, entonces el familiar ve las dosis del día y ningún servidor recibe los datos."
+   ],
+   "pruebas": [
+    "TC-297",
+    "TC-298",
+    "E2E-77",
+    "E2E-78",
+    "TC-363"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RNF-01",
+   "nombre": "Tarea principal corta y sin cargar la memoria",
+   "prioridad": "M",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Alcance inicial; cambió en 2.0: antes era un formulario de 3 toques con todo junto, que la revisión de la interfaz encontró confuso",
+   "criterios": [
+    "Registrar una medicina con una frase: 3 toques o menos.",
+    "Registrarla paso a paso con lo propuesto: una pregunta por pantalla y 7 toques o menos.",
+    "Registrar una dosis: 1 toque."
+   ],
+   "pruebas": [
+    "E2E-01",
+    "E2E-03",
+    "E2E-58"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RNF-02",
+   "nombre": "Aviso a la hora de la dosis",
+   "prioridad": "M",
+   "caracteristica": "Fiabilidad",
+   "origen": "Alcance inicial",
+   "criterios": [
+    "El aviso se programa en el minuto exacto y en Android se entrega como despertador. La entrega real en un teléfono se mide aparte: ver el plan de pruebas, sección 7."
+   ],
+   "pruebas": [
+    "TC-84",
+    "TC-163",
+    "TC-164",
+    "TC-165",
+    "TC-167",
+    "E2E-31",
+    "TC-336"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RNF-03",
+   "nombre": "Cada respuesta en 2 segundos o menos",
+   "prioridad": "M",
+   "caracteristica": "Eficiencia de desempeño",
+   "origen": "Alcance inicial",
+   "criterios": [
+    "Abrir, cambiar de sección y registrar: 2 000 ms o menos, también con un año de historial y ocho medicinas.",
+    "Primera visita menor que 1 MB."
+   ],
+   "pruebas": [
+    "E2E-52",
+    "E2E-53",
+    "E2E-56"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RNF-04",
+   "nombre": "Los datos de salud no salen del dispositivo",
+   "prioridad": "M",
+   "caracteristica": "Seguridad",
+   "origen": "Alcance inicial",
+   "criterios": [
+    "Cero peticiones a otros servidores en todas las pruebas de punta a punta, y el navegador las bloquea aunque el código lo intentara."
+   ],
+   "pruebas": [
+    "TC-236",
+    "E2E-10",
+    "E2E-28",
+    "E2E-49",
+    "E2E-50",
+    "TC-297",
+    "TC-325",
+    "E2E-60",
+    "E2E-77",
+    "E2E-83"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RNF-05",
+   "nombre": "Accesibilidad WCAG 2.2 nivel AA",
+   "prioridad": "M",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "v2.0: la persona usuaria es un adulto mayor",
+   "criterios": [
+    "Sin hallazgos automáticos de axe en cuatro aspectos, contraste de 4,5:1, controles de 44 px o más, uso completo con teclado y sin desplazamiento lateral a 320 px."
+   ],
+   "pruebas": [
+    "TC-98",
+    "TC-99",
+    "E2E-40",
+    "E2E-41",
+    "E2E-42",
+    "E2E-43",
+    "E2E-44",
+    "E2E-45",
+    "E2E-54",
+    "E2E-85"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RNF-06",
+   "nombre": "Ningún registro se pierde en silencio",
+   "prioridad": "M",
+   "caracteristica": "Fiabilidad",
+   "origen": "DEF-16 (v2.0)",
+   "criterios": [
+    "Si el almacenamiento falla, la pantalla muestra lo que de verdad está guardado y lo avisa.",
+    "Los datos se conservan al cerrar, sin internet y al actualizar desde versiones anteriores."
+   ],
+   "pruebas": [
+    "TC-110",
+    "TC-139",
+    "TC-140",
+    "TC-141",
+    "TC-142",
+    "TC-143",
+    "TC-144",
+    "TC-145",
+    "TC-146",
+    "TC-147",
+    "TC-148",
+    "TC-149",
+    "TC-150",
+    "TC-151",
+    "TC-152",
+    "TC-153",
+    "TC-154",
+    "TC-155",
+    "TC-156",
+    "TC-157",
+    "TC-177",
+    "TC-251",
+    "TC-253",
+    "E2E-33",
+    "E2E-46",
+    "E2E-47",
+    "E2E-48",
+    "TC-292",
+    "TC-353",
+    "TC-354"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RNF-07",
+   "nombre": "Resistir contenido malicioso",
+   "prioridad": "M",
+   "caracteristica": "Seguridad",
+   "origen": "v2.0",
+   "criterios": [
+    "Cabeceras de seguridad en la versión publicada; un nombre con código se muestra como texto; un archivo ajeno no se carga."
+   ],
+   "pruebas": [
+    "TC-236",
+    "TC-241",
+    "TC-242",
+    "E2E-49",
+    "E2E-51",
+    "TC-298",
+    "TC-300",
+    "TC-324",
+    "TC-326",
+    "TC-327",
+    "E2E-78"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RNF-08",
+   "nombre": "El mismo producto en teléfono, tableta, computadora e instalado",
+   "prioridad": "S",
+   "caracteristica": "Flexibilidad",
+   "origen": "v2.0",
+   "criterios": [
+    "Las mismas tareas en 320 px y en escritorio; se instala y abre sin internet."
+   ],
+   "pruebas": [
+    "TC-157",
+    "TC-163",
+    "TC-164",
+    "TC-166",
+    "E2E-45",
+    "E2E-46",
+    "E2E-54",
+    "E2E-55"
+   ],
+   "aceptado": true
+  },
+  {
+   "id": "RNF-09",
+   "nombre": "Cambiar sin romper",
+   "prioridad": "M",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Era RNF-05 hasta v1.1, limitado al dominio",
+   "criterios": [
+    "Cobertura de ramas de 90 % o más y 85 % o más de defectos inyectados detectados en cada capa con lógica; cero hallazgos de análisis estático."
+   ],
+   "pruebas": [],
+   "metricas": [
+    "MA-1",
+    "MA-2",
+    "MA-3",
+    "MA-4"
+   ],
+   "aceptado": true
+  }
+ ],
+ "defectos": [
+  {
+   "id": "DEF-01",
+   "severidad": "Alta",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Revisión de código",
+   "causa": "Requisito",
+   "hallazgo": "La adherencia contaba solo las dosis registradas; una dosis nunca registrada no bajaba el porcentaje (la definición de la OMS usa las dosis que correspondían).",
+   "correccion": "Nueva función adherenceAt: tomadas / (tomadas + omitidas + perdidas).",
+   "verificadoPor": [
+    "TC-67",
+    "TC-68",
+    "TC-69",
+    "TC-70",
+    "E2E-05"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-02",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Inspección de usabilidad",
+   "causa": "Diseño",
+   "hallazgo": "Eliminar borraba una medicina y su historial con un toque.",
+   "correccion": "Confirmación en dos pasos en Historial.",
+   "verificadoPor": [
+    "E2E-13"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-03",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Inspección de usabilidad",
+   "causa": "Diseño",
+   "hallazgo": "Una dosis registrada por error no se podía corregir.",
+   "correccion": "Aviso DESHACER durante 10 s después de cada registro (RF-07).",
+   "verificadoPor": [
+    "TC-63",
+    "TC-64",
+    "TC-65",
+    "TC-66",
+    "E2E-03"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-04",
+   "severidad": "Baja",
+   "caracteristica": "Reliability",
+   "origen": "Análisis de valores límite",
+   "causa": "Código",
+   "hallazgo": "La cantidad por dosis no tenía límite superior.",
+   "correccion": "Límite de 1000 por dosis.",
+   "verificadoPor": [
+    "TC-53",
+    "TC-54"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-05",
+   "severidad": "Baja",
+   "caracteristica": "Seguridad",
+   "origen": "Análisis de valores límite",
+   "causa": "Código",
+   "hallazgo": "El nombre y la unidad no tenían longitud máxima.",
+   "correccion": "Nombre 60 y unidad 20 caracteres, en el modelo y en el formulario.",
+   "verificadoPor": [
+    "TC-51",
+    "TC-52",
+    "TC-55",
+    "TC-56"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-06",
+   "severidad": "Baja",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Métricas estáticas (puerta de calidad)",
+   "causa": "Código",
+   "hallazgo": "TodayScreen llegó a complejidad ciclomática 11 (límite 10).",
+   "correccion": "División en Welcome, UndoBanner, NextDoseCard y TodayList; máximo actual: 9.",
+   "verificadoPor": [
+    "MA-4"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-07",
+   "severidad": "Alta",
+   "caracteristica": "Seguridad",
+   "origen": "Auditoría de dependencias (npm audit)",
+   "causa": "Dependencias",
+   "hallazgo": "8 vulnerabilidades conocidas en dependencias de compilación (1 crítica, 1 alta, 5 moderadas, 1 baja).",
+   "correccion": "Actualizaciones compatibles y versión fijada de minimatch en @expo/fingerprint.",
+   "verificadoPor": [
+    "SE-2"
+   ],
+   "corregidoEn": "1.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-08",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Inspección de usabilidad",
+   "causa": "Diseño",
+   "hallazgo": "DESHACER tenía contraste 2,6:1 sobre el fondo azul, menos que el 4,5:1 de WCAG 2.2 AA.",
+   "correccion": "Color propio para acciones sobre fondos oscuros y prueba de contraste de cada texto en ambos modos.",
+   "verificadoPor": [
+    "TC-98",
+    "TC-99"
+   ],
+   "corregidoEn": "1.1.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-09",
+   "severidad": "Media",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Pruebas de mutación",
+   "causa": "Pruebas",
+   "hallazgo": "Con 100 % de cobertura, las 99 pruebas no detectaban 13 de 140 defectos inyectados (límites del período del reporte, límite de recordatorios, orden por hora, fin de la gracia).",
+   "correccion": "10 pruebas nuevas (TC-100 a TC-109). El defecto restante (clave de orden 101 por 102) no cambia el comportamiento.",
+   "verificadoPor": [
+    "TC-101",
+    "TC-102",
+    "TC-103",
+    "TC-104",
+    "TC-105",
+    "TC-106",
+    "TC-107",
+    "TC-108",
+    "TC-109",
+    "MA-2"
+   ],
+   "corregidoEn": "1.1.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-10",
+   "severidad": "Crítica",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Uso exploratorio de la v1.1.0",
+   "causa": "Requisito",
+   "hallazgo": "Registrar una medicina de las 08:00 a las 22:34 creaba al instante una dosis perdida y 0 % de adherencia: el reporte al médico nacía con un dato falso.",
+   "correccion": "El calendario empieza en la próxima dosis; sin dosis vencidas no hay porcentaje.",
+   "verificadoPor": [
+    "TC-28",
+    "TC-69",
+    "TC-115",
+    "TC-122",
+    "TC-123",
+    "TC-124",
+    "E2E-06"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-11",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Uso exploratorio de la v1.1.0",
+   "causa": "Requisito",
+   "hallazgo": "Toques seguidos en Tomar registraban por adelantado las dosis de los días siguientes: la app afirmaba tomas que no existían.",
+   "correccion": "Una dosis de más tarde pide confirmación.",
+   "verificadoPor": [
+    "TC-126",
+    "TC-173",
+    "E2E-07"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-12",
+   "severidad": "Alta",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Uso exploratorio de la v1.1.0",
+   "causa": "Requisito",
+   "hallazgo": "Una dosis tomada a tiempo pero anotada después de una hora quedaba perdida para siempre.",
+   "correccion": "Se puede corregir durante 48 horas y el reporte distingue los registros tardíos.",
+   "verificadoPor": [
+    "TC-114",
+    "TC-126",
+    "TC-174",
+    "E2E-05"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-13",
+   "severidad": "Alta",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Revisión de código",
+   "causa": "Diseño",
+   "hallazgo": "Las medicinas de muestra se mezclaban con las propias en la adherencia y en el reporte.",
+   "correccion": "La muestra se retira con la primera medicina propia y su reporte lo declara.",
+   "verificadoPor": [
+    "TC-113",
+    "TC-176",
+    "E2E-16"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-14",
+   "severidad": "Crítica",
+   "caracteristica": "Fiabilidad",
+   "origen": "Análisis de riesgos",
+   "causa": "Requisito",
+   "hallazgo": "Los avisos llegaban hasta la dosis 40 y después terminaban en silencio. En iPhone el sistema descarta lo que pase de 64.",
+   "correccion": "El último aviso del plan pide abrir la app, y el plan se renueva cada vez que se usa.",
+   "verificadoPor": [
+    "TC-118",
+    "TC-119",
+    "TC-120",
+    "TC-183"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-15",
+   "severidad": "Alta",
+   "caracteristica": "Fiabilidad",
+   "origen": "Revisión de código",
+   "causa": "Código",
+   "hallazgo": "Dos cambios rápidos cruzaban sus llamadas al teléfono y dejaban avisos duplicados o de dosis ya tomadas.",
+   "correccion": "Un solo reemplazo a la vez; gana el último plan.",
+   "verificadoPor": [
+    "TC-158",
+    "TC-159",
+    "TC-160",
+    "E2E-08"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-16",
+   "severidad": "Crítica",
+   "caracteristica": "Fiabilidad",
+   "origen": "Revisión de código",
+   "causa": "Diseño",
+   "hallazgo": "Si el almacenamiento fallaba, la pantalla mostraba la dosis como registrada y al reabrir no estaba.",
+   "correccion": "Primero se guarda y después se muestra; el fallo se avisa.",
+   "verificadoPor": [
+    "TC-151",
+    "TC-154",
+    "TC-177",
+    "E2E-47"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-17",
+   "severidad": "Alta",
+   "caracteristica": "Fiabilidad",
+   "origen": "Revisión de código",
+   "causa": "Dependencias",
+   "hallazgo": "En Android los avisos no eran exactos: el ahorro de batería podía retrasarlos.",
+   "correccion": "Permiso de alarma exacta y entrega como despertador; si falta el permiso, la app lo dice.",
+   "verificadoPor": [
+    "TC-163",
+    "TC-165"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-18",
+   "severidad": "Alta",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Inyección de defectos en la puerta v1.1.0",
+   "causa": "Pruebas",
+   "hallazgo": "La puerta de calidad daba 100/100 con la app rota: quitar el envío de los avisos al teléfono o el guardado en SQLite no hacía fallar ninguna prueba.",
+   "correccion": "Pruebas de contrato del almacenamiento y de los adaptadores de avisos; mutación en todas las capas; la puerta se comprueba con defectos sembrados.",
+   "verificadoPor": [
+    "TC-139",
+    "TC-140",
+    "TC-141",
+    "TC-142",
+    "TC-143",
+    "TC-144",
+    "TC-145",
+    "TC-146",
+    "TC-147",
+    "TC-148",
+    "TC-149",
+    "TC-150",
+    "TC-151",
+    "TC-152",
+    "TC-153",
+    "TC-154",
+    "TC-155",
+    "TC-156",
+    "TC-157",
+    "TC-158",
+    "TC-159",
+    "TC-160",
+    "TC-161",
+    "TC-162",
+    "TC-163",
+    "TC-164",
+    "TC-165",
+    "TC-166",
+    "TC-167",
+    "TC-168",
+    "MA-2",
+    "MA-5"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-19",
+   "severidad": "Alta",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Experimento con recetas (RQ4)",
+   "causa": "Código",
+   "hallazgo": "En un jarabe de 250 mg/5 ml, la concentración se leía como la dosis: 5 ml en vez de 7,5 ml.",
+   "correccion": "La cantidad que sigue a una concentración no es una dosis.",
+   "verificadoPor": [
+    "TC-210"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-20",
+   "severidad": "Media",
+   "caracteristica": "Seguridad",
+   "origen": "Prueba de propiedades",
+   "causa": "Código",
+   "hallazgo": "Un nombre con salto de línea podía añadir contenido al archivo de calendario.",
+   "correccion": "Escape según RFC 5545 y líneas de 75 bytes como máximo.",
+   "verificadoPor": [
+    "TC-236"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-21",
+   "severidad": "Media",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Revisión de las pruebas",
+   "causa": "Pruebas",
+   "hallazgo": "Las pruebas E2E reutilizaban un servidor ya abierto y podían aprobar una compilación anterior.",
+   "correccion": "El servidor se inicia siempre con la compilación del momento.",
+   "verificadoPor": [
+    "MA-5"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-22",
+   "severidad": "Alta",
+   "caracteristica": "Eficiencia de desempeño",
+   "origen": "Prueba de volumen (E2E-53)",
+   "causa": "Código",
+   "hallazgo": "Con un año de historial y ocho medicinas, la app tardaba 2,4 s en abrir y 2,1 s en registrar.",
+   "correccion": "Los días se comparan como números: 0,5 s y 0,2 s.",
+   "verificadoPor": [
+    "E2E-53"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-23",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Auditoría automática (axe)",
+   "causa": "Código",
+   "hallazgo": "El nombre que lee el lector de pantalla no coincidía con el texto visible de cada dosis.",
+   "correccion": "El nombre sale del mismo texto que se ve.",
+   "verificadoPor": [
+    "E2E-54"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-24",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Prueba de tamaño de controles (E2E-43)",
+   "causa": "Diseño",
+   "hallazgo": "Los días del calendario medían 43 px de ancho en un teléfono común.",
+   "correccion": "Menos espacio entre celdas: 44 px o más.",
+   "verificadoPor": [
+    "E2E-43"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-25",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Inspección visual con texto grande",
+   "causa": "Diseño",
+   "hallazgo": "Con texto grande la hora de la dosis se partía en dos líneas.",
+   "correccion": "Medidas propias para texto grande.",
+   "verificadoPor": [
+    "E2E-42",
+    "E2E-45"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-26",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Recorrido cognitivo",
+   "causa": "Diseño",
+   "hallazgo": "Explorar primero, en la introducción, llevaba a una pantalla vacía.",
+   "correccion": "Ese botón carga la muestra.",
+   "verificadoPor": [
+    "E2E-25",
+    "E2E-54"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-27",
+   "severidad": "Alta",
+   "caracteristica": "Fiabilidad",
+   "origen": "Primer despliegue",
+   "causa": "Configuración",
+   "hallazgo": "El archivo que excluye carpetas de la subida también excluía src/data: la compilación publicada fallaba.",
+   "correccion": "Rutas ancladas a la raíz y comprobación de humo sobre la dirección publicada.",
+   "verificadoPor": [
+    "E2E-01",
+    "E2E-23",
+    "E2E-46",
+    "E2E-49"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-28",
+   "severidad": "Media",
+   "caracteristica": "Compatibilidad",
+   "origen": "Revisión de código",
+   "causa": "Configuración",
+   "hallazgo": "Con la app ya instalada, cualquier dirección del sitio abría la app: el tablero de calidad era inalcanzable.",
+   "correccion": "El funcionamiento sin internet deja pasar la carpeta del tablero, que tampoco se guarda en el teléfono.",
+   "verificadoPor": [
+    "E2E-57"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-29",
+   "severidad": "Media",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Validación de datos",
+   "causa": "Datos",
+   "hallazgo": "El tamaño de 1 589 pastillas era el peso del archivo de la foto y no los milímetros: el contrato de datos no tenía rangos.",
+   "correccion": "Se lee el campo correcto y el contrato exige de 3 a 30 mm, nombres limpios y códigos únicos.",
+   "verificadoPor": [
+    "TC-320"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-30",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Pruebas unitarias",
+   "causa": "Código",
+   "hallazgo": "«Ciento veinte» dicho en inglés se leía 100 y 20: una presión podía guardarse con otro valor.",
+   "correccion": "Los números dichos con palabras se suman por completo antes de interpretarlos.",
+   "verificadoPor": [
+    "TC-301",
+    "TC-304"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-31",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Revisión de código",
+   "causa": "Requisito",
+   "hallazgo": "«Mi vecina ya tomó su losartán» se registraba como una dosis de la persona.",
+   "correccion": "Las frases sobre otra persona o negadas nunca proponen un cambio.",
+   "verificadoPor": [
+    "TC-305",
+    "E2E-67"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-32",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Pruebas unitarias",
+   "causa": "Código",
+   "hallazgo": "Con dos medicinas iguales de distinta concentración, se ignoraba la concentración dicha.",
+   "correccion": "La concentración decide; si no se dijo, se pregunta.",
+   "verificadoPor": [
+    "TC-312"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-33",
+   "severidad": "Alta",
+   "caracteristica": "Fiabilidad",
+   "origen": "Uso exploratorio de la v2.0",
+   "causa": "Dependencias",
+   "hallazgo": "Abrir Medi cerraba la página en navegadores cuyo motor de voz falla al preguntarle si está disponible.",
+   "correccion": "El motor solo se consulta al tocar el micrófono, y su fallo se trata como «sin voz».",
+   "verificadoPor": [
+    "E2E-64"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-34",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Experimento con fotos de pastillas (RQ6)",
+   "causa": "Requisito",
+   "hallazgo": "El buscador afirmaba «no se parece a ninguna de las tuyas» cuando muchas veces sí era una de ellas (experimento con 1 601 fotos).",
+   "correccion": "Muestra todas las fotos propias ordenadas por parecido y nunca lo niega.",
+   "verificadoPor": [
+    "E2E-82"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-35",
+   "severidad": "Baja",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Uso exploratorio de la v2.0",
+   "causa": "Código",
+   "hallazgo": "Las frases de ejemplo de Medi se salían de su tarjeta en pantallas angostas.",
+   "correccion": "El ancho máximo es el de la tarjeta.",
+   "verificadoPor": [
+    "E2E-45"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-36",
+   "severidad": "Baja",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Uso exploratorio de la v2.0",
+   "causa": "Código",
+   "hallazgo": "Las horas aparecían como «a. m..» y partidas en dos líneas.",
+   "correccion": "Una sola función da formato a cantidades y horas.",
+   "verificadoPor": [
+    "TC-329"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-37",
+   "severidad": "Media",
+   "caracteristica": "Compatibilidad",
+   "origen": "Revisión de código",
+   "causa": "Dependencias",
+   "hallazgo": "El diario usaba una función del lenguaje que los teléfonos con motor antiguo no tienen.",
+   "correccion": "Se reemplazó por código compatible.",
+   "verificadoPor": [
+    "TC-291"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-38",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Pruebas E2E",
+   "causa": "Requisito",
+   "hallazgo": "Medi pedía confirmar una medicina sin leer hasta cuándo se toma: un «siete» oído como «diez» pasaba inadvertido.",
+   "correccion": "La pregunta incluye la fecha de fin.",
+   "verificadoPor": [
+    "TC-328",
+    "E2E-58"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-39",
+   "severidad": "Baja",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Pruebas E2E",
+   "causa": "Código",
+   "hallazgo": "En inglés, Medi guardaba el nombre en español (Amoxicilina).",
+   "correccion": "Se conserva el nombre que usó la persona.",
+   "verificadoPor": [
+    "TC-328",
+    "E2E-58"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-40",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Pruebas E2E",
+   "causa": "Código",
+   "hallazgo": "El nombre accesible de las filas no coincidía con lo visible: quien maneja el teléfono por voz no podía abrirlas (WCAG 2.5.3).",
+   "correccion": "El nombre accesible es el texto visible.",
+   "verificadoPor": [
+    "E2E-40",
+    "E2E-41",
+    "E2E-42",
+    "E2E-54"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-41",
+   "severidad": "Baja",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Pruebas E2E",
+   "causa": "Código",
+   "hallazgo": "Con letra grande en 320 px, un botón largo se salía de la pantalla.",
+   "correccion": "Todo botón tiene como máximo el ancho disponible y su texto pasa a otra línea.",
+   "verificadoPor": [
+    "E2E-45"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-42",
+   "severidad": "Alta",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Revisión del paquete de Android",
+   "causa": "Configuración",
+   "hallazgo": "Dos complementos de audio quitaban el permiso de micrófono del paquete final: Medi no habría podido escuchar en un teléfono",
+   "correccion": "Permiso declarado en la configuración y comprobación automática de los permisos del paquete (flujo Android)",
+   "verificadoPor": [
+    "E2E-59"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-43",
+   "severidad": "Media",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Cobertura de ramas",
+   "causa": "Requisito",
+   "hallazgo": "Medi no entendía la presión dicha de corrido, «mi presión es 12 8»",
+   "correccion": "Acepta las decenas separadas por un espacio",
+   "verificadoPor": [
+    "TC-332"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-44",
+   "severidad": "Alta",
+   "caracteristica": "Protección",
+   "origen": "Cobertura de ramas",
+   "causa": "Requisito",
+   "hallazgo": "«Cita a las 3 mañana» se entendía como las 3 de la madrugada",
+   "correccion": "«Mañana» solo es parte del día después de «de la», «en la» o «por la»",
+   "verificadoPor": [
+    "TC-333",
+    "TC-334"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-45",
+   "severidad": "Alta",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Siembra de errores",
+   "causa": "Pruebas",
+   "hallazgo": "La puerta dejó pasar 2 de 24 fallos sembrados: los dos hacían lenta la app menos de los 2 s de la meta y no producían el daño que describían",
+   "correccion": "Los dos fallos se reformularon para producir el daño descrito y la puerta los rechaza",
+   "verificadoPor": [
+    "E2E-52",
+    "E2E-53"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-46",
+   "severidad": "Alta",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Cobertura de ramas",
+   "causa": "Código",
+   "hallazgo": "Al preguntar por la última presión, Medi respondía con el peso si se había anotado después",
+   "correccion": "La pregunta indica qué medida busca y solo se responde con esa",
+   "verificadoPor": [
+    "TC-330"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-47",
+   "severidad": "Alta",
+   "caracteristica": "Fiabilidad",
+   "origen": "Sesión en Android 16",
+   "causa": "Requisito",
+   "hallazgo": "Sin el permiso de alarma exacta Android puede atrasar un aviso una hora. La app decía «unos minutos» y solo en Ajustes",
+   "correccion": "Hoy lo dice con su medida real y lleva al permiso",
+   "verificadoPor": [
+    "TC-336"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-48",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Sesión en Android 16",
+   "causa": "Datos",
+   "hallazgo": "El ejemplo del buscador de pastillas, L484, no existía en la lista: quien lo copiaba no encontraba nada",
+   "correccion": "El ejemplo es un código real y una prueba lo busca",
+   "verificadoPor": [
+    "TC-322"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-49",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Sesión en Android 16",
+   "causa": "Configuración",
+   "hallazgo": "El aviso mostraba una mancha blanca en lugar del ícono",
+   "correccion": "Ícono propio, blanco y transparente, para la barra de Android",
+   "verificadoPor": [
+    "TC-337"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-50",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Sesión en Android 16",
+   "causa": "Código",
+   "hallazgo": "El dibujo de la introducción y la planta se movían sin parar, contra WCAG 2.2.2",
+   "correccion": "Un solo movimiento de menos de 5 segundos",
+   "verificadoPor": [
+    "E2E-85"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-51",
+   "severidad": "Baja",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Sesión en Android 16",
+   "causa": "Código",
+   "hallazgo": "Textos raros: «Cada 1 horas», «en 0 min» y «7:00 a. m..»",
+   "correccion": "«Cada hora», «ahora» y un solo punto",
+   "verificadoPor": [
+    "TC-329",
+    "TC-338"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-52",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Revisión de capturas",
+   "causa": "Código",
+   "hallazgo": "En español, con letra grande o un teléfono angosto, «8:00 p. m.» se partía en dos líneas. La prueba solo miraba el inglés",
+   "correccion": "La hora no se parte y su tamaño se ajusta; la prueba la mide en español en cuatro anchos",
+   "verificadoPor": [
+    "E2E-45"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-53",
+   "severidad": "Alta",
+   "caracteristica": "Mantenibilidad",
+   "origen": "Inyección de fallos",
+   "causa": "Pruebas",
+   "hallazgo": "Con cobertura de más del 90 % en cada capa, las pruebas notaban solo el 61,8 % de los defectos del asistente, el 62,0 % de la imagen, el 68,5 % de los archivos, el 73,7 % del almacenamiento y el 77,2 % del catálogo",
+   "correccion": "38 pruebas de límites, escritas a partir de cada defecto no detectado; valores de referencia calculados con otro programa",
+   "verificadoPor": [
+    "TC-339",
+    "TC-340",
+    "TC-341",
+    "TC-342",
+    "TC-343",
+    "TC-344",
+    "TC-345",
+    "TC-346",
+    "TC-347",
+    "TC-348",
+    "TC-349",
+    "TC-350",
+    "TC-351",
+    "TC-352",
+    "TC-353",
+    "TC-354",
+    "TC-355",
+    "TC-356",
+    "TC-357",
+    "TC-358",
+    "TC-359",
+    "TC-360",
+    "TC-361",
+    "TC-362",
+    "TC-363",
+    "TC-364",
+    "TC-365",
+    "TC-366",
+    "TC-367",
+    "TC-368",
+    "TC-369",
+    "TC-370",
+    "TC-371",
+    "TC-372",
+    "TC-373",
+    "TC-374",
+    "TC-375",
+    "TC-376"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-54",
+   "severidad": "Media",
+   "caracteristica": "Flexibilidad",
+   "origen": "GitHub Actions, Windows limpio",
+   "causa": "Configuración",
+   "hallazgo": "MediFacil.bat, copiado solo en otra PC, no podía descomprimir el proyecto: las rutas pasaban del límite de PowerShell 5.1",
+   "correccion": "Descarga y descompresión con curl y tar, que vienen con Windows; un flujo repite la prueba en una máquina sin Node.js ni Git",
+   "verificadoPor": [
+    "TC-377"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-55",
+   "severidad": "Media",
+   "caracteristica": "Flexibilidad",
+   "origen": "GitHub Actions, Windows limpio",
+   "causa": "Configuración",
+   "hallazgo": "El menú abierto desde PowerShell 7 no podía comprobar la huella de Node.js: PowerShell 5.1 recibía la ruta de módulos de la otra versión",
+   "correccion": "El lanzador borra esa variable antes de abrir el menú",
+   "verificadoPor": [
+    "TC-377"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-56",
+   "severidad": "Alta",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Grabación del video con la aplicación real",
+   "causa": "Requisito",
+   "hallazgo": "«Amoxicilina 500 cada 8 horas», dicho sin «mg», se proponía como «Amoxicilina»: la concentración desaparecía sin aviso",
+   "correccion": "El número se conserva como se dijo, sin inventar la unidad, y la persona lo confirma antes de guardar",
+   "verificadoPor": [
+    "TC-378"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-57",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Puerta de calidad, prueba de punta a punta",
+   "causa": "Código",
+   "hallazgo": "El tablero lleno de datos tenía tablas que solo se podían desplazar con el ratón; con el tablero vacío no se notaba",
+   "correccion": "Las tablas con desplazamiento reciben el foco del teclado y tienen nombre",
+   "verificadoPor": [
+    "E2E-57"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  }
+ ],
+ "riesgos": [
+  {
+   "id": "RI-01",
+   "riesgo": "Un aviso no llega a su hora",
+   "causa": "Ahorro de batería, límite de avisos del sistema, permiso negado",
+   "severidad": 5,
+   "ocurrencia": 4,
+   "deteccion": 4,
+   "control": "Alarma exacta, aviso de renovación, estado del permiso visible en Hoy",
+   "evidencia": [
+    "TC-118",
+    "TC-119",
+    "TC-120",
+    "TC-163",
+    "TC-165",
+    "E2E-31",
+    "E2E-32"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 3,
+   "residual": "Algunos fabricantes cierran apps en segundo plano: falta medir en teléfonos reales.",
+   "npr": 80,
+   "nprResidual": 30
+  },
+  {
+   "id": "RI-02",
+   "riesgo": "La persona toma una dosis doble",
+   "causa": "Registro adelantado o toque repetido; la app no recuerda lo ya tomado",
+   "severidad": 5,
+   "ocurrencia": 3,
+   "deteccion": 3,
+   "control": "Confirmación antes de una dosis adelantada, un registro por toque, deshacer",
+   "evidencia": [
+    "TC-173",
+    "E2E-07",
+    "E2E-08"
+   ],
+   "ocurrenciaResidual": 1,
+   "deteccionResidual": 2,
+   "residual": "La app registra lo que la persona dice, no lo que toma.",
+   "npr": 45,
+   "nprResidual": 10
+  },
+  {
+   "id": "RI-03",
+   "riesgo": "El médico decide con una adherencia falsa",
+   "causa": "Dosis perdidas que no existieron, muestra mezclada, registros tardíos",
+   "severidad": 4,
+   "ocurrencia": 4,
+   "deteccion": 4,
+   "control": "Definición única de adherencia, muestra declarada, registros tardíos contados aparte",
+   "evidencia": [
+    "TC-67",
+    "TC-68",
+    "TC-69",
+    "TC-70",
+    "TC-113",
+    "TC-114",
+    "TC-115",
+    "TC-122",
+    "TC-123",
+    "TC-124",
+    "E2E-17"
+   ],
+   "ocurrenciaResidual": 1,
+   "deteccionResidual": 2,
+   "residual": "El autorreporte sobreestima la adherencia; el reporte lo advierte.",
+   "npr": 64,
+   "nprResidual": 8
+  },
+  {
+   "id": "RI-04",
+   "riesgo": "La foto se lee mal y se registra otra medicina",
+   "causa": "Reflejos, letra pequeña, nombres parecidos",
+   "severidad": 5,
+   "ocurrencia": 3,
+   "deteccion": 3,
+   "control": "Solo nombres del catálogo oficial, nada se guarda sin revisión, nombres cortos sin tolerancia a errores",
+   "evidencia": [
+    "TC-214",
+    "TC-215",
+    "TC-216",
+    "TC-217",
+    "TC-226",
+    "TC-227",
+    "E2E-10",
+    "E2E-11"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 2,
+   "residual": "La concentración puede leerse mal: por eso la persona revisa siempre.",
+   "npr": 45,
+   "nprResidual": 20
+  },
+  {
+   "id": "RI-05",
+   "riesgo": "La persona cree que no hay interacción porque la app no avisó",
+   "causa": "Catálogo limitado a 105 principios activos",
+   "severidad": 5,
+   "ocurrencia": 3,
+   "deteccion": 4,
+   "control": "Lo que no está en el catálogo se muestra como no revisado; el texto pide consultar",
+   "evidencia": [
+    "TC-233",
+    "E2E-15"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 2,
+   "residual": "Falta la revisión de un químico farmacéutico.",
+   "npr": 60,
+   "nprResidual": 20
+  },
+  {
+   "id": "RI-06",
+   "riesgo": "La persona suspende un tratamiento por un aviso",
+   "causa": "Texto alarmante o sin contexto",
+   "severidad": 5,
+   "ocurrencia": 2,
+   "deteccion": 3,
+   "control": "Se cita la etiqueta, se pide consultar al médico y nunca se ordena suspender",
+   "evidencia": [
+    "E2E-14"
+   ],
+   "ocurrenciaResidual": 1,
+   "deteccionResidual": 2,
+   "residual": "Falta probar la comprensión con usuarios.",
+   "npr": 30,
+   "nprResidual": 10
+  },
+  {
+   "id": "RI-07",
+   "riesgo": "Se pierden registros",
+   "causa": "Almacenamiento lleno o bloqueado, actualización, cambio de teléfono",
+   "severidad": 4,
+   "ocurrencia": 3,
+   "deteccion": 4,
+   "control": "Guardar antes de mostrar, migraciones probadas, copia que se comprueba al recuperar",
+   "evidencia": [
+    "TC-139",
+    "TC-140",
+    "TC-141",
+    "TC-142",
+    "TC-143",
+    "TC-144",
+    "TC-145",
+    "TC-146",
+    "TC-147",
+    "TC-148",
+    "TC-149",
+    "TC-150",
+    "TC-151",
+    "TC-152",
+    "TC-153",
+    "TC-154",
+    "TC-155",
+    "TC-156",
+    "TC-157",
+    "TC-177",
+    "TC-240",
+    "E2E-22",
+    "E2E-47"
+   ],
+   "ocurrenciaResidual": 1,
+   "deteccionResidual": 2,
+   "residual": "Sin copia, perder el teléfono es perder los datos.",
+   "npr": 48,
+   "nprResidual": 8
+  },
+  {
+   "id": "RI-08",
+   "riesgo": "Salen datos de salud del dispositivo",
+   "causa": "Servicios de terceros, código malicioso, voces en línea",
+   "severidad": 4,
+   "ocurrencia": 2,
+   "deteccion": 3,
+   "control": "Sin servidor propio ni de terceros, política de contenido que bloquea el envío, voces locales",
+   "evidencia": [
+    "TC-236",
+    "E2E-28",
+    "E2E-49",
+    "E2E-50",
+    "E2E-51"
+   ],
+   "ocurrenciaResidual": 1,
+   "deteccionResidual": 1,
+   "residual": "Quien tenga el teléfono desbloqueado puede ver los datos.",
+   "npr": 24,
+   "nprResidual": 4
+  },
+  {
+   "id": "RI-09",
+   "riesgo": "La estimación de olvidos da confianza falsa o alarma de más",
+   "causa": "Modelo entrenado con pacientes simulados, poco historial",
+   "severidad": 3,
+   "ocurrencia": 3,
+   "deteccion": 3,
+   "control": "Sin estimación con menos de 14 dosis, razones visibles, error medido, se puede apagar; nunca quita avisos",
+   "evidencia": [
+    "TC-182",
+    "TC-194",
+    "TC-197",
+    "E2E-19",
+    "E2E-20"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 2,
+   "residual": "Falta validar con pacientes reales.",
+   "npr": 27,
+   "nprResidual": 12
+  },
+  {
+   "id": "RI-10",
+   "riesgo": "Un adulto mayor no logra usar la app",
+   "causa": "Letra pequeña, controles juntos, palabras técnicas",
+   "severidad": 3,
+   "ocurrencia": 3,
+   "deteccion": 3,
+   "control": "WCAG 2.2 AA, texto grande, voz, color y forma por medicina, video de ayuda",
+   "evidencia": [
+    "E2E-40",
+    "E2E-41",
+    "E2E-42",
+    "E2E-43",
+    "E2E-44",
+    "E2E-45",
+    "E2E-24",
+    "E2E-30"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 2,
+   "residual": "Las pruebas automáticas no reemplazan a personas: ver el plan de usabilidad.",
+   "npr": 27,
+   "nprResidual": 12
+  },
+  {
+   "id": "RI-11",
+   "riesgo": "La puerta de calidad aprueba un producto roto",
+   "causa": "Pruebas solo del dominio, métricas fáciles de cumplir",
+   "severidad": 4,
+   "ocurrencia": 4,
+   "deteccion": 5,
+   "control": "Mutación en todas las capas y defectos sembrados que la puerta debe rechazar",
+   "evidencia": [
+    "MA-2",
+    "MA-5"
+   ],
+   "ocurrenciaResidual": 1,
+   "deteccionResidual": 2,
+   "residual": "Lo que solo ocurre en un teléfono real sigue fuera de la puerta.",
+   "npr": 80,
+   "nprResidual": 8
+  },
+  {
+   "id": "RI-12",
+   "riesgo": "Medi entiende otra cosa y guarda un dato clínico equivocado",
+   "causa": "Ruido, acento, nombres parecidos, números dichos con palabras",
+   "severidad": 5,
+   "ocurrencia": 4,
+   "deteccion": 4,
+   "control": "Repite el cambio exacto y espera el «sí», compara varias versiones de lo oído, pregunta lo que falta, límites de cada valor y deshacer",
+   "evidencia": [
+    "TC-305",
+    "TC-307",
+    "TC-308",
+    "TC-311",
+    "TC-314",
+    "TC-328",
+    "E2E-58",
+    "E2E-67",
+    "E2E-68"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 2,
+   "residual": "Una persona puede decir «sí» sin leer ni escuchar: falta medirlo con adultos mayores.",
+   "npr": 80,
+   "nprResidual": 20
+  },
+  {
+   "id": "RI-13",
+   "riesgo": "Una persona toma una pastilla equivocada porque la app dijo que se parece",
+   "causa": "Muchas pastillas son blancas y redondas; las fotos son de productos de Estados Unidos",
+   "severidad": 5,
+   "ocurrencia": 3,
+   "deteccion": 4,
+   "control": "Siempre «se parece», advertencia visible, el código impreso como vía principal y nunca una identificación",
+   "evidencia": [
+    "TC-318",
+    "TC-322",
+    "E2E-81",
+    "E2E-82"
+   ],
+   "ocurrenciaResidual": 2,
+   "deteccionResidual": 3,
+   "residual": "Por el aspecto solo, la pastilla correcta queda primera en 6,6 % de las fotos: la función orienta, no identifica.",
+   "npr": 60,
+   "nprResidual": 30
+  }
+ ],
+ "codigo": {
+  "files": 99,
+  "loc": 10914,
+  "ncloc": 9383,
+  "cloc": 699,
+  "blank": 832,
+  "commentDensity": 0.064,
+  "functions": 1674,
+  "avgCC": 1.92,
+  "maxCC": 15,
+  "maxND": 3,
+  "functionsOverCC10": 10,
+  "functionsOverND5": 0,
+  "capas": [
+   {
+    "capa": "ui",
+    "archivos": 40,
+    "lineas": 3917
+   },
+   {
+    "capa": "ai",
+    "archivos": 3,
+    "lineas": 125
+   },
+   {
+    "capa": "application",
+    "archivos": 2,
+    "lineas": 247
+   },
+   {
+    "capa": "assistant",
+    "archivos": 4,
+    "lineas": 515
+   },
+   {
+    "capa": "data",
+    "archivos": 1,
+    "lineas": 52
+   },
+   {
+    "capa": "domain",
+    "archivos": 11,
+    "lineas": 748
+   },
+   {
+    "capa": "i18n",
+    "archivos": 5,
+    "lineas": 830
+   },
+   {
+    "capa": "interop",
+    "archivos": 6,
+    "lineas": 239
+   },
+   {
+    "capa": "knowledge",
+    "archivos": 3,
+    "lineas": 153
+   },
+   {
+    "capa": "notifications",
+    "archivos": 5,
+    "lineas": 130
+   },
+   {
+    "capa": "platform",
+    "archivos": 10,
+    "lineas": 1937
+   },
+   {
+    "capa": "storage",
+    "archivos": 6,
+    "lineas": 216
+   },
+   {
+    "capa": "vision",
+    "archivos": 3,
+    "lineas": 274
+   }
+  ]
+ }
+}

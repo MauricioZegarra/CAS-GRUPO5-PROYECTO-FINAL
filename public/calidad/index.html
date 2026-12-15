@@ -1,1 +1,192 @@
-<!DOCTYPE html><html lang="es"><meta name="viewport" content="width=device-width"><title>Tablero</title><main><h1>Tablero de calidad de MediFácil</h1></main></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tablero de calidad - MediFácil</title>
+<link rel="icon" href="/icon-192.png">
+<style>
+:root { --page: #F2F8F7; --card: #FFFFFF; --ink: #12304A; --soft: #4A6274; --line: #D7E4E4; --bar: #007A73; --before: #8A9BA8; --good: #0B6B3A; --good-bg: #DDF3E6; --bad: #A3261B; --bad-bg: #FBE3E0; --goal: #B3402E; }
+@media (prefers-color-scheme: dark) { :root { --page: #0B1B22; --card: #142A32; --ink: #F0F8F8; --soft: #B3C8CD; --line: #2C4A54; --bar: #2FA69C; --before: #7E939C; --good: #8BE0AE; --good-bg: #12402A; --bad: #FFB3A8; --bad-bg: #4A2822; --goal: #FF9C8A; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -.02em; }
+h2 { font-size: 23px; line-height: 1.25; margin: 0 0 6px; }
+h3 { font-size: 18px; margin: 22px 0 6px; }
+p { margin: 0 0 12px; max-width: 72ch; } .soft { color: var(--soft); }
+a { color: var(--bar); } a:focus-visible { outline: 3px solid var(--bar); outline-offset: 3px; border-radius: 4px; }
+.verdict { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 24px; padding: 26px 0 30px; border-bottom: 2px solid var(--line); margin-bottom: 34px; }
+.verdict > div > b { display: block; font-size: 40px; line-height: 1.1; letter-spacing: -.02em; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 22px 0; }
+section.card { background: var(--card); border-radius: 18px; padding: 22px 24px; min-width: 0; } .wide { grid-column: 1 / -1; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; } th { text-align: left; font-weight: 600; color: var(--soft); }
+td, th { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; } td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mark { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 99px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.mark svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.good { color: var(--good); background: var(--good-bg); } .bad { color: var(--bad); background: var(--bad-bg); }
+.chart { width: 100%; height: auto; display: block; margin-top: 10px; } .chart text { font-size: 14px; fill: var(--ink); } .chart .name { fill: var(--soft); } .chart .value { font-variant-numeric: tabular-nums; font-weight: 600; }
+.bar, .after { fill: var(--bar); } .before { fill: var(--before); } .hit { fill: transparent; } g:hover .hit { fill: var(--line); opacity: .45; }
+.after, .before { stroke: var(--card); stroke-width: 2; } .link { stroke: var(--line); stroke-width: 3; } .goal { stroke: var(--goal); stroke-width: 2; stroke-dasharray: 5 4; } .chart .goal-text { fill: var(--goal); font-weight: 600; }
+.legend { display: flex; gap: 20px; font-size: 15px; color: var(--soft); } .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 7px; }
+@media (max-width: 800px) { .verdict, .grid { grid-template-columns: minmax(0, 1fr); } .verdict { gap: 14px; } section.card { padding: 18px 16px; } .risk { min-width: 660px; } }
+@media print { body { background: #fff; } section.card { break-inside: avoid; border: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main>
+<h1>Tablero de calidad de MediFácil</h1>
+<p class="soft">Versión 2.0.0, medida el 15 de diciembre de 2026, 12:21 p. m.. Cada cifra sale de una ejecución real; ninguna se escribe a mano.</p>
+
+<div class="verdict">
+<div><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Puerta aprobada</span><p style="margin-top:10px">Todas las metas se cumplen. Basta una sin cumplir para que la versión no se publique.</p></div>
+<div><b>43 de 43</b>requisitos aceptados</div>
+<div><b>28 de 28</b>metas de calidad alcanzadas</div>
+<div><b>457 de 457</b>pruebas aprobadas, sin reintentos</div>
+</div>
+
+<div class="grid">
+<section class="card"><h2>¿Las pruebas notarían un defecto?</h2><p class="soft">Se cambió el código en 2,563 puntos, uno a la vez. Porcentaje de cambios que hizo fallar alguna prueba, por capa.</p>
+<svg class="chart" viewBox="0 0 560 294" role="img" aria-label="Defectos inyectados detectados por capa">
+<g><title>Estimación: 105 de 107 defectos detectados</title><rect class="hit" x="0" y="0" width="560" height="30"/><text class="name" x="140" y="20" text-anchor="end">Estimación</text><path class="bar" d="M150 7H479.54a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="491.54" y="20">98.1 %</text></g>
+<g><title>Avisos: 66 de 68 defectos detectados</title><rect class="hit" x="0" y="30" width="560" height="30"/><text class="name" x="140" y="50" text-anchor="end">Avisos</text><path class="bar" d="M150 37H476.14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="488.14" y="50">97.1 %</text></g>
+<g><title>Casos de uso: 110 de 114 defectos detectados</title><rect class="hit" x="0" y="60" width="560" height="30"/><text class="name" x="140" y="80" text-anchor="end">Casos de uso</text><path class="bar" d="M150 67H474.09999999999997a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="486.09999999999997" y="80">96.5 %</text></g>
+<g><title>Almacenamiento: 55 de 57 defectos detectados</title><rect class="hit" x="0" y="90" width="560" height="30"/><text class="name" x="140" y="110" text-anchor="end">Almacenamiento</text><path class="bar" d="M150 97H474.09999999999997a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="486.09999999999997" y="110">96.5 %</text></g>
+<g><title>assistant: 505 de 534 defectos detectados</title><rect class="hit" x="0" y="120" width="560" height="30"/><text class="name" x="140" y="140" text-anchor="end">assistant</text><path class="bar" d="M150 127H467.64a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="479.64" y="140">94.6 %</text></g>
+<g><title>Catálogo: 170 de 180 defectos detectados</title><rect class="hit" x="0" y="150" width="560" height="30"/><text class="name" x="140" y="170" text-anchor="end">Catálogo</text><path class="bar" d="M150 157H466.96000000000004a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="478.96000000000004" y="170">94.4 %</text></g>
+<g><title>Archivos: 206 de 222 defectos detectados</title><rect class="hit" x="0" y="180" width="560" height="30"/><text class="name" x="140" y="200" text-anchor="end">Archivos</text><path class="bar" d="M150 187H461.52a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="473.52" y="200">92.8 %</text></g>
+<g><title>Reglas: 577 de 633 defectos detectados</title><rect class="hit" x="0" y="210" width="560" height="30"/><text class="name" x="140" y="230" text-anchor="end">Reglas</text><path class="bar" d="M150 217H456.08a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="468.08" y="230">91.2 %</text></g>
+<g><title>Lectura de cajas: 564 de 648 defectos detectados</title><rect class="hit" x="0" y="240" width="560" height="30"/><text class="name" x="140" y="260" text-anchor="end">Lectura de cajas</text><path class="bar" d="M150 247H441.8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="453.8" y="260">87 %</text></g>
+<line class="goal" x1="439" x2="439" y1="0" y2="274"/><text class="goal-text" x="439" y="289" text-anchor="middle">meta 85 %</text>
+</svg></section>
+
+<section class="card"><h2>¿Cuánto código recorren?</h2><p class="soft">Ramas ejecutadas por las pruebas unitarias, por capa. Las pantallas se comprueban con las 80 pruebas de punta a punta.</p>
+<svg class="chart" viewBox="0 0 560 294" role="img" aria-label="Cobertura de ramas por capa">
+<g><title>Estimación: 100 % de las ramas y 100 % de las líneas</title><rect class="hit" x="0" y="0" width="560" height="30"/><text class="name" x="140" y="20" text-anchor="end">Estimación</text><path class="bar" d="M150 7H486a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="498" y="20">100 %</text></g>
+<g><title>Catálogo: 100 % de las ramas y 100 % de las líneas</title><rect class="hit" x="0" y="30" width="560" height="30"/><text class="name" x="140" y="50" text-anchor="end">Catálogo</text><path class="bar" d="M150 37H486a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="498" y="50">100 %</text></g>
+<g><title>Avisos: 100 % de las ramas y 100 % de las líneas</title><rect class="hit" x="0" y="60" width="560" height="30"/><text class="name" x="140" y="80" text-anchor="end">Avisos</text><path class="bar" d="M150 67H486a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="498" y="80">100 %</text></g>
+<g><title>Archivos: 99.5 % de las ramas y 100 % de las líneas</title><rect class="hit" x="0" y="90" width="560" height="30"/><text class="name" x="140" y="110" text-anchor="end">Archivos</text><path class="bar" d="M150 97H484.3a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="496.3" y="110">99.5 %</text></g>
+<g><title>Reglas: 98.7 % de las ramas y 100 % de las líneas</title><rect class="hit" x="0" y="120" width="560" height="30"/><text class="name" x="140" y="140" text-anchor="end">Reglas</text><path class="bar" d="M150 127H481.58a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="493.58" y="140">98.7 %</text></g>
+<g><title>Lectura de cajas: 98.4 % de las ramas y 100 % de las líneas</title><rect class="hit" x="0" y="150" width="560" height="30"/><text class="name" x="140" y="170" text-anchor="end">Lectura de cajas</text><path class="bar" d="M150 157H480.56000000000006a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="492.56000000000006" y="170">98.4 %</text></g>
+<g><title>Casos de uso: 98 % de las ramas y 100 % de las líneas</title><rect class="hit" x="0" y="180" width="560" height="30"/><text class="name" x="140" y="200" text-anchor="end">Casos de uso</text><path class="bar" d="M150 187H479.2a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="491.2" y="200">98 %</text></g>
+<g><title>assistant: 98 % de las ramas y 100 % de las líneas</title><rect class="hit" x="0" y="210" width="560" height="30"/><text class="name" x="140" y="230" text-anchor="end">assistant</text><path class="bar" d="M150 217H479.2a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="491.2" y="230">98 %</text></g>
+<g><title>Almacenamiento: 97.4 % de las ramas y 100 % de las líneas</title><rect class="hit" x="0" y="240" width="560" height="30"/><text class="name" x="140" y="260" text-anchor="end">Almacenamiento</text><path class="bar" d="M150 247H477.16a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="489.16" y="260">97.4 %</text></g>
+<line class="goal" x1="456" x2="456" y1="0" y2="274"/><text class="goal-text" x="456" y="289" text-anchor="middle">meta 90 %</text>
+</svg></section>
+
+<section class="card wide"><h2>¿La puerta rechaza un producto roto?</h2><p class="soft">Se sembró un fallo grave a la vez en una copia. Rechazados: 24 de 24.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Fallos sembrados"><table><thead><tr><th>Fallo sembrado</th><th>Capa</th><th>Resultado</th><th>Lo detectó</th></tr></thead><tbody>
+<tr><td>Ningún aviso llega al teléfono</td><td>Avisos</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Unitarias</td></tr>
+<tr><td>Los avisos viejos no se quitan: suenan dosis ya tomadas</td><td>Avisos</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Unitarias</td></tr>
+<tr><td>Falta el canal de Android: el sistema no muestra los avisos</td><td>Avisos</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Unitarias</td></tr>
+<tr><td>Un permiso negado se informa como concedido</td><td>Avisos</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Unitarias</td></tr>
+<tr><td>SQLite no guarda la dosis registrada</td><td>Almacenamiento</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Unitarias</td></tr>
+<tr><td>SQLite deja las dosis de una medicina eliminada</td><td>Almacenamiento</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Unitarias</td></tr>
+<tr><td>El navegador no guarda la dosis registrada</td><td>Almacenamiento</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Unitarias</td></tr>
+<tr><td>Una dosis se declara perdida a los 90 minutos y no a los 60</td><td>Dominio</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Unitarias</td></tr>
+<tr><td>El botón Omitir registra la dosis como tomada</td><td>Pantallas</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Punta a punta</td></tr>
+<tr><td>La app envía datos a otro servidor al abrir</td><td>Pantallas</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Punta a punta</td></tr>
+<tr><td>Los botones pierden el nombre que lee el lector de pantalla</td><td>Pantallas</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Análisis estático</td></tr>
+<tr><td>Texto ilegible en modo noche</td><td>Pantallas</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Unitarias</td></tr>
+<tr><td>Registrar una dosis congela la pantalla unos segundos</td><td>Pantallas</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Punta a punta</td></tr>
+<tr><td>Falta un texto en español</td><td>Textos</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Tipos</td></tr>
+<tr><td>Se publica sin política de contenido</td><td>Despliegue</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Punta a punta</td></tr>
+<tr><td>Sin internet la app no abre</td><td>Despliegue</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Punta a punta</td></tr>
+<tr><td>Con un año de historial la app tarda más de 2 segundos</td><td>Dominio</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Punta a punta</td></tr>
+<tr><td>La lectura de la caja inventa un nombre que no está en el catálogo</td><td>Lectura</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Unitarias</td></tr>
+<tr><td>Medi guarda el cambio sin esperar el «sí»</td><td>Pantallas</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Punta a punta</td></tr>
+<tr><td>Se permite otra toma sin esperar las horas indicadas</td><td>Dominio</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Unitarias</td></tr>
+<tr><td>Una emergencia dicha a Medi se trata como una frase cualquiera</td><td>Asistente</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Análisis estático</td></tr>
+<tr><td>El enlace de la familia envía el día al servidor</td><td>Formatos</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Unitarias</td></tr>
+<tr><td>La voz se envía al servicio del navegador sin pedir permiso</td><td>Pantallas</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Punta a punta</td></tr>
+<tr><td>El buscador de pastillas pierde la advertencia</td><td>Pantallas</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Rechazado</span></td><td>Punta a punta</td></tr>
+</tbody></table></div></section>
+
+<section class="card wide"><h2>Riesgos para la persona, antes y después de los controles</h2><p class="soft">Severidad × ocurrencia × detección. Menos es mejor. Son valores de juicio, sin datos de campo.</p>
+<div class="legend"><span><i style="background:var(--before)"></i>Sin controles</span><span><i style="background:var(--bar)"></i>Con controles</span></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Riesgos para la persona"><div class="risk"><svg class="chart" viewBox="0 0 760 422" role="img" aria-label="Nivel de cada riesgo antes y después de sus controles">
+<g><title>RI-01 Un aviso no llega a su hora: de 80 a 30. Algunos fabricantes cierran apps en segundo plano: falta medir en teléfonos reales.</title><rect class="hit" x="0" y="0" width="760" height="32"/><text class="name" x="278" y="20" text-anchor="end">Un aviso no llega a su hora</text><line class="link" x1="451.25" x2="720" y1="16" y2="16"/><circle class="before" cx="720" cy="16" r="6"/><circle class="after" cx="451.25" cy="16" r="6"/><text class="value" x="731" y="20">80</text><text class="value" x="440.25" y="20" text-anchor="end">30</text></g>
+<g><title>RI-11 La puerta de calidad aprueba un producto roto: de 80 a 8. Lo que solo ocurre en un teléfono real sigue fuera de la puerta.</title><rect class="hit" x="0" y="32" width="760" height="32"/><text class="name" x="278" y="52" text-anchor="end">La puerta de calidad aprueba un producto…</text><line class="link" x1="333" x2="720" y1="48" y2="48"/><circle class="before" cx="720" cy="48" r="6"/><circle class="after" cx="333" cy="48" r="6"/><text class="value" x="731" y="52">80</text><text class="value" x="322" y="52" text-anchor="end">8</text></g>
+<g><title>RI-12 Medi entiende otra cosa y guarda un dato clínico equivocado: de 80 a 20. Una persona puede decir «sí» sin leer ni escuchar: falta medirlo con adultos mayores.</title><rect class="hit" x="0" y="64" width="760" height="32"/><text class="name" x="278" y="84" text-anchor="end">Medi entiende otra cosa y guarda un dato…</text><line class="link" x1="397.5" x2="720" y1="80" y2="80"/><circle class="before" cx="720" cy="80" r="6"/><circle class="after" cx="397.5" cy="80" r="6"/><text class="value" x="731" y="84">80</text><text class="value" x="386.5" y="84" text-anchor="end">20</text></g>
+<g><title>RI-03 El médico decide con una adherencia falsa: de 64 a 8. El autorreporte sobreestima la adherencia; el reporte lo advierte.</title><rect class="hit" x="0" y="96" width="760" height="32"/><text class="name" x="278" y="116" text-anchor="end">El médico decide con una adherencia falsa</text><line class="link" x1="333" x2="634" y1="112" y2="112"/><circle class="before" cx="634" cy="112" r="6"/><circle class="after" cx="333" cy="112" r="6"/><text class="value" x="645" y="116">64</text><text class="value" x="322" y="116" text-anchor="end">8</text></g>
+<g><title>RI-05 La persona cree que no hay interacción porque la app no avisó: de 60 a 20. Falta la revisión de un químico farmacéutico.</title><rect class="hit" x="0" y="128" width="760" height="32"/><text class="name" x="278" y="148" text-anchor="end">La persona cree que no hay interacción po…</text><line class="link" x1="397.5" x2="612.5" y1="144" y2="144"/><circle class="before" cx="612.5" cy="144" r="6"/><circle class="after" cx="397.5" cy="144" r="6"/><text class="value" x="623.5" y="148">60</text><text class="value" x="386.5" y="148" text-anchor="end">20</text></g>
+<g><title>RI-13 Una persona toma una pastilla equivocada porque la app dijo que se parece: de 60 a 30. Por el aspecto solo, la pastilla correcta queda primera en 6,6 % de las fotos: la función orienta, no identifica.</title><rect class="hit" x="0" y="160" width="760" height="32"/><text class="name" x="278" y="180" text-anchor="end">Una persona toma una pastilla equivocada…</text><line class="link" x1="451.25" x2="612.5" y1="176" y2="176"/><circle class="before" cx="612.5" cy="176" r="6"/><circle class="after" cx="451.25" cy="176" r="6"/><text class="value" x="623.5" y="180">60</text><text class="value" x="440.25" y="180" text-anchor="end">30</text></g>
+<g><title>RI-07 Se pierden registros: de 48 a 8. Sin copia, perder el teléfono es perder los datos.</title><rect class="hit" x="0" y="192" width="760" height="32"/><text class="name" x="278" y="212" text-anchor="end">Se pierden registros</text><line class="link" x1="333" x2="548" y1="208" y2="208"/><circle class="before" cx="548" cy="208" r="6"/><circle class="after" cx="333" cy="208" r="6"/><text class="value" x="559" y="212">48</text><text class="value" x="322" y="212" text-anchor="end">8</text></g>
+<g><title>RI-02 La persona toma una dosis doble: de 45 a 10. La app registra lo que la persona dice, no lo que toma.</title><rect class="hit" x="0" y="224" width="760" height="32"/><text class="name" x="278" y="244" text-anchor="end">La persona toma una dosis doble</text><line class="link" x1="343.75" x2="531.875" y1="240" y2="240"/><circle class="before" cx="531.875" cy="240" r="6"/><circle class="after" cx="343.75" cy="240" r="6"/><text class="value" x="542.875" y="244">45</text><text class="value" x="332.75" y="244" text-anchor="end">10</text></g>
+<g><title>RI-04 La foto se lee mal y se registra otra medicina: de 45 a 20. La concentración puede leerse mal: por eso la persona revisa siempre.</title><rect class="hit" x="0" y="256" width="760" height="32"/><text class="name" x="278" y="276" text-anchor="end">La foto se lee mal y se registra otra med…</text><line class="link" x1="397.5" x2="531.875" y1="272" y2="272"/><circle class="before" cx="531.875" cy="272" r="6"/><circle class="after" cx="397.5" cy="272" r="6"/><text class="value" x="542.875" y="276">45</text><text class="value" x="386.5" y="276" text-anchor="end">20</text></g>
+<g><title>RI-06 La persona suspende un tratamiento por un aviso: de 30 a 10. Falta probar la comprensión con usuarios.</title><rect class="hit" x="0" y="288" width="760" height="32"/><text class="name" x="278" y="308" text-anchor="end">La persona suspende un tratamiento por un…</text><line class="link" x1="343.75" x2="451.25" y1="304" y2="304"/><circle class="before" cx="451.25" cy="304" r="6"/><circle class="after" cx="343.75" cy="304" r="6"/><text class="value" x="462.25" y="308">30</text><text class="value" x="332.75" y="308" text-anchor="end">10</text></g>
+<g><title>RI-09 La estimación de olvidos da confianza falsa o alarma de más: de 27 a 12. Falta validar con pacientes reales.</title><rect class="hit" x="0" y="320" width="760" height="32"/><text class="name" x="278" y="340" text-anchor="end">La estimación de olvidos da confianza fal…</text><line class="link" x1="354.5" x2="435.125" y1="336" y2="336"/><circle class="before" cx="435.125" cy="336" r="6"/><circle class="after" cx="354.5" cy="336" r="6"/><text class="value" x="446.125" y="340">27</text><text class="value" x="343.5" y="340" text-anchor="end">12</text></g>
+<g><title>RI-10 Un adulto mayor no logra usar la app: de 27 a 12. Las pruebas automáticas no reemplazan a personas: ver el plan de usabilidad.</title><rect class="hit" x="0" y="352" width="760" height="32"/><text class="name" x="278" y="372" text-anchor="end">Un adulto mayor no logra usar la app</text><line class="link" x1="354.5" x2="435.125" y1="368" y2="368"/><circle class="before" cx="435.125" cy="368" r="6"/><circle class="after" cx="354.5" cy="368" r="6"/><text class="value" x="446.125" y="372">27</text><text class="value" x="343.5" y="372" text-anchor="end">12</text></g>
+<g><title>RI-08 Salen datos de salud del dispositivo: de 24 a 4. Quien tenga el teléfono desbloqueado puede ver los datos.</title><rect class="hit" x="0" y="384" width="760" height="32"/><text class="name" x="278" y="404" text-anchor="end">Salen datos de salud del dispositivo</text><line class="link" x1="311.5" x2="419" y1="400" y2="400"/><circle class="before" cx="419" cy="400" r="6"/><circle class="after" cx="311.5" cy="400" r="6"/><text class="value" x="430" y="404">24</text><text class="value" x="300.5" y="404" text-anchor="end">4</text></g>
+</svg></div></div></section>
+
+<section class="card"><h2>Defectos por causa</h2><p class="soft">57 registrados, 0 abiertos.</p>
+<svg class="chart" viewBox="0 0 560 216" role="img" aria-label="Defectos por causa">
+<g><title>Código: 20</title><rect class="hit" x="0" y="0" width="560" height="30"/><text class="name" x="140" y="20" text-anchor="end">Código</text><path class="bar" d="M150 7H486a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="498" y="20">20</text></g>
+<g><title>Requisito: 12</title><rect class="hit" x="0" y="30" width="560" height="30"/><text class="name" x="140" y="50" text-anchor="end">Requisito</text><path class="bar" d="M150 37H350a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="362" y="50">12</text></g>
+<g><title>Diseño: 8</title><rect class="hit" x="0" y="60" width="560" height="30"/><text class="name" x="140" y="80" text-anchor="end">Diseño</text><path class="bar" d="M150 67H282a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="294" y="80">8</text></g>
+<g><title>Configuración: 6</title><rect class="hit" x="0" y="90" width="560" height="30"/><text class="name" x="140" y="110" text-anchor="end">Configuración</text><path class="bar" d="M150 97H248a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="260" y="110">6</text></g>
+<g><title>Pruebas: 5</title><rect class="hit" x="0" y="120" width="560" height="30"/><text class="name" x="140" y="140" text-anchor="end">Pruebas</text><path class="bar" d="M150 127H231a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="243" y="140">5</text></g>
+<g><title>Dependencias: 4</title><rect class="hit" x="0" y="150" width="560" height="30"/><text class="name" x="140" y="170" text-anchor="end">Dependencias</text><path class="bar" d="M150 157H214a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="226" y="170">4</text></g>
+<g><title>Datos: 2</title><rect class="hit" x="0" y="180" width="560" height="30"/><text class="name" x="140" y="200" text-anchor="end">Datos</text><path class="bar" d="M150 187H180a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="192" y="200">2</text></g>
+
+</svg></section>
+
+<section class="card"><h2>Defectos por severidad</h2><p class="soft">Los críticos eran datos falsos, pérdida de registros o avisos que no llegaban.</p>
+<svg class="chart" viewBox="0 0 560 126" role="img" aria-label="Defectos por severidad">
+<g><title>Crítica: 3</title><rect class="hit" x="0" y="0" width="560" height="30"/><text class="name" x="140" y="20" text-anchor="end">Crítica</text><path class="bar" d="M150 7H188.5a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="200.5" y="20">3</text></g>
+<g><title>Alta: 24</title><rect class="hit" x="0" y="30" width="560" height="30"/><text class="name" x="140" y="50" text-anchor="end">Alta</text><path class="bar" d="M150 37H486a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="498" y="50">24</text></g>
+<g><title>Media: 22</title><rect class="hit" x="0" y="60" width="560" height="30"/><text class="name" x="140" y="80" text-anchor="end">Media</text><path class="bar" d="M150 67H457.66666666666663a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="469.66666666666663" y="80">22</text></g>
+<g><title>Baja: 8</title><rect class="hit" x="0" y="90" width="560" height="30"/><text class="name" x="140" y="110" text-anchor="end">Baja</text><path class="bar" d="M150 97H259.3333333333333a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H150z"/><text class="value" x="271.3333333333333" y="110">8</text></g>
+
+</svg></section>
+
+<section class="card wide"><h2>Metas del modelo ISO/IEC 25010:2023</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Medidas del modelo"><table><thead><tr><th>Característica</th><th>Medida</th><th>Meta</th><th>Valor</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Adecuación funcional</td><td>Requisitos aceptados</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Adecuación funcional</td><td>Pruebas aprobadas</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Adecuación funcional</td><td>Exactitud del calendario</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Adecuación funcional</td><td>Frases que Medi convierte en el cambio exacto</td><td class="num">≥ 95 %</td><td class="num">98.6 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Fiabilidad</td><td>Repetibilidad de las pruebas E2E</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Fiabilidad</td><td>Fallos provocados que la app soporta</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Fiabilidad</td><td>Datos conservados</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Capacidad de interacción</td><td>Toques para registrar con una frase</td><td class="num">≤ 3 toques</td><td class="num">3 toques</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Capacidad de interacción</td><td>Toques para registrar paso a paso</td><td class="num">≤ 7 toques</td><td class="num">7 toques</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Capacidad de interacción</td><td>Pantallas sin hallazgos de accesibilidad</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Capacidad de interacción</td><td>Contraste, tamaño, teclado y reflujo</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Capacidad de interacción</td><td>Acciones riesgosas protegidas</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Seguridad</td><td>Datos enviados fuera del dispositivo</td><td class="num">≤ 0 peticiones</td><td class="num">0 peticiones</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Seguridad</td><td>Vulnerabilidades conocidas</td><td class="num">≤ 0 hallazgos</td><td class="num">0 hallazgos</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Seguridad</td><td>Ataques rechazados</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Protección</td><td>Controles de riesgo verificados</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Protección</td><td>Cambios equivocados que Medi llega a proponer</td><td class="num">≤ 3 %</td><td class="num">1.7 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Protección</td><td>Mayor riesgo residual</td><td class="num">≤ 30 NPR</td><td class="num">30 NPR</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Eficiencia de desempeño</td><td>Respuesta más lenta</td><td class="num">≤ 2,000 ms</td><td class="num">240 ms</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Eficiencia de desempeño</td><td>Respuesta con un año de historial</td><td class="num">≤ 2,000 ms</td><td class="num">323 ms</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Eficiencia de desempeño</td><td>Descarga de la primera visita</td><td class="num">≤ 1,000 KB</td><td class="num">569 KB</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Mantenibilidad</td><td>Cobertura de ramas de la peor capa</td><td class="num">≥ 90 %</td><td class="num">97.4 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Mantenibilidad</td><td>Defectos inyectados detectados en la peor capa</td><td class="num">≥ 85 %</td><td class="num">87 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Mantenibilidad</td><td>Hallazgos de análisis estático</td><td class="num">≤ 0 hallazgos</td><td class="num">0 hallazgos</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Mantenibilidad</td><td>Complejidad ciclomática máxima de la lógica</td><td class="num">≤ 10</td><td class="num">10</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Mantenibilidad</td><td>Fallos graves que la puerta rechaza</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Compatibilidad</td><td>Formatos estándar válidos</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+<tr><td>Flexibilidad</td><td>Formatos de pantalla con las mismas tareas</td><td class="num">≥ 100 %</td><td class="num">100 %</td><td><span class="mark good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Cumple</span></td></tr>
+</tbody></table></div></section>
+
+<section class="card wide"><h2>Lo que este tablero no puede afirmar</h2><p class="soft">Estas preguntas necesitan personas, teléfonos o especialistas. Están planificadas, no medidas.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Lo que falta medir"><table><thead><tr><th>Pregunta</th><th>Por qué falta</th><th>Cómo se medirá</th></tr></thead><tbody>
+<tr><td>Entrega del aviso en teléfonos reales</td><td>Depende del fabricante y del ahorro de batería</td><td>Protocolo de la sección 7 del plan de pruebas: 3 teléfonos, 20 avisos cada uno</td></tr>
+<tr><td>Facilidad de uso con adultos mayores</td><td>Las pruebas automáticas no reemplazan a personas</td><td>Plan de usabilidad: 5 a 8 participantes, éxito por tarea y SUS</td></tr>
+<tr><td>Exactitud clínica de los avisos entre medicinas</td><td>Hace falta un químico farmacéutico</td><td>Ficha de anotación de research/out</td></tr>
+<tr><td>Acierto de la estimación de olvidos en pacientes</td><td>Se evaluó con pacientes simulados</td><td>Estudio con consentimiento y comité de ética</td></tr>
+</tbody></table></div></section>
+</div>
+
+<h2>Documentos</h2>
+<p><a href="https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/blob/feat/medifacil-2.0/docs/calidad/03-requisitos-y-criterios.md">Requisitos y criterios de aceptación</a>, <a href="https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/blob/feat/medifacil-2.0/docs/calidad/04-matriz-de-trazabilidad.md">matriz de trazabilidad</a>, <a href="https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/blob/feat/medifacil-2.0/docs/calidad/05-plan-de-pruebas.md">plan de pruebas</a>, <a href="https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/blob/feat/medifacil-2.0/docs/calidad/06-informe-de-pruebas.md">informe de pruebas</a>, <a href="https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/blob/feat/medifacil-2.0/docs/calidad/07-registro-de-defectos.md">registro de defectos</a> y <a href="https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/blob/feat/medifacil-2.0/docs/calidad/08-riesgos.md">riesgos</a>.</p>
+<p><a href="/">Abrir MediFácil</a></p>
+</main>
+</body>
+</html>
