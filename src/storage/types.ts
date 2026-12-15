@@ -6,14 +6,21 @@ export interface AppData {
   doses: Dose[];
 }
 
-/** Storage layer. Phone: SQLite (repository.ts). Browser: localStorage (repository.web.ts). */
+/**
+ * Storage port. Phone: SQLite (repository.ts). Browser: localStorage (repository.web.ts).
+ * Every write is atomic: it is saved completely or it throws and nothing changes.
+ */
 export interface Repository {
   load(): AppData;
   addMedication(med: Medication, doses: Dose[]): void;
-  /** Saves the status, time and postpone count of one dose (log, undo and snooze). */
-  updateDose(dose: Dose): void;
+  /** Saves an edited medicine; with `doses`, also replaces its whole schedule. */
+  updateMedication(med: Medication, doses?: Dose[]): void;
+  /** Saves one dose (log, undo, snooze) and, when its stock moved, the medicine. */
+  updateDose(dose: Dose, med?: Medication): void;
   removeMedication(medicationId: string): void;
-  /** Language, day/night mode and introduction as JSON text; null before the first save. */
+  /** Replaces everything: restore a backup or clear the data. */
+  replaceAll(data: AppData): void;
+  /** Preferences as JSON text; null before the first save. */
   loadPreferences(): string | null;
   savePreferences(json: string): void;
 }
