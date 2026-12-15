@@ -1,5 +1,4 @@
 // Quality characteristics of ISO/IEC 25010 that are seen only in the running app: interaction capability, reliability, security, performance, flexibility.
-import fs from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { addMedicine, expect, firstStart, openSamples, openWith, rows, saved, START, test } from "./app.ts";
@@ -214,10 +213,13 @@ test.describe("Flexibility", () => {
     }
   });
 
-  test("E2E-56 the download of the first visit stays below 1.5 MB", async () => {
-    const size = (folder: string): number => fs.readdirSync(folder, { withFileTypes: true, recursive: true }).filter((e) => e.isFile() && /\.(js|css|html)$/.test(e.name) && !e.parentPath.includes("ocr"))
-      .reduce((sum, e) => sum + fs.statSync(`${e.parentPath}/${e.name}`).size, 0);
-    expect(size("dist") / 1e6).toBeLessThan(1.5);
+  test("E2E-56 the first visit downloads less than 1 MB", async ({ page }) => {
+    await firstStart(page);
+    // As sent by the server, compressed. The reading engine and the video come only when they are used.
+    const kb = await page.evaluate(() => performance.getEntries().reduce((sum, e) => sum + ((e as PerformanceResourceTiming).encodedBodySize || 0), 0) / 1000);
+    test.info().annotations.push({ type: "kilobytes", description: String(Math.round(kb)) });
+    expect(kb).toBeGreaterThan(200); // the measure itself works
+    expect(kb).toBeLessThan(1000);
   });
 });
 
