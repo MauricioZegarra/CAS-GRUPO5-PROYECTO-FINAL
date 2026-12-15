@@ -2,28 +2,44 @@
   "expo": {
     "name": "MediFácil",
     "slug": "medifacil",
-    "version": "1.1.0",
-    "orientation": "portrait",
+    "version": "2.0.0",
+    "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "pe.edu.unsa.medifacil"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#1F7C78",
+        "backgroundColor": "#23235B",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "pe.edu.unsa.medifacil",
+      "permissions": [
+        "SCHEDULE_EXACT_ALARM",
+        "POST_NOTIFICATIONS"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro"
     },
     "plugins": [
       "expo-sqlite",
-      "expo-notifications"
+      "expo-font",
+      "expo-status-bar",
+      [
+        "expo-notifications",
+        {
+          "color": "#2F4BDB",
+          "defaultChannel": "reminders"
+        }
+      ]
     ]
   }
 }
