@@ -290,13 +290,13 @@ ${r.mutacion ? bars(r.mutacion.porCapa.toSorted((a, b) => b.score - a.score).map
 ${bars(r.cobertura.toSorted((a, b) => b.ramas - a.ramas).map((c) => [LAYERS[c.capa] ?? c.capa, c.ramas, `${LAYERS[c.capa] ?? c.capa}: ${c.ramas} % de las ramas y ${c.lineas} % de las líneas`]), { line: 90, label: "Cobertura de ramas por capa" })}</section>
 
 <section class="card wide"><h2>¿La puerta rechaza un producto roto?</h2><p class="soft">Se sembró un fallo grave a la vez en una copia. ${r.sensibilidad ? `Rechazados: ${r.sensibilidad.detectados} de ${r.sensibilidad.total}.` : "Sin medir."}</p>
-<div class="scroll"><table><thead><tr><th>Fallo sembrado</th><th>Capa</th><th>Resultado</th><th>Lo detectó</th></tr></thead><tbody>
+<div class="scroll" tabindex="0" role="region" aria-label="Fallos sembrados"><table><thead><tr><th>Fallo sembrado</th><th>Capa</th><th>Resultado</th><th>Lo detectó</th></tr></thead><tbody>
 ${(r.sensibilidad?.resultados ?? []).map((x) => `<tr><td>${esc(x.fallo)}</td><td>${esc(x.capa)}</td><td>${mark(x.detectado, "Rechazado", "Pasó")}</td><td>${esc(x.etapa ?? "Nada")}</td></tr>`).join("\n")}
 </tbody></table></div></section>
 
 <section class="card wide"><h2>Riesgos para la persona, antes y después de los controles</h2><p class="soft">Severidad × ocurrencia × detección. Menos es mejor. Son valores de juicio, sin datos de campo.</p>
 <div class="legend"><span><i style="background:var(--before)"></i>Sin controles</span><span><i style="background:var(--bar)"></i>Con controles</span></div>
-<div class="scroll"><div class="risk">${dumbbell(r.riesgos.toSorted((a, b) => b.npr - a.npr))}</div></div></section>
+<div class="scroll" tabindex="0" role="region" aria-label="Riesgos para la persona"><div class="risk">${dumbbell(r.riesgos.toSorted((a, b) => b.npr - a.npr))}</div></div></section>
 
 <section class="card"><h2>Defectos por causa</h2><p class="soft">${r.defectos.length} registrados, ${open} abiertos.</p>
 ${bars(tally("causa"), { max: Math.max(...tally("causa").map((c) => c[1])), suffix: "", label: "Defectos por causa" })}</section>
@@ -305,12 +305,12 @@ ${bars(tally("causa"), { max: Math.max(...tally("causa").map((c) => c[1])), suff
 ${bars(severity, { max: Math.max(...severity.map((c) => c[1])), suffix: "", label: "Defectos por severidad" })}</section>
 
 <section class="card wide"><h2>Metas del modelo ISO/IEC 25010:2023</h2>
-<div class="scroll"><table><thead><tr><th>Característica</th><th>Medida</th><th>Meta</th><th>Valor</th><th>Resultado</th></tr></thead><tbody>
+<div class="scroll" tabindex="0" role="region" aria-label="Medidas del modelo"><table><thead><tr><th>Característica</th><th>Medida</th><th>Meta</th><th>Valor</th><th>Resultado</th></tr></thead><tbody>
 ${r.modelo.map((x) => `<tr><td>${esc(x.caracteristica)}</td><td>${esc(x.nombre)}</td><td class="num">${target(x)}</td><td class="num">${n(x.valor)}${unit(x)}</td><td>${mark(x.cumple, "Cumple", "No cumple")}</td></tr>`).join("\n")}
 </tbody></table></div></section>
 
 <section class="card wide"><h2>Lo que este tablero no puede afirmar</h2><p class="soft">Estas preguntas necesitan personas, teléfonos o especialistas. Están planificadas, no medidas.</p>
-<div class="scroll"><table><thead><tr><th>Pregunta</th><th>Por qué falta</th><th>Cómo se medirá</th></tr></thead><tbody>
+<div class="scroll" tabindex="0" role="region" aria-label="Lo que falta medir"><table><thead><tr><th>Pregunta</th><th>Por qué falta</th><th>Cómo se medirá</th></tr></thead><tbody>
 ${r.sinMedir.map((x) => `<tr><td>${esc(x.que)}</td><td>${esc(x.por)}</td><td>${esc(x.como)}</td></tr>`).join("\n")}
 </tbody></table></div></section>
 </div>

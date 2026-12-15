@@ -10,7 +10,8 @@ const n = (v) => (Number.isFinite(v) ? v.toLocaleString("es", { maximumFractionD
 const folder = process.argv[2];
 
 if (!folder) {
-  const r = read("quality/resultados/informe.json");
+  // In continuous integration, the fast gate leaves its own report.
+  const r = read(fs.existsSync("reports/quality/informe.json") && process.env.CI ? "reports/quality/informe.json" : "quality/resultados/informe.json");
   out(`## ${r.aprobado ? "Puerta aprobada" : "Puerta rechazada"}\n`);
   out(`Requisitos aceptados: ${r.requisitos.filter((q) => q.aceptado).length} de ${r.requisitos.length}. Pruebas unitarias: ${r.unitarias.aprobadas} de ${r.unitarias.total}. De punta a punta: ${r.e2e.corridas.map((c) => `${c.aprobadas} de ${c.total}`).join(", ")}.\n`);
   out("| Medida | Característica | Qué mide | Meta | Resultado | |\n|---|---|---|---|---|---|");
