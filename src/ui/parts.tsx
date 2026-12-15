@@ -20,7 +20,7 @@ export function Page({ title, text, children, onBack, above, testID }: { title: 
   return (
     <View style={s.page} testID={testID}>
       <View style={s.head}>
-        <Pressable onPress={onBack ?? back} role="button" aria-label={t.back} testID="back" style={({ pressed }) => [s.back, pressed && s.pressed]}>
+        <Pressable onPress={onBack ?? back} role="button" aria-label={t.back} testID="back" style={({ pressed }) => [s.back, pressed && s.backPressed]}>
           <View style={s.flip}><Icon name="next" size={26} color={c.ink} weight={2.6} /></View>
         </Pressable>
         <View style={s.flex}>{above}</View>
@@ -112,6 +112,7 @@ const makeStyles = (c: Palette, f: Scale) => StyleSheet.create({
   flip: { transform: [{ rotate: "180deg" }] },
   titles: { gap: 4, paddingHorizontal: 4 },
   pressed: { opacity: 0.7 },
+  backPressed: { backgroundColor: c.sunken },
   groupBox: { gap: 10 },
   group: { backgroundColor: c.surface, borderRadius: RADIUS.card, paddingHorizontal: 16, boxShadow: "0 6px 24px rgba(10, 60, 64, 0.07)" },
   line: { borderTopWidth: 1, borderTopColor: c.line },

@@ -5,6 +5,9 @@ import type { Reminder } from "../domain/reminders.ts";
 /** granted: reminders will sound. approximate: Android may delay them. denied / unavailable: the user must be told. */
 export type ReminderAccess = "granted" | "approximate" | "denied" | "unavailable" | "unknown";
 
+/** The person must do something so that the reminders ring on time. Without exact alarms Android can wait up to one hour. */
+export const needsAttention = (access: ReminderAccess): boolean => access === "unknown" || access === "denied" || access === "approximate";
+
 export interface NotificationCenter {
   /** Reminders the system keeps for this app. */
   readonly budget: number;

@@ -683,6 +683,77 @@
    ],
    "corregidoEn": "2.0.0",
    "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-47",
+   "severidad": "Alta",
+   "caracteristica": "Fiabilidad",
+   "origen": "Sesión en Android 16",
+   "causa": "Requisito",
+   "hallazgo": "Sin el permiso de alarma exacta Android puede atrasar un aviso una hora. La app decía «unos minutos» y solo en Ajustes",
+   "correccion": "Hoy lo dice con su medida real y lleva al permiso",
+   "verificadoPor": [
+    "TC-336"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-48",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Sesión en Android 16",
+   "causa": "Datos",
+   "hallazgo": "El ejemplo del buscador de pastillas, L484, no existía en la lista: quien lo copiaba no encontraba nada",
+   "correccion": "El ejemplo es un código real y una prueba lo busca",
+   "verificadoPor": [
+    "TC-322"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-49",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Sesión en Android 16",
+   "causa": "Configuración",
+   "hallazgo": "El aviso mostraba una mancha blanca en lugar del ícono",
+   "correccion": "Ícono propio, blanco y transparente, para la barra de Android",
+   "verificadoPor": [
+    "TC-337"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-50",
+   "severidad": "Media",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Sesión en Android 16",
+   "causa": "Código",
+   "hallazgo": "El dibujo de la introducción y la planta se movían sin parar, contra WCAG 2.2.2",
+   "correccion": "Un solo movimiento de menos de 5 segundos",
+   "verificadoPor": [
+    "E2E-85"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-51",
+   "severidad": "Baja",
+   "caracteristica": "Capacidad de interacción",
+   "origen": "Sesión en Android 16",
+   "causa": "Código",
+   "hallazgo": "Textos raros: «Cada 1 horas», «en 0 min» y «7:00 a. m..»",
+   "correccion": "«Cada hora», «ahora» y un solo punto",
+   "verificadoPor": [
+    "TC-329",
+    "TC-338"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
   }
  ]
 }

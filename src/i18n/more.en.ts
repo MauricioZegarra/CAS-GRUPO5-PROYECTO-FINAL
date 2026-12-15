@@ -32,7 +32,7 @@ export const moreEn = {
   },
   plan: {
     times: (times: string) => `At ${times}`,
-    hours: (h: number) => `Every ${h} hours`,
+    hours: (h: number) => (h === 1 ? "Every hour" : `Every ${h} hours`),
     needed: (h: number, max: number) => `Only when needed: every ${h} hours or more, up to ${max} a day`,
     everyDay: "Every day",
     until: (date: string) => `Until ${date}`,
@@ -85,7 +85,7 @@ export const moreEn = {
     of: (n: number, all: number) => `${n} of ${all}`, put: "Put here", ready: "Done, next one", none: "There are no tablets or capsules planned for this week.", part: { morning: "Morning", afternoon: "Afternoon", night: "Night" } satisfies Record<DayPart, string>,
   },
   finder: {
-    title: "Which pill is this?", text: "Take a photo of a loose pill and see which ones it looks like.", photo: "Take the photo", again: "Another photo", tips: ["One pill only", "On plain paper", "With good light"], code: "Does it have letters or numbers?", codeHint: "For example: L484", codeText: "It is the surest way to tell them apart.",
+    title: "Which pill is this?", text: "Take a photo of a loose pill and see which ones it looks like.", photo: "Take the photo", again: "Another photo", tips: ["One pill only", "On plain paper", "With good light"], code: "Does it have letters or numbers?", codeHint: "For example: E46", codeText: "It is the surest way to tell them apart.",
     reading: "Looking at the photo…", mine: "Among your medicines", mineYes: "The most alike", mineNo: "Compare it with your photos.", others: "It looks like these", none: "No pill of the list matches. Ask your pharmacist.",
     warning: "Many pills look alike. Never take one only because the app says it looks like it: confirm it with your pharmacist.", more: "See more",
     problem: {

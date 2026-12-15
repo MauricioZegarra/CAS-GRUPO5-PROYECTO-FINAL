@@ -35,7 +35,7 @@ export function useEntrance(key: unknown, duration = 900, delay = 0): Animated.V
   return value;
 }
 
-/** Slow swing, for leaves and the hand of Rosa. */
+/** One slow swing when it appears, for leaves and the hand of Rosa. It never lasts more than 5 seconds (WCAG 2.2.2). */
 export function Sway({ children, degrees = 2.5, period = 3200, origin = "50% 100%", style }: {
   children: React.ReactNode; degrees?: number; period?: number; origin?: string; style?: StyleProp<ViewStyle>;
 }) {
@@ -43,8 +43,8 @@ export function Sway({ children, degrees = 2.5, period = 3200, origin = "50% 100
   const reduced = useReducedMotion();
   useEffect(() => {
     if (reduced !== false) return;
-    const step = (toValue: number) => Animated.timing(value, { toValue, duration: period / 2, easing: Easing.inOut(Easing.sin), useNativeDriver: NATIVE });
-    const run = Animated.loop(Animated.sequence([step(1), step(-1)]));
+    const step = (toValue: number) => Animated.timing(value, { toValue, duration: Math.min(period, 4800) / 3, easing: Easing.inOut(Easing.sin), useNativeDriver: NATIVE });
+    const run = Animated.sequence([step(1), step(-1), step(0)]);
     run.start();
     return () => run.stop();
   }, [value, reduced, period]);

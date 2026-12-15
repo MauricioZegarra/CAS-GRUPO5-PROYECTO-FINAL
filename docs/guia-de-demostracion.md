@@ -16,15 +16,15 @@ En una computadora, `demo/presentar.cmd` muestra la aplicación dentro de un tel
 
 | Minuto | Qué se hace | Qué se dice | Qué demuestra |
 |---|---|---|---|
-| 0:00 | Elegir **Ver un ejemplo** | «Rosa toma cuatro medicinas. Esto es lo que ve al despertar» | Una sola pregunta por pantalla |
+| 0:00 | Elegir **Mirar con medicinas de ejemplo** | «Rosa toma cuatro medicinas. Esto es lo que ve al despertar» | Una sola pregunta por pantalla |
 | 0:30 | Tocar **Ya la tomé** y luego **Deshacer** | «Equivocarse no cuesta nada» | Protección contra errores |
 | 1:00 | Abrir **Medi** y decir: «Recuérdame tomar amoxicilina 500 cada 8 horas por siete días» | «Repite lo que entendió y espera un sí» | Adecuación funcional, RF-32 |
 | 1:45 | Decir: «Mi presión fue 130 sobre 85» | «También guarda medidas y citas» | RF-28 |
-| 2:15 | En **Más**, buscar una pastilla por su código: `93 112` | «Las fotos son de la Biblioteca Nacional de Medicina de Estados Unidos» | RF-25 |
+| 2:15 | En **Más**, buscar una pastilla por su código: `E46` (losartán de 50 mg) | «Las fotos son de la Biblioteca Nacional de Medicina de Estados Unidos» | RF-25 |
 | 3:00 | Abrir **Progreso** y el reporte para el médico | «Esto se entrega en la consulta, también en el estándar HL7 FHIR» | Interoperabilidad |
 | 3:30 | Desconectar la red y recargar | «Sigue funcionando: los datos nunca salieron» | Fiabilidad y seguridad |
 | 4:00 | Abrir el tablero | «Cada número sale de una ejecución. Esto es lo que todavía no medimos» | Modelo ISO/IEC 25010 |
-| 4:30 | Ejecutar `npm run demo:defecto` | «Metemos un defecto a propósito y la puerta lo rechaza» | Aseguramiento de la calidad |
+| 4:30 | Ejecutar `npm run demo:defecto -- S-08` | «Metemos un defecto a propósito y la puerta lo rechaza» | Aseguramiento de la calidad |
 
 ## Si algo falla
 

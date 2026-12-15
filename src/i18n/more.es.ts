@@ -31,7 +31,7 @@ export const moreEs: MoreTexts = {
   },
   plan: {
     times: (times) => `A las ${times}`,
-    hours: (h) => `Cada ${h} horas`,
+    hours: (h) => (h === 1 ? "Cada hora" : `Cada ${h} horas`),
     needed: (h, max) => `Solo si la necesitas: cada ${h} horas o más, hasta ${max} al día`,
     everyDay: "Todos los días",
     until: (date) => `Hasta el ${date}`,
@@ -84,7 +84,7 @@ export const moreEs: MoreTexts = {
     of: (n, all) => `${n} de ${all}`, put: "Pon aquí", ready: "Listo, la siguiente", none: "No hay tabletas ni cápsulas para esta semana.", part: { morning: "Mañana", afternoon: "Tarde", night: "Noche" },
   },
   finder: {
-    title: "¿Qué pastilla es?", text: "Toma una foto de una pastilla suelta y mira a cuáles se parece.", photo: "Tomar la foto", again: "Otra foto", tips: ["Una sola pastilla", "Sobre papel liso", "Con buena luz"], code: "¿Tiene letras o números?", codeHint: "Por ejemplo: L484", codeText: "Es la forma más segura de distinguirlas.",
+    title: "¿Qué pastilla es?", text: "Toma una foto de una pastilla suelta y mira a cuáles se parece.", photo: "Tomar la foto", again: "Otra foto", tips: ["Una sola pastilla", "Sobre papel liso", "Con buena luz"], code: "¿Tiene letras o números?", codeHint: "Por ejemplo: E46", codeText: "Es la forma más segura de distinguirlas.",
     reading: "Mirando la foto…", mine: "Entre tus medicinas", mineYes: "La más parecida", mineNo: "Compárala con tus fotos.", others: "Se parece a estas", none: "Ninguna pastilla de la lista coincide. Pregunta a tu farmacéutico.",
     warning: "Muchas pastillas se parecen. Nunca tomes una solo porque la app dice que se parece: confírmala con tu farmacéutico.", more: "Ver más",
     problem: {

@@ -23,6 +23,7 @@ import type { Scale } from "../settings.tsx";
 import { useStyles, useUi } from "../settings.tsx";
 import type { Palette } from "../theme.ts";
 import { FONT } from "../theme.ts";
+import { neat } from "../neat.ts";
 
 interface Turn { said: string; answer: Reply; guesses: Intent[] }
 /** Page that does by hand what the person wanted to say. */
@@ -97,7 +98,7 @@ function Answer({ turn: { said, answer, guesses }, onYes, onNo, onSay }: { turn:
       <View style={s.mine}><Text style={s.mineText} testID="medi-heard">{t.medi.heard(said)}</Text></View>
       <View style={[s.hers, call && s.danger]}>
         <View style={s.face}><Doctor width={54} /></View>
-        <View style={s.flex}><Text style={s.hersText} testID="medi-answer">{guesses.length > 0 ? t.medi.didYouMean : answer.text}</Text></View>
+        <View style={s.flex}><Text style={s.hersText} testID="medi-answer">{guesses.length > 0 ? t.medi.didYouMean : neat(answer.text)}</Text></View>
       </View>
       {change && (
         <View style={s.row}>

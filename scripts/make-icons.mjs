@@ -19,6 +19,7 @@ const OUT = {
   "assets/android-icon-foreground.png": [512, svg(512, MARK, false, 0.62)],
   "assets/android-icon-background.png": [512, svg(512, "", true, 1)],
   "assets/android-icon-monochrome.png": [432, svg(432, WHITE, false, 0.62)],
+  "assets/notification-icon.png": [96, svg(96, WHITE, false, 0.96)],
   "public/icon-192.png": [192, svg(192, MARK, true, 0.88, 22)],
   "public/icon-512.png": [512, svg(512, MARK, true, 0.88, 22)],
   "public/icon-maskable-512.png": [512, svg(512, MARK, true, 0.68)],

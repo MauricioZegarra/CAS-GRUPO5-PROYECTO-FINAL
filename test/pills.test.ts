@@ -8,6 +8,7 @@ import { askLabels, readLabels } from "../src/knowledge/liveMedicine.ts";
 import { codeFits, look8, lookDistance, lookOf, lookOfMedicine, matchPills, PILLS, PILLS_META, pillsOf } from "../src/knowledge/pills.ts";
 import type { Picture } from "../src/vision/preprocess.ts";
 import { aroundBox, labDistance, readPill, toLab } from "../src/vision/pill.ts";
+import { texts } from "../src/i18n/texts.ts";
 import { findMedicine, medicineHandler } from "../server/medicine.mjs";
 
 type Rgb = [number, number, number];
@@ -103,6 +104,11 @@ test("TC-322 the code of a pill is accepted as people type it", () => {
   for (const typed of ["L484", "l484", "L 484", "L-484", "48"]) assert.equal(codeFits(typed, "L484"), true, typed);
   for (const typed of ["TEVA;7365", "teva 7365", "7365 teva", "TEVA", "7365", ""]) assert.equal(codeFits(typed, "TEVA;7365"), true, typed);
   for (const typed of ["L485", "X"]) assert.equal(codeFits(typed, "L484"), false, typed);
+  // The example shown in the field must give a result, and a useful one
+  for (const lang of ["es", "en"] as const) {
+    const example = /[A-Z0-9]+$/.exec(texts(lang).finder.codeHint)![0];
+    assert.equal(matchPills(null, example)[0].pill.strength, "50 mg", `${lang}: ${example}`);
+  }
   const { imprint, id } = PILLS.find((p) => p.imprint.length > 5)!;
   assert.ok(matchPills(null, imprint).some((m) => m.pill.id === id));
 });

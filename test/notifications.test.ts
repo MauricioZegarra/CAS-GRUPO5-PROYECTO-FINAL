@@ -1,11 +1,14 @@
 // Delivery of the reminders to the device (RF-03, RNF-02), with a fake notification centre
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import sharp from "sharp";
 import type { Reminder } from "../src/domain/reminders.ts";
+import { texts } from "../src/i18n/texts.ts";
 import type { ExpoNotifications } from "../src/notifications/expoCenter.ts";
 import { createExpoCenter } from "../src/notifications/expoCenter.ts";
 import type { NotificationCenter } from "../src/notifications/scheduler.ts";
-import { createReminderScheduler } from "../src/notifications/scheduler.ts";
+import { createReminderScheduler, needsAttention } from "../src/notifications/scheduler.ts";
 import { createWebCenter } from "../src/notifications/webCenter.ts";
 
 const reminder = (id: string, date = new Date(1000), kind: Reminder["kind"] = "dose"): Reminder => ({ id, kind, date, doseIds: [`${id}-d`], title: `T ${id}`, body: `B ${id}` });
@@ -183,4 +186,21 @@ test("TC-168 browser: a new plan removes the timers of the old one, and without 
   await pause();
   assert.deepEqual(b.shown, []);
   assert.equal(center.budget, 60);
+});
+
+test("TC-336 Today says it when the reminders will not ring or can ring late", () => {
+  assert.deepEqual((["granted", "approximate", "denied", "unknown", "unavailable"] as const).map(needsAttention), [false, true, true, true, false]);
+  for (const lang of ["es", "en"] as const) assert.match(texts(lang).access.approximate, lang === "es" ? /una hora/ : /one hour/, "the delay that Android allows, measured in the emulator");
+});
+
+test("TC-337 the Android package has a white icon for the reminders and asks for what they need", async () => {
+  const { expo } = JSON.parse(fs.readFileSync("app.json", "utf8")) as { expo: { android: { permissions: string[] }; plugins: (string | [string, Record<string, unknown>])[] } };
+  for (const p of ["SCHEDULE_EXACT_ALARM", "RECORD_AUDIO", "CAMERA"]) assert.ok(expo.android.permissions.some((x) => x.endsWith(p)), p);
+  const [, options] = expo.plugins.find((p): p is [string, Record<string, unknown>] => Array.isArray(p) && p[0] === "expo-notifications")!;
+  // Android paints every point that is not transparent: with the icon of the app, the bar shows a white spot
+  const { data, info } = await sharp(options.icon as string).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const alpha = Array.from({ length: info.width * info.height }, (_, i) => data[i * 4 + 3]);
+  const painted = alpha.filter((a) => a > 128).length / alpha.length;
+  assert.ok(painted > 0.1 && painted < 0.6, `painted ${painted}`);
+  assert.ok(alpha.every((a, i) => a === 0 || (data[i * 4] > 250 && data[i * 4 + 1] > 250 && data[i * 4 + 2] > 250)), "only white");
 });

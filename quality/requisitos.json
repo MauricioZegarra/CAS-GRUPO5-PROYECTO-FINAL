@@ -56,7 +56,8 @@
     "Dadas dosis pendientes futuras, entonces el teléfono recibe un aviso por hora, con nombre y cantidad, sin pasar del límite del sistema.",
     "Dado un tratamiento más largo que el límite, entonces el último aviso pide abrir la app: los avisos nunca terminan en silencio.",
     "Dados varios cambios seguidos, entonces solo queda programado el último plan, sin avisos duplicados.",
-    "Dado un permiso negado, entonces la app lo dice en vez de prometer una alarma que no sonará."
+    "Dado un permiso negado, entonces la app lo dice en vez de prometer una alarma que no sonará.",
+    "Dado un teléfono que no permite alarmas exactas, entonces Hoy dice que el aviso puede llegar hasta una hora tarde y ofrece el permiso."
    ],
    "pruebas": [
     "TC-83..TC-86",
@@ -72,7 +73,9 @@
     "TC-273",
     "TC-274",
     "E2E-31",
-    "E2E-32"
+    "E2E-32",
+    "TC-336",
+    "TC-337"
    ]
   },
   {
@@ -494,7 +497,8 @@
     "TC-276..TC-279",
     "TC-283..TC-286",
     "E2E-12",
-    "E2E-70"
+    "E2E-70",
+    "TC-338"
    ]
   },
   {
@@ -653,7 +657,8 @@
     "TC-84",
     "TC-163..TC-165",
     "TC-167",
-    "E2E-31"
+    "E2E-31",
+    "TC-336"
    ]
   },
   {
@@ -707,7 +712,8 @@
     "TC-98",
     "TC-99",
     "E2E-40..E2E-45",
-    "E2E-54"
+    "E2E-54",
+    "E2E-85"
    ]
   },
   {

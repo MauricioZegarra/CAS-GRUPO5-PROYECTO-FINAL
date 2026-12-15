@@ -72,7 +72,7 @@ const makeStyles = (c: Palette, f: Scale) => StyleSheet.create({
   page: { padding: 16, gap: 18, width: "100%", maxWidth: 1120, alignSelf: "center" },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 14 },
   card: { flexGrow: 1, flexBasis: 320, flexDirection: "row", alignItems: "center", gap: 16, padding: 16, minHeight: 124, borderRadius: 24, backgroundColor: c.surface, boxShadow: "0 6px 24px rgba(10, 60, 64, 0.07)" },
-  pressed: { opacity: 0.75 },
+  pressed: { backgroundColor: c.sunken }, // with opacity, Android draws a square behind the shadow
   text: { flex: 1, gap: 2 },
   name: { fontFamily: FONT.heavy, fontSize: f(20), lineHeight: f(26), color: c.ink },
   low: { fontFamily: FONT.semibold, fontSize: f(15), lineHeight: f(21), color: c.missed, marginTop: 4 },

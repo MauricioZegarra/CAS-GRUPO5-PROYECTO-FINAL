@@ -186,3 +186,9 @@ test("TC-288 days of stock follow the real plan, and a medicine taken when neede
   const needed = daysOfStock(med({ stock: 10, asNeeded: { minHours: 8, maxPerDay: 2 } }));
   assert.ok(needed === null || Number.isFinite(needed), "never Infinity on screen");
 });
+
+test("TC-338 the plan is written as people say it, also every hour", () => {
+  const plan = (everyHours: number) => timesText(med({ times: undefined, firstDoseTime: "08:00", everyHours }), texts("es")).replaceAll(/\s/g, " ");
+  assert.deepEqual([plan(1), plan(8), plan(24)], ["Cada hora, 8:00 a. m.", "Cada 8 horas, 8:00 a. m.", "A las 8:00 a. m."]);
+  assert.match(timesText(med({ times: undefined, everyHours: 1 }), texts("en")), /^Every hour,/);
+});

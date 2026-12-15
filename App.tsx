@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useFonts } from "expo-font";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { needsAttention } from "./src/notifications/scheduler";
 import { createSession } from "./src/application/session.ts";
 import { readFamilyLink } from "./src/interop/family.ts";
 // Platform files: Metro picks the .web.ts version in the browser.
@@ -139,7 +140,7 @@ function Section({ tab }: { tab: Tab }) {
 function Banners() {
   const { state: { saveFailed, sample, access, data }, t } = useUi();
   const s = useStyles(makeStyles);
-  const silent = !sample && data.medications.length > 0 && (access === "unknown" || access === "denied");
+  const silent = !sample && data.medications.length > 0 && needsAttention(access);
   if (!saveFailed && !sample && !silent) return null;
   return (
     <View style={s.banners}>
@@ -153,7 +154,7 @@ function Banners() {
       {silent && (
         <Notice tone="info" inline testID="silent-banner">
           <View style={s.bannerText}><Body>{t.access[access]}</Body></View>
-          {access === "unknown" && <Button title={t.access.ask} kind="primary" onPress={() => void session.askForReminders()} testID="banner-ask" />}
+          {access !== "denied" && <Button title={access === "unknown" ? t.access.ask : t.access.exact} kind="primary" onPress={() => void session.askForReminders()} testID="banner-ask" />}
         </Notice>
       )}
     </View>
@@ -167,7 +168,7 @@ function NavItem({ name, active, wide = false, onPress }: { name: Tab; active: b
   return (
     <Pressable onPress={onPress} role="link" aria-label={t.tabs[name]} aria-current={active ? "page" : undefined} testID={`tab-${name}`}
       style={({ pressed }) => [wide ? s.railItem : s.barItem, wide && active && s.railActive, pressed && s.pressed]}>
-      <View style={!wide && [s.barIcon, active && s.barIconOn]}><Icon name={name} size={26} color={wide && active ? RAIL_INK : color} weight={active ? 2.6 : 2} /></View>
+      <View key={String(active)} style={!wide && [s.barIcon, active && s.barIconOn]}><Icon name={name} size={26} color={wide && active ? RAIL_INK : color} weight={active ? 2.6 : 2} /></View>
       <Text style={[wide ? s.railText : s.barText, { color: wide && active ? RAIL_INK : color }]}>{t.tabs[name]}</Text>
     </Pressable>
   );

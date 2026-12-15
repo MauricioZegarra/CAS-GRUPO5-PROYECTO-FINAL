@@ -28,6 +28,7 @@ function Clock({ time }: { time: Date }) {
 /** Hours and minutes to the dose, or minutes since it was due. */
 function relative(dose: Dose, now: Date, t: ReturnType<typeof useUi>["t"]): string {
   const minutes = Math.round((dose.time.getTime() - now.getTime()) / MINUTE_MS);
+  if (minutes === 0) return t.today.now;
   if (minutes < 0) return t.today.lateBy(-minutes);
   return t.today.inTime(Math.floor(minutes / 60), minutes % 60);
 }

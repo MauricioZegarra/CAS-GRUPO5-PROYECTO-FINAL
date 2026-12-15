@@ -253,6 +253,20 @@ test.describe("Flexibility", () => {
   });
 });
 
+test("E2E-85 nothing moves by itself for more than five seconds (WCAG 2.2.2)", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const art = page.getByTestId("intro");
+  await expect(art).toBeVisible();
+  const first = await art.screenshot();
+  await page.waitForTimeout(1500);
+  expect((await art.screenshot()).equals(first), "the drawing greets when it appears").toBe(false);
+  await page.waitForTimeout(4000);
+  const still = await art.screenshot();
+  await page.waitForTimeout(1200);
+  expect((await art.screenshot()).equals(still)).toBe(true);
+});
+
 async function openFrom(page: Page): Promise<void> {
   await page.getByTestId("intro-explore").click();
   await expect(page.getByTestId("dose-panel")).toBeVisible();
