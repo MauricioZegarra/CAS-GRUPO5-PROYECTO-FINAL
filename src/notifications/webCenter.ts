@@ -11,7 +11,7 @@ type Host = Pick<typeof globalThis, "setTimeout" | "clearTimeout"> & {
 
 const ACCESS: Record<NotificationPermission, ReminderAccess> = { granted: "granted", denied: "denied", default: "unknown" };
 
-export function createWebCenter(host: Host, now: () => number = Date.now): NotificationCenter {
+export function createWebCenter(host: Host, now: () => number = Date.now, ring: () => void = () => {}): NotificationCenter {
   let timers: ReturnType<typeof setTimeout>[] = [];
   const supported = () => host.Notification !== undefined && host.navigator?.serviceWorker !== undefined;
   return {
@@ -30,6 +30,7 @@ export function createWebCenter(host: Host, now: () => number = Date.now): Notif
       if (wait > HORIZON_MS || r.kind === "renew") return;
       timers.push(host.setTimeout(async () => {
         if (!supported() || host.Notification!.permission !== "granted") return;
+        ring();
         const worker = await host.navigator!.serviceWorker!.ready;
         await worker.showNotification(r.title, { body: r.body, tag: r.id, icon: "/icon-192.png", requireInteraction: true });
       }, Math.max(0, wait)));

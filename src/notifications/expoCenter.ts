@@ -6,7 +6,9 @@ import type { NotificationCenter } from "./scheduler.ts";
 export type ExpoNotifications = Pick<typeof Expo, "setNotificationChannelAsync" | "getPermissionsAsync" | "requestPermissionsAsync"
   | "getExactAlarmPermissionsAsync" | "requestExactAlarmPermissionsAsync" | "cancelAllScheduledNotificationsAsync" | "scheduleNotificationAsync">;
 
-const CHANNEL = "reminders";
+/** Android never changes the sound of an existing channel: a new sound needs a new id. */
+const CHANNEL = "doses";
+const SOUND = "reminder.wav"; // bundled by the plugin in app.json
 const IMPORTANCE_MAX = 7; // AndroidImportance.MAX
 const DATE_TRIGGER = "date"; // SchedulableTriggerInputTypes.DATE
 
@@ -15,7 +17,7 @@ export function createExpoCenter(api: ExpoNotifications, os: "ios" | "android", 
     budget,
     async access(lang, ask) {
       if (os === "android") {
-        await api.setNotificationChannelAsync(CHANNEL, { name: texts(lang).reminder.channel, importance: IMPORTANCE_MAX });
+        await api.setNotificationChannelAsync(CHANNEL, { name: texts(lang).reminder.channel, importance: IMPORTANCE_MAX, sound: SOUND });
       }
       let permission = await api.getPermissionsAsync();
       if (!permission.granted && ask) permission = await api.requestPermissionsAsync();
@@ -30,7 +32,7 @@ export function createExpoCenter(api: ExpoNotifications, os: "ios" | "android", 
     async schedule(r) {
       await api.scheduleNotificationAsync({
         identifier: r.id,
-        content: { title: r.title, body: r.body, sound: true, data: { kind: r.kind, doseIds: r.doseIds } },
+        content: { title: r.title, body: r.body, sound: SOUND, data: { kind: r.kind, doseIds: r.doseIds } },
         // alarmClock: Android delivers it on time even in battery saving mode (DEF-17)
         trigger: { type: DATE_TRIGGER, date: r.date, channelId: CHANNEL, delivery: "alarmClock" } as Expo.DateTriggerInput,
       });

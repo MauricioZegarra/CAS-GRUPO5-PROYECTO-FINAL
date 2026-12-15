@@ -121,10 +121,10 @@ test("TC-165 each reminder reaches the phone with its time, its texts and the de
   await center.access("es", false);
   await center.cancelAll();
   await center.schedule(reminder("a", new Date(5000)));
-  assert.deepEqual(phone.channels, [{ id: "reminders", name: "Recordatorios de medicinas", importance: 7 }]);
+  assert.deepEqual(phone.channels, [{ id: "doses", name: "Recordatorios de medicinas", importance: 7, sound: "reminder.wav" }]);
   assert.deepEqual(phone.scheduled, [{
-    identifier: "a", content: { title: "T a", body: "B a", sound: true, data: { kind: "dose", doseIds: ["a-d"] } },
-    trigger: { type: "date", date: new Date(5000), channelId: "reminders", delivery: "alarmClock" },
+    identifier: "a", content: { title: "T a", body: "B a", sound: "reminder.wav", data: { kind: "dose", doseIds: ["a-d"] } },
+    trigger: { type: "date", date: new Date(5000), channelId: "doses", delivery: "alarmClock" },
   }]);
   assert.deepEqual([phone.calls, center.budget], [["channel", "cancel"], 240]);
 });
@@ -156,7 +156,8 @@ test("TC-166 browser: the permission is asked only when the user wants, and once
 test("TC-167 browser: a reminder of the next 24 hours is shown at its time; later ones wait for the next plan", async () => {
   const b = fakeBrowser("granted");
   const now = 1_000_000, day = 24 * 3_600_000;
-  const center = createWebCenter(b.host, () => now);
+  let rings = 0;
+  const center = createWebCenter(b.host, () => now, () => { rings++; });
   await center.schedule(reminder("soon", new Date(now + 5000)));
   await center.schedule(reminder("limit", new Date(now + day)));
   await center.schedule(reminder("later", new Date(now + day + 1)));
@@ -165,6 +166,7 @@ test("TC-167 browser: a reminder of the next 24 hours is shown at its time; late
   assert.deepEqual([...b.timers.values()].map((t) => t.wait), [5000, day, 0]);
   [...b.timers.values()][0].run();
   await pause();
+  assert.equal(rings, 1);
   assert.deepEqual(b.shown, [{ title: "T soon", body: "B soon", tag: "soon", icon: "/icon-192.png", requireInteraction: true }]);
 });
 
