@@ -1,7 +1,8 @@
 // Mutation testing: how many injected defects do the unit tests detect, in each layer?
 // Each mutant is the source with ONE small defect. It is "killed" when at least one test fails.
 // Works on temporary copies: the project files are never changed.
-// Usage: node scripts/mutation.mjs [--root=folder] [--out=file.json] [--only=text in the path]
+// Usage: node scripts/mutation.mjs [--root=folder] [--out=file.json] [--only=text in the path] [--everything]
+//        --everything adds the adapters of the device, to compare versions (research/README.md)
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -22,9 +23,11 @@ const NODE_ARGS = ["--experimental-strip-types", "--no-warnings", ISOLATION, "--
  * with its adapter. The last two are checked by the end-to-end tests.
  */
 const OUT_OF_SCOPE = /\.tsx$|src\/(i18n|ui|data|platform)\/|ai\/prior\.ts|schema\.ts|types\.ts|repository(\.web)?\.ts|notifications(\.web)?\.ts|notifications\/index(\.web)?\.ts/;
+const EVERYTHING = process.argv.includes("--everything");
+const NEVER = /\.tsx$|src\/(i18n|ui|data|platform)\/|ai\/prior\.ts|schema\.ts|types\.ts/;
 const list = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? list(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
-const FILES = list("src").filter((f) => /\.ts$/.test(f) && !(ONLY === "" && OUT_OF_SCOPE.test(f)) && f.includes(ONLY));
+const FILES = list("src").filter((f) => /\.ts$/.test(f) && !(ONLY === "" && (EVERYTHING ? NEVER : OUT_OF_SCOPE).test(f)) && f.includes(ONLY));
 
 function runTests(dir) {
   return new Promise((resolve, reject) => {

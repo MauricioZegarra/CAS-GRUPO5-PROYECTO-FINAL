@@ -1,4 +1,4 @@
-// MediFácil - Static product metrics (ISO/IEC 25023 internal measures, course chapter 4)
+// Static product metrics (ISO/IEC 25023 internal measures)
 // Measures per file: LOC = NCLOC + CLOC (+ blank), comment density CLOC / LOC,
 // and per function: cyclomatic complexity (McCabe) and nesting depth (ND).
 // Usage: node scripts/metrics.mjs [output.json]
@@ -8,7 +8,7 @@ import ts from "typescript";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const TARGETS = ["App.tsx", "src"];
-const out = process.argv[2] ?? path.join(ROOT, "quality", "metrics.json");
+const out = process.argv[2] ?? path.join(ROOT, "reports/quality/metrics.json");
 
 function listFiles(p) {
   const full = path.join(ROOT, p);
@@ -78,7 +78,7 @@ for (const file of files) {
   const text = fs.readFileSync(path.join(ROOT, file), "utf8");
   const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const lines = countLines(text);
-  const layer = file.startsWith("src/domain") ? "domain" : file.startsWith("src/ui") || file === "App.tsx" ? "ui" : file.startsWith("src/storage") ? "storage" : "support";
+  const layer = file === "App.tsx" ? "ui" : file.split("/")[1];
   const fns = [];
   const visit = (n) => {
     if (isFunction(n) && n.body) {
