@@ -669,6 +669,20 @@
    ],
    "corregidoEn": "2.0.0",
    "estado": "Cerrado"
+  },
+  {
+   "id": "DEF-46",
+   "severidad": "Alta",
+   "caracteristica": "Adecuación funcional",
+   "origen": "Cobertura de ramas",
+   "causa": "Código",
+   "hallazgo": "Al preguntar por la última presión, Medi respondía con el peso si se había anotado después",
+   "correccion": "La pregunta indica qué medida busca y solo se responde con esa",
+   "verificadoPor": [
+    "TC-330"
+   ],
+   "corregidoEn": "2.0.0",
+   "estado": "Cerrado"
   }
  ]
 }

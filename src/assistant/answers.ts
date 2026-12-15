@@ -3,8 +3,8 @@
 import type { createSession, SessionState } from "../application/session.ts";
 import { momentText, planText, untilText, readingText } from "../domain/describe.ts";
 import { EMPTY_FORM, parseMedicationForm } from "../domain/form.ts";
-import type { Feeling, Reading } from "../domain/journal.ts";
-import { nextVisits } from "../domain/journal.ts";
+import type { Feeling, Reading, ReadingKind } from "../domain/journal.ts";
+import { nextVisits, readingsOf } from "../domain/journal.ts";
 import type { Medication } from "../domain/medication.ts";
 import { freeColor } from "../domain/medication.ts";
 import type { Dose } from "../domain/scheduler.ts";
@@ -101,8 +101,8 @@ function canTake({ state: { preferences: { lang } }, medications, t }: Context, 
   return { text: others.length > 0 ? t.medi.say.canTake(name, others.join(", ")) : t.medi.say.canTakeNone(name) };
 }
 
-function lastReading({ state: { journal, now }, t }: Context): Reply {
-  const last = [...journal.readings].sort((a, b) => a.at - b.at).at(-1);
+function lastReading({ state: { journal, now }, t }: Context, kind: ReadingKind): Reply {
+  const last = readingsOf(journal, kind).at(-1);
   return { text: last ? t.medi.say.reading(readingText(last, t), momentText(new Date(last.at), now, t)) : t.medi.say.noReading };
 }
 
@@ -149,7 +149,7 @@ function answers(c: Context, command: Command): Reply | null {
     case "taken": return taken(c, command.med);
     case "stock": return stock(c, command.med);
     case "canTake": return canTake(c, command.ingredient);
-    case "lastReading": return lastReading(c);
+    case "lastReading": return lastReading(c, command.of);
     case "progress": return progress(c);
     case "nextVisit": return nextVisit(c);
     default: return null;

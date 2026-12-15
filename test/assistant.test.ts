@@ -202,7 +202,9 @@ test("TC-330 every question about the own data is answered with that data, befor
   ];
   for (const [question, answer] of after) assert.equal(says(question), answer, question);
   assert.match(says("¿cuándo es mi próxima cita?"), /Doctor Pérez.*20 de noviembre a las 3:00 p. m./);
-  assert.match(says("¿cuánto fue mi última medida?"), /70|130/);
+  assert.match(says("¿cuánto fue mi última presión?"), /130\/85/, "the pressure, although the weight was saved later");
+  assert.match(says("¿cuál fue mi último peso?"), /70/);
+  assert.equal(says("¿cuál fue mi última glucosa?"), texts("es").medi.say.noReading);
 });
 
 test("TC-331 what Medi cannot know is said, never invented", () => {

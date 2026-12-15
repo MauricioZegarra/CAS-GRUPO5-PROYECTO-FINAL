@@ -1,7 +1,7 @@
 // What the person asked for, from what they said or typed (RF-32). The order of the rules is the priority: first the emergencies,
 // then what changes data, then the questions. Nothing is saved here: each command is shown and the person confirms it.
 import type { MedicationForm } from "../domain/form.ts";
-import type { Feeling, Reading, Symptom } from "../domain/journal.ts";
+import type { Feeling, Reading, Symptom, ReadingKind } from "../domain/journal.ts";
 import { validReading } from "../domain/journal.ts";
 import type { Medication } from "../domain/medication.ts";
 import { parseSig } from "../domain/sig.ts";
@@ -24,7 +24,7 @@ export type Command =
   /** Understood, but one piece is missing: it is asked, and the answer is added to what was said. */
   | { kind: "ask"; slot: Slot; said: string }
   | { kind: "taken"; med: Medication | null }
-  | { kind: "next" } | { kind: "today" } | { kind: "missed" } | { kind: "progress" } | { kind: "nextVisit" } | { kind: "lastReading" } | { kind: "help" } | { kind: "thanks" }
+  | { kind: "next" } | { kind: "today" } | { kind: "missed" } | { kind: "progress" } | { kind: "nextVisit" } | { kind: "lastReading"; of: ReadingKind } | { kind: "help" } | { kind: "thanks" }
   | { kind: "stock"; med: Medication | null }
   | { kind: "canTake"; ingredient: Ingredient | null; med: Medication | null }
   | { kind: "about"; ingredient: Ingredient | null }
@@ -165,7 +165,8 @@ const QUESTIONS: [words: RegExp, command: (t: string, meds: Medication[]) => Com
   [/\b(se me (?:acaba|termina)\w*|cuant\w+ (?:\w+ )?(?:me )?quedan?|me alcanzan?|me queda\w*|comprar|run out|how many .*left|left)\b/, (t, meds) => ({ kind: "stock", med: medicineIn(t, meds) })],
   [/\b(?:ya (?:me )?tome|tome ya|^me tome|^tome|did i take|have i taken)\b/, (t, meds) => ({ kind: "taken", med: medicineIn(t, meds) })],
   [VISIT, () => ({ kind: "nextVisit" })],
-  [/\b(presion|glucosa|azucar|peso|pressure|glucose|weight)\b/, () => ({ kind: "lastReading" })],
+  [/\b(glucosa|azucar|glucose|sugar)\b/, () => ({ kind: "lastReading", of: "glucose" })], [/\b(peso|weight)\b/, () => ({ kind: "lastReading", of: "weight" })],
+  [/\b(presion|pressure)\b/, () => ({ kind: "lastReading", of: "pressure" })],
   [/\b(como voy|como me (?:fue|va|esta yendo)|mi progreso|que tal voy|cumpl\w+|how am i doing|progress)\b/, () => ({ kind: "progress" })],
   [/\b(todo el dia|para hoy|que (?:tengo que )?tom(?:o|ar) hoy|de hoy|hoy que|today|lista)\b/, (t) => (/\bi feel\b/.test(t) ? null : { kind: "today" })],
   [/\b(que (?:\w+ )?(?:me )?toca|que sigue|proxim\w|siguiente|que tomo|que debo tomar|a que hora|cual es la|next|what do i take)\b/, () => ({ kind: "next" })],
