@@ -48,7 +48,7 @@ export function shrink({ data, width, height }: Picture, side = SIDE): Planes {
   const step = Math.max(1, Math.max(width, height) / side);
   const w = Math.floor(width / step), h = Math.floor(height / step);
   const lab = new Float32Array(w * h * 3);
-  const block = (i: number): [from: number, to: number] => { const from = Math.floor(i * step); return [from, Math.max(from + 1, Math.floor((i + 1) * step))]; };
+  const block = (i: number): [from: number, to: number] => [Math.floor(i * step), Math.floor((i + 1) * step)];
   for (let p = 0; p < w * h; p++) {
     const x = p % w, [x0, x1] = block(x), [y0, y1] = block((p - x) / w);
     const sum = [0, 0, 0];
@@ -63,19 +63,16 @@ const median = (values: number[]): number => values.sort((a, b) => a - b)[values
 
 /** Terms of a curved surface over the picture, with coordinates from -1 to 1. */
 const terms = (u: number, v: number): number[] => [1, u, v, u * u, u * v, v * v, u * u * u, u * u * v, u * v * v, v * v * v];
-const TERMS = terms(0, 0).length;
+const TERMS = 10;
 
-/** Solves the normal equations of a least squares fit (Gauss, with the largest pivot). One column of `right` per channel. */
+/** Solves the normal equations of a least squares fit by elimination: they are positive definite, so no row has to be exchanged. One column of `right` per channel. */
 function solve(left: number[][], right: number[][]): number[][] {
   const rows = left.map((row, i) => [...row, ...right[i]]);
   for (let i = 0; i < TERMS; i++) {
-    let pivot = i;
-    for (let j = i + 1; j < TERMS; j++) if (Math.abs(rows[j][i]) > Math.abs(rows[pivot][i])) pivot = j;
-    [rows[i], rows[pivot]] = [rows[pivot], rows[i]];
     for (let j = 0; j < TERMS; j++) {
       if (j === i) continue;
       const k = rows[j][i] / rows[i][i];
-      for (let c = i; c < rows[i].length; c++) rows[j][c] -= k * rows[i][c];
+      rows[j] = rows[j].map((v, c) => v - k * rows[i][c]);
     }
   }
   return rows.map((row, i) => row.slice(TERMS).map((v) => v / row[i]));
@@ -111,14 +108,16 @@ interface Blob { pixels: number[]; box: Box }
 function components(mask: Uint8Array, width: number, height: number, value = 1): Blob[] {
   const seen = new Uint8Array(mask.length), blobs: Blob[] = [];
   const grow = (start: number): Blob => {
-    const pixels = [start];
+    const pixels: number[] = [];
     let x0 = width, x1 = 0, y0 = height, y1 = 0;
-    const visit = (q: number, inside: boolean) => { if (inside && !seen[q] && mask[q] === value) { seen[q] = 1; pixels.push(q); } };
-    seen[start] = 1;
+    const visit = (q: number) => { if (!seen[q] && mask[q] === value) { seen[q] = 1; pixels.push(q); } }; // above and below the picture the mask has no value
+    visit(start);
     for (let i = 0; i < pixels.length; i++) {
       const p = pixels[i], x = p % width, y = (p - x) / width;
       x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
-      visit(p - 1, x > 0); visit(p + 1, x < width - 1); visit(p - width, y > 0); visit(p + width, y < height - 1);
+      if (x > 0) visit(p - 1);
+      if (x < width - 1) visit(p + 1);
+      visit(p - width); visit(p + width);
     }
     return { pixels, box: { x: x0, y: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 } };
   };
@@ -129,7 +128,7 @@ function components(mask: Uint8Array, width: number, height: number, value = 1):
 const touches = ({ x, y, width, height }: Box, w: number, h: number) => x === 0 || y === 0 || x + width === w || y + height === h;
 
 /** A shadow is the same table with less light: darker, and with its colour fading in the same proportion. */
-const isShadow = (seen: Lab, table: Lab): boolean => {
+export const isShadow = (seen: Lab, table: Lab): boolean => {
   const light = Math.max(0, seen[0]) / Math.max(1, table[0]);
   return light < 0.93 && Math.hypot(seen[1] - table[1] * light, seen[2] - table[2] * light) < 5 + 4 * (1 - light);
 };

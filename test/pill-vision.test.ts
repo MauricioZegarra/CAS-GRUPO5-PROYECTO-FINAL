@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import type { Picture } from "../src/vision/preprocess.ts";
 import type { Lab } from "../src/vision/pill.ts";
-import { aroundBox, measure, readPill, shrink, studioObjects, toLab } from "../src/vision/pill.ts";
+import { aroundBox, isShadow, measure, readPill, shrink, studioObjects, toLab } from "../src/vision/pill.ts";
 
 type Rgb = [number, number, number];
 interface Shape { x: number; y: number; a: number; b: number; turn?: number; color: Rgb; other?: Rgb; kind?: "ellipse" | "capsule" | "diamond" | "half"; mark?: Rgb }
@@ -148,4 +148,27 @@ test("TC-374 touching the edge, half turn and diagonal: the small geometry", () 
   assert.deepEqual(aroundBox(null, 301, 400), { x: 0, y: 50, size: 301 });
   assert.deepEqual(aroundBox({ x: 0.5, y: 0.1, width: 0.1, height: 0.3 }, 1000, 500), { x: 438, y: 13, size: 225 });
   assert.deepEqual(aroundBox({ x: 0.9, y: 0.9, width: 0.1, height: 0.1 }, 100, 100), { x: 85, y: 85, size: 15 });
+});
+
+test("TC-375 a shadow is the table with less light; a darker object of another colour is not", () => {
+  const table: Lab = [80, 10, 20];
+  assert.equal(isShadow([40, 5, 10], table), true, "half the light and half the colour");
+  assert.equal(isShadow([75, 9.375, 18.75], table), false, "94 % of the light is the table itself");
+  assert.equal(isShadow([74, 9.25, 18.5], table), true, "92 % is already a shadow");
+  // With half the light, the colour may be up to 7 away from the one expected; with all of it taken, up to 9.
+  assert.equal(isShadow([40, 5 + 6.9, 10], table), true);
+  assert.equal(isShadow([40, 5 + 7.1, 10], table), false);
+  assert.equal(isShadow([40, 5, 10 - 6.9], table), true);
+  assert.equal(isShadow([40, 5, 10 - 7.1], table), false);
+  assert.equal(isShadow([0, 8.9, 0], table), true);
+  assert.equal(isShadow([0, 9.1, 0], table), false);
+  assert.equal(isShadow([-3, 0, 8.9], table), true, "a value below black counts as black");
+  assert.equal(isShadow([0.5, 0, 0], [0, 0, 0]), true, "a black table does not divide by zero");
+});
+
+test("TC-376 two objects at opposite edges are two, even if their pixels are consecutive in memory", () => {
+  const objects = (rows: string[]) => studioObjects(letters(rows, { ".": [0, 0, 0], a: [90, 0, 0] }), [0, 0, 0], 5);
+  assert.deepEqual(objects(["...a", "a...", "...."]).map((f) => [f.box.x, f.box.y, f.box.width, f.box.height]), [[3, 0, 1, 1], [0, 1, 1, 1]]);
+  assert.deepEqual(objects(["....", "..aa", "aa.."]).map((f) => [f.box.width, f.box.height, f.size]), [[2, 1, 2], [2, 1, 2]]);
+  assert.deepEqual(objects(["a..", "a..", "a.."]).map((f) => f.box), [{ x: 0, y: 0, width: 1, height: 3 }]);
 });
