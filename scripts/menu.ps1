@@ -47,7 +47,8 @@ function Install-Node {
     Remove-Item $zip -Force
     throw "La descarga de Node.js no coincide con su huella oficial. Se borró; intenta otra vez."
   }
-  Expand-Archive $zip -DestinationPath $Propias -Force
+  & "$env:SystemRoot\System32\tar.exe" -xf $zip -C $Propias   # tar viene con Windows y no tiene límite de rutas largas
+  if ($LASTEXITCODE -ne 0) { throw "No se pudo descomprimir Node.js." }
   Remove-Item $zip -Force
   Write-Bien "Node.js portátil listo en .tools (huella SHA-256 comprobada)"
 }

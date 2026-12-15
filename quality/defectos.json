@@ -782,6 +782,7 @@
    ],
    "corregidoEn": "2.0.0",
    "estado": "Cerrado"
-  }
+  },
+  { "id": "DEF-54", "severidad": "Media", "caracteristica": "Flexibilidad", "origen": "GitHub Actions, Windows limpio", "causa": "Configuración", "hallazgo": "MediFacil.bat, copiado solo en otra PC, no podía descomprimir el proyecto: las rutas pasaban del límite de PowerShell 5.1", "correccion": "Descarga y descompresión con curl y tar, que vienen con Windows; un flujo repite la prueba en una máquina sin Node.js ni Git", "verificadoPor": ["TC-377"], "corregidoEn": "2.0.0", "estado": "Cerrado" }
  ]
 }
