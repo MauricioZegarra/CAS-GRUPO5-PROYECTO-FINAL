@@ -1,0 +1,227 @@
+// Quality characteristics of ISO/IEC 25010 that are seen only in the running app: interaction capability, reliability, security, performance, flexibility.
+import fs from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import type { Page } from "@playwright/test";
+import { addMedicine, expect, firstStart, openSamples, openWith, rows, saved, START, test } from "./app.ts";
+
+const TABS = ["today", "medicines", "progress", "settings"] as const;
+const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+/** Problems found by axe, with the element, to read them in the report. */
+async function problems(page: Page): Promise<string[]> {
+  await page.clock.runFor(3000); // movements finished
+  const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+  return violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.html.slice(0, 160)}`));
+}
+
+/** Visits every section and the form. */
+async function everywhere(page: Page, check: (name: string) => Promise<void>): Promise<void> {
+  for (const tab of TABS) {
+    await page.getByTestId(`tab-${tab}`).click();
+    await check(tab);
+  }
+  await page.getByTestId("nav-add").click();
+  await page.getByTestId("copy-sig").click();
+  await page.getByTestId("save").click(); // with the errors on screen
+  await check("form");
+}
+
+test.describe("Interaction capability: accessibility (RNF-05, WCAG 2.2 AA)", () => {
+  for (const [id, look] of [["E2E-40", "day"], ["E2E-41", "night"], ["E2E-42", "large text"]] as const) {
+    test(`${id} no accessibility problem on any screen: ${look}`, async ({ page }) => {
+      await firstStart(page);
+      expect(await problems(page), "introduction").toEqual([]);
+      await page.getByTestId("intro-explore").click();
+      await page.getByTestId("tab-settings").click();
+      if (look === "night") await page.getByTestId("theme-dark").click();
+      if (look === "large text") await page.getByTestId("large-text").click();
+      await everywhere(page, async (name) => expect.soft(await problems(page), name).toEqual([]));
+    });
+  }
+
+  test("E2E-43 every control has a name and is at least 44 px high", async ({ page }) => {
+    await openSamples(page);
+    await everywhere(page, async (name) => {
+      for (const control of await page.locator('[role="button"], [role="link"], [role="radio"], [role="switch"], input, textarea').all()) {
+        await expect(control).toHaveAccessibleName(/\S/);
+        const box = (await control.boundingBox())!;
+        expect.soft(Math.round(Math.min(box.height, box.width)), `${name}: ${await control.getAttribute("data-testid")}`).toBeGreaterThanOrEqual(44);
+      }
+    });
+  });
+
+  test("E2E-44 the main task is done with the keyboard alone, and the focus is always visible", async ({ page }) => {
+    await firstStart(page);
+    const reach = async (id: string) => {
+      for (let i = 0; i < 80; i++) {
+        await page.keyboard.press("Tab");
+        const focused = await page.evaluate(() => {
+          const e = document.activeElement as HTMLElement;
+          return { id: e.dataset.testid, outline: parseFloat(getComputedStyle(e).outlineWidth) };
+        });
+        if (focused.id !== id) continue;
+        expect(focused.outline, `focus of ${id}`).toBeGreaterThanOrEqual(2);
+        return;
+      }
+      throw new Error(`${id} was not reached with Tab`);
+    };
+    await reach("intro-add");
+    await page.keyboard.press("Enter");
+    await reach("field-name");
+    await page.keyboard.type("Aspirin 100 mg");
+    await reach("save");
+    await page.keyboard.press("Enter");
+    await reach("take");
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("today-count")).toHaveText("1/2");
+  });
+
+  test("E2E-45 no side scrolling on a 320 px screen with large text (WCAG 1.4.10)", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await openSamples(page);
+    await page.getByTestId("tab-settings").click();
+    await page.getByTestId("large-text").click();
+    await everywhere(page, async (name) => {
+      const outside = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[role="main"] *')]
+        .filter((e) => e.innerText && e.children.length === 0 && (e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().left < -1)).map((e) => e.innerText.slice(0, 40)));
+      expect.soft(outside, name).toEqual([]);
+    });
+    await page.getByTestId("tab-today").click();
+    const time = page.getByTestId("next-time");
+    expect(await time.evaluate((e) => e.getClientRects().length && e.scrollHeight < 1.6 * parseFloat(getComputedStyle(e).lineHeight)), "the hour stays in one line").toBe(true);
+  });
+});
+
+test.describe("Reliability", () => {
+  test("E2E-46 without internet the app opens, logs a dose and keeps it", async ({ page, context }) => {
+    await openWith(page, "Aspirin 100 mg");
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await expect.poll(() => page.evaluate(async () => (await caches.keys()).length)).toBeGreaterThan(0);
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.getByTestId("next-name")).toHaveText("Aspirin 100 mg");
+    await page.getByTestId("take").click();
+    await page.reload();
+    await expect(page.getByTestId("today-count")).toHaveText("1/2");
+  });
+
+  test("E2E-47 when the storage is full the user is told and the dose is not shown as logged (DEF-16)", async ({ page }) => {
+    await openWith(page, "Aspirin 100 mg");
+    await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); }; });
+    await page.getByTestId("take").click();
+    await expect(page.getByTestId("save-failed")).toBeVisible();
+    await expect(page.getByTestId("today-count")).toHaveText("0/2");
+  });
+
+  test("E2E-48 damaged data does not stop the app from opening", async ({ page }) => {
+    await page.addInitScript(() => { localStorage.setItem("medifacil-data-v1", "{broken"); localStorage.setItem("medifacil-preferences-v1", "[]"); });
+    await firstStart(page);
+    await page.getByTestId("intro-explore").click();
+    await expect(rows(page).first()).toBeVisible();
+  });
+});
+
+test.describe("Security", () => {
+  test("E2E-49 the answer has the security headers of the real deployment", async ({ request }) => {
+    const headers = (await request.get("/")).headers();
+    const policy = headers["content-security-policy"];
+    expect(policy).toContain("default-src 'self'");
+    expect(policy).toContain("connect-src 'self'");
+    expect(policy).toContain("object-src 'none'");
+    expect(policy).toContain("frame-ancestors 'none'");
+    expect(policy).not.toMatch(/script-src[^;]*'unsafe-(inline|eval)'/);
+    expect([headers["x-content-type-options"], headers["referrer-policy"]]).toEqual(["nosniff", "no-referrer"]);
+    for (const path of ["/../package.json", "/%2e%2e/package.json", "/..%5cpackage.json"]) expect((await request.get(path)).status(), path).not.toBe(200);
+  });
+
+  test("E2E-50 the browser refuses to send the data to another server, even if the code tried (RNF-04)", async ({ browser }) => {
+    const context = await browser.newContext(); // without the general watch: here the refused request is the expected result
+    const page = await context.newPage();
+    await page.goto("http://localhost:4183/");
+    const sent = await page.evaluate(() => fetch("https://example.com/", { method: "POST", body: "data" }).then(() => "sent", () => "refused"));
+    expect(sent).toBe("refused");
+    await context.close();
+  });
+
+  test("E2E-51 a name with code is shown as text", async ({ page }) => {
+    const name = '<img src=x onerror="window.hacked=1">';
+    await openWith(page, name);
+    await expect(page.getByTestId("next-name")).toHaveText(name);
+    expect(await page.evaluate(() => "hacked" in window)).toBe(false);
+  });
+});
+
+test.describe("Performance efficiency (RNF-03)", () => {
+  test("E2E-52 the app opens and every action answers in 2 seconds or less", async ({ page }) => {
+    const times: Record<string, number> = {};
+    const measure = async (name: string, action: () => Promise<unknown>) => { const t = performance.now(); await action(); times[name] = Math.round(performance.now() - t); };
+    await measure("first start", () => firstStart(page));
+    await measure("samples", () => openFrom(page));
+    for (const tab of TABS) await measure(tab, async () => { await page.getByTestId(`tab-${tab}`).click(); await expect(page.getByTestId(`tab-${tab}`)).toHaveAttribute("aria-current", "page"); });
+    await page.getByTestId("tab-today").click();
+    await measure("log a dose", async () => { await page.getByTestId("take").click(); await expect(page.getByTestId("undo-banner")).toBeVisible(); });
+    test.info().annotations.push({ type: "milliseconds", description: JSON.stringify(times) });
+    for (const [name, ms] of Object.entries(times)) expect(ms, name).toBeLessThanOrEqual(2000);
+  });
+
+  test("E2E-53 one year of history with eight medicines still answers in 2 seconds", async ({ page }) => {
+    await page.addInitScript((start) => {
+      if (localStorage.getItem("medifacil-data-v1")) return;
+      const day = 86_400_000;
+      const medications = Array.from({ length: 8 }, (_, i) => ({ id: `m${i}`, name: `Medicine ${i}`, doseAmount: 1, doseUnit: "tablet", firstDoseTime: "08:00", everyHours: 8, durationDays: 365 }));
+      const doses = medications.flatMap((m) => Array.from({ length: 1095 }, (_, i) => {
+        const time = start - 360 * day + i * (day / 3);
+        return { id: `${m.id}-${i}`, medicationId: m.id, time: new Date(time).toISOString(), status: time < start && i % 7 !== 0 ? "taken" : "pending" };
+      }));
+      localStorage.setItem("medifacil-data-v1", JSON.stringify({ medications, doses }));
+      localStorage.setItem("medifacil-preferences-v1", JSON.stringify({ lang: "en", introSeen: true }));
+    }, START.getTime());
+    await page.clock.install({ time: START });
+    const opened = performance.now();
+    await page.goto("/");
+    await expect(page.getByTestId("take")).toBeVisible();
+    const open = performance.now() - opened;
+    const tapped = performance.now();
+    await page.getByTestId("take").click();
+    await expect(page.getByTestId("undo-banner")).toBeVisible();
+    const log = performance.now() - tapped;
+    test.info().annotations.push({ type: "milliseconds", description: JSON.stringify({ doses: 8760, open: Math.round(open), log: Math.round(log) }) });
+    expect(open).toBeLessThanOrEqual(2000);
+    expect(log).toBeLessThanOrEqual(2000);
+  });
+});
+
+test.describe("Flexibility", () => {
+  test("E2E-54 the same app on a desktop: side navigation, two columns and the same tasks", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 860 });
+    await openSamples(page);
+    const [menu, card, list] = await Promise.all(["tab-bar", "dose-panel", "plant"].map((id) => page.getByTestId(id).boundingBox()));
+    expect(menu!.height).toBeGreaterThan(menu!.width);
+    expect(card!.x).toBeGreaterThan(menu!.x + menu!.width);
+    expect(list!.x).toBe(card!.x);
+    await everywhere(page, async (name) => expect.soft(await problems(page), name).toEqual([]));
+    await addMedicine(page, { name: "Aspirin 100 mg" });
+    expect((await saved(page)).medications).toHaveLength(1);
+  });
+
+  test("E2E-55 it can be installed: complete manifest and icons", async ({ request }) => {
+    const manifest = await (await request.get("/manifest.webmanifest")).json() as { name: string; start_url: string; display: string; icons: { src: string; sizes: string; purpose?: string }[] };
+    expect(manifest).toMatchObject({ name: "MediFácil", start_url: "/", display: "standalone" });
+    expect(manifest.icons.some((i) => i.purpose === "maskable")).toBe(true);
+    for (const icon of manifest.icons) {
+      const png = await (await request.get(icon.src)).body();
+      expect(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`).toBe(icon.sizes);
+    }
+  });
+
+  test("E2E-56 the download of the first visit stays below 1.5 MB", async () => {
+    const size = (folder: string): number => fs.readdirSync(folder, { withFileTypes: true, recursive: true }).filter((e) => e.isFile() && /\.(js|css|html)$/.test(e.name) && !e.parentPath.includes("ocr"))
+      .reduce((sum, e) => sum + fs.statSync(`${e.parentPath}/${e.name}`).size, 0);
+    expect(size("dist") / 1e6).toBeLessThan(1.5);
+  });
+});
+
+async function openFrom(page: Page): Promise<void> {
+  await page.getByTestId("intro-explore").click();
+  await expect(page.getByTestId("dose-panel")).toBeVisible();
+}
