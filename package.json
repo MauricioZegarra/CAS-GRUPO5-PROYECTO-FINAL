@@ -29,6 +29,7 @@
     "data:build": "node data/build-catalogue.mjs",
     "research:prior": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON research/train-prior.ts",
     "research:risk": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON research/exp-risk.ts",
+    "research:interactions": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON research/exp-interactions.ts",
     "research:ocr": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON research/exp-ocr.ts",
     "sounds": "node scripts/make-sounds.mjs",
     "video": "node scripts/make-video.mjs"

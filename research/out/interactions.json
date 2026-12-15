@@ -1,0 +1,19 @@
+{
+ "source": "openFDA drug labels and RxNorm",
+ "catalogue": "2026-12-15",
+ "sha256": "5c7e000ceee7e7379b8224228367ff141446ee2fa6c5045e7a5d2b8b02a15982",
+ "ingredients": 105,
+ "labelsRead": 612,
+ "sentences": 1328,
+ "byMatch": {
+  "name": 638,
+  "class": 690
+ },
+ "pairs": 974,
+ "possiblePairs": 5460,
+ "pairShare": 0.178,
+ "mentionedByBoth": 354,
+ "mentionedByOnlyOne": 620,
+ "oneSidedShare": 0.637,
+ "annotated": 0
+}
