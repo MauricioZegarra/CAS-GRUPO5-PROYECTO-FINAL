@@ -22,8 +22,11 @@ export function nextDose(doses: Dose[], now: Date, graceMin = DEFAULT_GRACE_MIN)
 
 /** Doses scheduled on the same calendar day as `day`, in time order. */
 export function dosesForDay(doses: Dose[], day: Date): Dose[] {
+  // Limits as numbers: comparing dates as text took 2 s with one year of history (DEF-22)
+  const from = new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime();
+  const to = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1).getTime();
   return doses
-    .filter((d) => d.time.toDateString() === day.toDateString())
+    .filter((d) => d.time.getTime() >= from && d.time.getTime() < to)
     .sort((a, b) => a.time.getTime() - b.time.getTime());
 }
 
