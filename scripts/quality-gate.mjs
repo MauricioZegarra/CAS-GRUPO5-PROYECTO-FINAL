@@ -10,6 +10,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
+// Node 22 before 22.18 reads TypeScript only with this option: the program starts itself again with it.
+if (!process.features.typescript) {
+  const again = spawnSync(process.execPath, ["--experimental-strip-types", "--no-warnings", ...process.argv.slice(1)], { stdio: "inherit" });
+  process.exit(again.status ?? 1);
+}
+
 const ROOT = path.resolve(import.meta.dirname, "..");
 const at = (...p) => path.join(ROOT, ...p);
 const json = (file) => JSON.parse(fs.readFileSync(at(file), "utf8"));
