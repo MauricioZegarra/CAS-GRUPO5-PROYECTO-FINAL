@@ -48,7 +48,7 @@ export const moreEn = {
   medicine: {
     info: "How I take it", home: "At home", refill: "I bought more", refillText: "How many units did you add?", together: "Can I take them together?", togetherText: "Checks your medicines against their official labels",
     box: "See the box and its label", boxText: "Asks the official library of the United States over the internet. Only the name of the medicine is sent.", boxAsk: "Search now", boxLoading: "Searching…",
-    boxNone: "There are no photos for that name.", boxFailed: "It could not be searched. Check your internet and try again.", boxDate: (date: string) => `Label of ${date}`, boxOpen: "Read the full label", open: (name: string) => `Open ${name}`,
+    boxNone: "There are no photos for that name.", boxFailed: "It could not be searched. Check your internet and try again.", boxDate: (date: string) => `Label of ${date}`, boxOpen: "Read the full label",
   },
   health: {
     today: "How do you feel today?", levels: ["Very bad", "Bad", "So-so", "Good", "Very good"], symptoms: "Any discomfort?", felt: "Saved. Thank you for telling me.",

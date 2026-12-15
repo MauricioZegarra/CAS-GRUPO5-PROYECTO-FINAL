@@ -197,7 +197,7 @@ export function Confirm({ question, text, yes, onYes, onNo, testID, danger = tru
 
 const makeStyles = (c: Palette, f: Scale) => StyleSheet.create({
   flex: { flex: 1 },
-  button: { minHeight: TOUCH, paddingHorizontal: 20, paddingVertical: 11, borderRadius: RADIUS.control, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 9 },
+  button: { minHeight: TOUCH, maxWidth: "100%", paddingHorizontal: 20, paddingVertical: 11, borderRadius: RADIUS.control, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 9 },
   primary: { backgroundColor: c.primary },
   secondary: { backgroundColor: c.primarySoft },
   quiet: { backgroundColor: "transparent", paddingHorizontal: 10 },

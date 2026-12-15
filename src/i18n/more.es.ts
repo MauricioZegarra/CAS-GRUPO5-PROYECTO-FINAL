@@ -47,7 +47,7 @@ export const moreEs: MoreTexts = {
   medicine: {
     info: "Cómo la tomo", home: "En casa", refill: "Compré más", refillText: "¿Cuántas unidades agregaste?", together: "¿Puedo tomarlas juntas?", togetherText: "Compara tus medicinas con sus etiquetas oficiales",
     box: "Ver la caja y su etiqueta", boxText: "Consulta por internet la biblioteca oficial de Estados Unidos. Solo se envía el nombre de la medicina.", boxAsk: "Buscar ahora", boxLoading: "Buscando…",
-    boxNone: "No hay fotos con ese nombre.", boxFailed: "No se pudo buscar. Revisa tu internet e inténtalo otra vez.", boxDate: (date) => `Etiqueta del ${date}`, boxOpen: "Leer la etiqueta completa", open: (name) => `Abrir ${name}`,
+    boxNone: "No hay fotos con ese nombre.", boxFailed: "No se pudo buscar. Revisa tu internet e inténtalo otra vez.", boxDate: (date) => `Etiqueta del ${date}`, boxOpen: "Leer la etiqueta completa",
   },
   health: {
     today: "¿Cómo te sientes hoy?", levels: ["Muy mal", "Mal", "Regular", "Bien", "Muy bien"], symptoms: "¿Alguna molestia?", felt: "Anotado. Gracias por contarme.",

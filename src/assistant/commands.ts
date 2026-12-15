@@ -115,7 +115,9 @@ function nameIn(t: string, sig: Sig): string | undefined {
   const ingredient = findIngredients(t).at(0);
   if (!ingredient) return sig.name;
   const strength = /\b\d+(?:[.,]\d+)?\s*(?:mg|mcg|g|ml|miligramos|milligrams)\b/.exec(t)?.[0].replace(/mili?gramos|milligrams/, "mg");
-  return strength ? `${ingredient.es} ${strength}` : ingredient.es;
+  const has = (name: string) => plain(t).includes(plain(name));
+  const said = has(ingredient.en) && !has(ingredient.es) ? ingredient.en : ingredient.es; // the name that the person used
+  return strength ? `${said} ${strength}` : said;
 }
 
 /** Fixed hours and days that were said. */

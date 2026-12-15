@@ -55,7 +55,7 @@ function MedicineCard({ med, onPress }: { med: Medication; onPress: () => void }
   const days = daysOfStock(med), low = !finished && days !== null && days <= LOW_STOCK_DAYS;
   const amount = formatAmount(med.doseAmount, med.doseUnit, lang), times = finished ? t.plan.finished : timesText(med, t);
   return (
-    <Pressable onPress={onPress} role="button" aria-label={`${t.medicine.open(med.name)}. ${amount}. ${times}`} testID={`med-${med.name}`} style={({ pressed }) => [s.card, pressed && s.pressed]}>
+    <Pressable onPress={onPress} role="button" testID={`med-${med.name}`} style={({ pressed }) => [s.card, pressed && s.pressed]}>
       <MedicineTile med={med} size={92} />
       <View style={s.text}>
         <Text style={s.name}>{neat(med.name)}</Text>

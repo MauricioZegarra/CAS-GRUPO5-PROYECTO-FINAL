@@ -1,7 +1,7 @@
 // Everything about one medicine: how it is taken, what is left at home, its box and its official label (RF-07, RF-14, RF-16, RF-17, RF-24)
 import React, { useState } from "react";
 import { Image, Linking, StyleSheet, Text, View } from "react-native";
-import { timesText } from "../../domain/describe.ts";
+import { timesText, untilText } from "../../domain/describe.ts";
 import { toNumber } from "../../domain/form.ts";
 import type { Medication } from "../../domain/medication.ts";
 import { daysOfStock } from "../../domain/tracking.ts";
@@ -20,7 +20,6 @@ import type { Scale } from "../settings.tsx";
 import { useStyles, useUi } from "../settings.tsx";
 import type { Palette } from "../theme.ts";
 import { FONT } from "../theme.ts";
-import { untilText } from "../wizard/summary.tsx";
 
 /** Days of stock that fill the whole bar. */
 const FULL_STOCK_DAYS = 30;

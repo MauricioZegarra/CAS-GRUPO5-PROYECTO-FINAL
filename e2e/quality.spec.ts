@@ -1,9 +1,10 @@
 // Quality characteristics of ISO/IEC 25010 that are seen only in the running app: interaction capability, reliability, security, performance, flexibility.
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { addMedicine, expect, firstStart, openSamples, openWith, rows, saved, START, test } from "./app.ts";
+import { addMedicine, expect, firstStart, open, openSamples, openWith, rows, saved, START, test } from "./app.ts";
 
-const TABS = ["today", "medicines", "progress", "settings"] as const;
+const TABS = ["today", "medicines", "health", "more"] as const;
+const PAGES = ["together", "box", "pressure", "glucose", "weight", "progress", "visits", "finder", "notes", "card", "family", "report", "reminders", "look", "data", "how", "about"];
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 /** Problems found by axe, with the element, to read them in the report. */
@@ -13,25 +14,38 @@ async function problems(page: Page): Promise<string[]> {
   return violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.html.slice(0, 160)}`));
 }
 
-/** Visits every section and the form. */
+/** Visits every section, every page, the assistant with an answer, and each question of a new medicine. */
 async function everywhere(page: Page, check: (name: string) => Promise<void>): Promise<void> {
-  for (const tab of TABS) {
-    await page.getByTestId(`tab-${tab}`).click();
-    await check(tab);
-  }
-  await page.getByTestId("nav-add").click();
-  await page.getByTestId("copy-sig").click();
-  await page.getByTestId("save").click(); // with the errors on screen
-  await check("form");
+  const tap = (id: string) => page.getByTestId(id).click();
+  for (const tab of TABS) { await tap(`tab-${tab}`); await check(tab); }
+  for (const name of PAGES) { await open(page, name); await check(name); }
+  await open(page, "visits"); await tap("add-visit"); await check("new appointment");
+  await open(page, "notes"); await tap("add-note"); await check("new reminder");
+  await open(page, "family"); await tap("family-qr"); await check("code of the family");
+  await open(page, "finder"); await page.getByTestId("field-code").fill("93"); await check("pills found");
+  await open(page, "box"); await tap("box-start"); await check("compartment");
+  await tap("tab-medicines"); await page.locator('[data-testid^="med-"]').first().click(); await check("medicine");
+  await tap("nav-medi"); await check("assistant");
+  await page.getByTestId("medi-text").fill("120/80"); await tap("medi-send"); await check("answer");
+  await tap("tab-medicines"); await tap("add-medicine");
+  await tap("next"); await check("wizard: name with an error");
+  await page.getByTestId("field-name").fill("Losartan 50 mg");
+  for (const step of ["look", "amount", "when"]) { await tap("next"); await check(`wizard: ${step}`); }
+  await tap("some-days"); await tap("other-time"); await check("wizard: another time");
+  await tap("mode-hours"); await check("wizard: hours");
+  await tap("mode-needed"); await check("wizard: when needed");
+  await tap("mode-times"); await tap("next"); await tap("until-days"); await check("wizard: until");
+  await tap("next"); await check("wizard: summary");
 }
 
 test.describe("Interaction capability: accessibility (RNF-05, WCAG 2.2 AA)", () => {
   for (const [id, look] of [["E2E-40", "day"], ["E2E-41", "night"], ["E2E-42", "large text"]] as const) {
     test(`${id} no accessibility problem on any screen: ${look}`, async ({ page }) => {
+      test.setTimeout(180_000);
       await firstStart(page);
       expect(await problems(page), "introduction").toEqual([]);
       await page.getByTestId("intro-explore").click();
-      await page.getByTestId("tab-settings").click();
+      await open(page, "look");
       if (look === "night") await page.getByTestId("theme-dark").click();
       if (look === "large text") await page.getByTestId("large-text").click();
       await everywhere(page, async (name) => expect.soft(await problems(page), name).toEqual([]));
@@ -39,6 +53,7 @@ test.describe("Interaction capability: accessibility (RNF-05, WCAG 2.2 AA)", () 
   }
 
   test("E2E-43 every control has a name and is at least 44 px high", async ({ page }) => {
+    test.setTimeout(120_000);
     await openSamples(page);
     await everywhere(page, async (name) => {
       for (const control of await page.locator('[role="button"], [role="link"], [role="radio"], [role="switch"], input, textarea').all()) {
@@ -68,17 +83,19 @@ test.describe("Interaction capability: accessibility (RNF-05, WCAG 2.2 AA)", () 
     await page.keyboard.press("Enter");
     await reach("field-name");
     await page.keyboard.type("Aspirin 100 mg");
+    for (let i = 0; i < 5; i++) { await reach("next"); await page.keyboard.press("Enter"); }
     await reach("save");
     await page.keyboard.press("Enter");
     await reach("take");
     await page.keyboard.press("Enter");
-    await expect(page.getByTestId("today-count")).toHaveText("1/2");
+    await expect(page.getByTestId("today-count")).toHaveText("1/1");
   });
 
   test("E2E-45 no side scrolling on a 320 px screen with large text (WCAG 1.4.10)", async ({ page }) => {
+    test.setTimeout(120_000);
     await page.setViewportSize({ width: 320, height: 640 });
     await openSamples(page);
-    await page.getByTestId("tab-settings").click();
+    await open(page, "look");
     await page.getByTestId("large-text").click();
     await everywhere(page, async (name) => {
       const outside = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[role="main"] *')]
@@ -101,7 +118,7 @@ test.describe("Reliability", () => {
     await expect(page.getByTestId("next-name")).toHaveText("Aspirin 100 mg");
     await page.getByTestId("take").click();
     await page.reload();
-    await expect(page.getByTestId("today-count")).toHaveText("1/2");
+    await expect(page.getByTestId("today-count")).toHaveText("1/1");
   });
 
   test("E2E-47 when the storage is full the user is told and the dose is not shown as logged (DEF-16)", async ({ page }) => {
@@ -109,7 +126,7 @@ test.describe("Reliability", () => {
     await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); }; });
     await page.getByTestId("take").click();
     await expect(page.getByTestId("save-failed")).toBeVisible();
-    await expect(page.getByTestId("today-count")).toHaveText("0/2");
+    await expect(page.getByTestId("today-count")).toHaveText("0/1");
   });
 
   test("E2E-48 damaged data does not stop the app from opening", async ({ page }) => {
@@ -192,14 +209,15 @@ test.describe("Performance efficiency (RNF-03)", () => {
 
 test.describe("Flexibility", () => {
   test("E2E-54 the same app on a desktop: side navigation, two columns and the same tasks", async ({ page }) => {
+    test.setTimeout(180_000);
     await page.setViewportSize({ width: 1366, height: 860 });
     await openSamples(page);
-    const [menu, card, list] = await Promise.all(["tab-bar", "dose-panel", "plant"].map((id) => page.getByTestId(id).boundingBox()));
+    const [menu, card, list] = await Promise.all([page.getByTestId("tab-bar"), page.getByTestId("dose-panel"), rows(page).first()].map((e) => e.boundingBox()));
     expect(menu!.height).toBeGreaterThan(menu!.width);
     expect(card!.x).toBeGreaterThan(menu!.x + menu!.width);
-    expect(list!.x).toBe(card!.x);
+    expect(list!.x, "the day beside the dose").toBeGreaterThan(card!.x + card!.width);
     await everywhere(page, async (name) => expect.soft(await problems(page), name).toEqual([]));
-    await addMedicine(page, { name: "Aspirin 100 mg" });
+    await addMedicine(page, "Aspirin 100 mg");
     expect((await saved(page)).medications).toHaveLength(1);
   });
 
@@ -214,9 +232,11 @@ test.describe("Flexibility", () => {
   });
 
   test("E2E-56 the first visit downloads less than 1 MB", async ({ page }) => {
+    const bytes: Promise<number>[] = [];
+    page.on("requestfinished", (r) => bytes.push(r.sizes().then((z) => z.responseBodySize)));
     await firstStart(page);
-    // As sent by the server, compressed. The reading engine and the video come only when they are used.
-    const kb = await page.evaluate(() => performance.getEntries().reduce((sum, e) => sum + ((e as PerformanceResourceTiming).encodedBodySize || 0), 0) / 1000);
+    // As sent by the server, compressed. The reading engine, the video and the photos of pills come only when they are used.
+    const kb = (await Promise.all(bytes)).reduce((sum, n) => sum + n, 0) / 1000;
     test.info().annotations.push({ type: "kilobytes", description: String(Math.round(kb)) });
     expect(kb).toBeGreaterThan(200); // the measure itself works
     expect(kb).toBeLessThan(1000);

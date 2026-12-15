@@ -1,11 +1,10 @@
 // All the answers together before saving. Each row returns to its question.
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { dayText, timesText } from "../../domain/describe.ts";
+import { timesText, untilText } from "../../domain/describe.ts";
 import type { MedicationForm } from "../../domain/form.ts";
 import { toNumber } from "../../domain/form.ts";
 import type { Medication } from "../../domain/medication.ts";
-import { buildSchedule } from "../../domain/scheduler.ts";
 import type { Texts } from "../../i18n/texts.ts";
 import { formatAmount } from "../../i18n/texts.ts";
 import { MedicineTile } from "../Art.tsx";
@@ -15,13 +14,6 @@ import { useStyles, useUi } from "../settings.tsx";
 import type { Palette } from "../theme.ts";
 import { FONT, RADIUS } from "../theme.ts";
 import type { Step } from "./Wizard.tsx";
-
-/** "Until Friday 20 November" or "no end date". */
-export function untilText(med: Medication, now: Date, t: Texts): string {
-  if (med.asNeeded ?? med.ongoing) return t.plan.ongoing;
-  const last = buildSchedule(med, now).at(-1);
-  return last ? t.plan.until(dayText(last.time, t)) : t.plan.finished;
-}
 
 const lookText = (photo: string | undefined, { photo: official, own, drawing }: Texts["wizard"]["summary"]) => photo === undefined ? drawing : photo.startsWith("pill:") ? official : own;
 

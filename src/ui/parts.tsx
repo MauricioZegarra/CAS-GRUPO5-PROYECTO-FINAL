@@ -39,7 +39,7 @@ export function MenuRow({ icon, title, text, onPress, testID, art, end }: { icon
   const { colors: c } = useUi();
   const s = useStyles(makeStyles);
   return (
-    <Pressable onPress={onPress} role="button" aria-label={text === undefined ? title : `${title}. ${text}`} testID={testID} style={({ pressed }) => [s.row, pressed && s.pressed]}>
+    <Pressable onPress={onPress} role="button" testID={testID} style={({ pressed }) => [s.row, pressed && s.pressed]}>
       {art ?? (icon && <View style={s.icon}><Icon name={icon} size={26} color={c.primary} weight={2.2} /></View>)}
       <View style={s.flex}>
         <Text style={s.rowTitle}>{neat(title)}</Text>

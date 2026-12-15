@@ -1,7 +1,7 @@
 // What Medi answers and what it would save (RF-32). It never saves: it returns a question with the exact change, and only the
 // "yes" of the person runs it. The answers repeat data of the person or of the official labels; they are never medical advice.
 import type { createSession, SessionState } from "../application/session.ts";
-import { momentText, planText, readingText } from "../domain/describe.ts";
+import { momentText, planText, untilText, readingText } from "../domain/describe.ts";
 import { EMPTY_FORM, parseMedicationForm } from "../domain/form.ts";
 import type { Feeling, Reading } from "../domain/journal.ts";
 import { nextVisits } from "../domain/journal.ts";
@@ -64,7 +64,9 @@ function addMedicine({ state, medications, t }: Context, draft: MedicineDraft): 
   const form = { ...EMPTY_FORM, ...draft, doseUnit: localizeUnit(draft.doseUnit ?? EMPTY_FORM.doseUnit, lang), mode: draft.times ? "times" as const : "hours" as const, color: state.sample ? 0 : freeColor(medications) };
   const result = parseMedicationForm(form, `med-${state.now.getTime()}`, lang);
   if (!result.ok) return { text: result.errors.join(". "), draft };
-  return { text: t.medi.confirm.medicine(result.medication.name, planText(result.medication, t, lang)), change: { do: "medicine", med: result.medication }, draft };
+  // The end is said too: a wrong number of days must be heard before the "yes".
+  const plan = `${planText(result.medication, t, lang)}. ${untilText(result.medication, state.now, t)}`;
+  return { text: t.medi.confirm.medicine(result.medication.name, plan), change: { do: "medicine", med: result.medication }, draft };
 }
 
 function next({ state: { data, now, preferences: { lang } }, medications, t }: Context): Reply {

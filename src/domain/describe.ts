@@ -3,6 +3,7 @@ import type { Lang, Texts } from "../i18n/texts.ts";
 import { formatAmount } from "../i18n/texts.ts";
 import type { Reading } from "./journal.ts";
 import type { Medication } from "./medication.ts";
+import { buildSchedule } from "./scheduler.ts";
 
 /** "08:00" as people say it: "8:00 a. m.". */
 export function clockOf(time: string, t: Texts): string {
@@ -24,6 +25,13 @@ export function timesText(med: Medication, t: Texts): string {
 export const planText = (med: Medication, t: Texts, lang: Lang): string => `${formatAmount(med.doseAmount, med.doseUnit, lang)}. ${timesText(med, t)}`;
 
 export const dayText = (date: Date, t: Texts): string => date.toLocaleDateString(t.locale, { weekday: "long", day: "numeric", month: "long" });
+
+/** "Until Friday 20 November" or "no end date". */
+export function untilText(med: Medication, now: Date, t: Texts): string {
+  if (med.asNeeded ?? med.ongoing) return t.plan.ongoing;
+  const last = buildSchedule(med, now).at(-1);
+  return last ? t.plan.until(dayText(last.time, t)) : t.plan.finished;
+}
 
 /** "a las 3:00 p. m.", "mañana a las 8:00 a. m." or the whole date. */
 export function momentText(date: Date, now: Date, t: Texts): string {
