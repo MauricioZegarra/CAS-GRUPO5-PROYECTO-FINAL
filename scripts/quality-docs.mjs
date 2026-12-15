@@ -323,6 +323,51 @@ ${r.sinMedir.map((x) => `<tr><td>${esc(x.que)}</td><td>${esc(x.por)}</td><td>${e
 </html>
 `);
 
+// ---------------------------------------------------------------- Figures of the README
+const byId = Object.fromEntries(r.modelo.map((x) => [x.id, x]));
+// The README writes 2 563 and 97,4, like its text and the report.
+const es = (v) => v.toLocaleString("en", { maximumFractionDigits: 1 }).replaceAll(",", " ").replace(".", ",");
+const shown = (x) => `${es(x.valor)}${unit(x)}`;
+const goal = (x) => `${x.op === ">=" ? "≥" : "≤"} ${es(x.meta)}${unit(x)}`;
+const runs = r.e2e.corridas;
+const before = JSON.parse(fs.readFileSync(path.join(ROOT, "research/out/rq1-sensitivity-v1.1.0.json"), "utf8"));
+const firstRound = JSON.parse(fs.readFileSync(path.join(ROOT, "research/out/rq1-sensitivity-v2-first.json"), "utf8"));
+const day = new Intl.DateTimeFormat("es-PE", { dateStyle: "long", timeZone: "America/Lima" }).format(new Date(r.fecha));
+const EXAMPLE = { "Adecuación funcional": "FS-1", Fiabilidad: "RE-1", "Capacidad de interacción": "IC-2", Seguridad: "SE-1", "Protección": "SA-2", "Eficiencia de desempeño": "PE-2", Mantenibilidad: "MA-2", Compatibilidad: "CO-1", Flexibilidad: "FL-1" };
+const techniques = fs.readFileSync(path.join(ROOT, "docs/calidad/12-tecnicas-del-curso.md"), "utf8").split("## 4.")[0].split("\n")
+  .filter((l) => l.startsWith("| ") && !l.startsWith("| Técnica")).map((l) => l.trim().split("|").at(-2).trim());
+const done = techniques.filter((t) => t === "Hecho").length;
+const pending = techniques.filter((t) => t.startsWith("Pendiente")).length;
+const blocks = {
+  resumen: table([`Medido el ${day}`, "Resultado"], [
+    ["Metas de calidad cumplidas", `**${met} de ${r.modelo.length}**`],
+    ["Requisitos aceptados", `**${accepted} de ${r.requisitos.length}**`],
+    ["Pruebas unitarias y de contrato", `**${r.unitarias.aprobadas} de ${r.unitarias.total}**`],
+    [`Pruebas de punta a punta, ${runs.length} corridas sin reintentos`, runs.every((c) => c.aprobadas === c.total) ? `**${runs[0].total} de ${runs[0].total}** en cada corrida` : runs.map((c) => `${c.aprobadas} de ${c.total}`).join(", ")],
+    ["Defectos inyectados que las pruebas notan", `**${es(r.mutacion.porcentaje)} %** de ${es(r.mutacion.total)}; la capa más baja, ${shown(byId["MA-2"])}`],
+    ["Fallos graves que la puerta rechaza", `**${r.sensibilidad.detectados} de ${r.sensibilidad.total}**; la puerta anterior, ${before.detectados} de ${before.total}`],
+    ["Defectos registrados", `**${r.defectos.length}**, ${open === 0 ? "todos cerrados y con su prueba" : `${open} abiertos`}`],
+  ]),
+  modelo: table(["Característica", "Medidas cumplidas", "Una de ellas", "Meta", "Resultado"], groups(r.modelo, (x) => x.caracteristica).map(([name, list]) => {
+    const x = byId[EXAMPLE[name]];
+    return [`**${name}**`, `${list.filter((y) => y.cumple).length} de ${list.length}`, x.nombre, goal(x), shown(x)];
+  })),
+  tecnicas: `De las **${techniques.length} técnicas del curso** revisadas, ${done} están completas, ${techniques.length - done - pending} en parte y ${pending} pendientes del equipo. [Todas, con su evidencia](docs/calidad/12-tecnicas-del-curso.md).`,
+  defectos: `Se registraron **${r.defectos.length} defectos**: ${["Crítica", "Alta", "Media", "Baja"].map((s) => `${r.defectos.filter((d) => d.severidad === s).length} de severidad ${s.toLowerCase()}`).join(", ")}. ${open === 0 ? "Todos están cerrados y cada uno dejó una prueba." : `Quedan ${open} abiertos.`}`,
+  juicio: table(["Medida", "Valor", "Con qué se compara", "Lectura"], [
+    ["Cobertura de ramas, capa más baja", shown(byId["MA-1"]), "Google llama ejemplar a una [cobertura de 90 %](https://testing.googleblog.com/2020/08/code-coverage-best-practices.html)", "**Muy buena**, pero sola no prueba nada: ver la sección 5"],
+    ["Defectos inyectados detectados", `${es(r.mutacion.porcentaje)} %; capa más baja, ${shown(byId["MA-2"])}`, "Stryker, herramienta conocida de mutación, marca en verde [desde 80 %](https://stryker-mutator.io/docs/stryker-js/configuration/#thresholds-object)", "**Muy buena.** El motor es propio: no se contrastó con otra herramienta"],
+    ["Complejidad máxima", `${es(byId["MA-4"].valor)} en la lógica; ${r.codigo.maxCC} en pantallas`, "McCabe propuso [un límite de 10](https://www.mccabe.com/pdf/mccabe-nist235r.pdf); se ha usado hasta 15", "**Buena, en el límite.** Las pantallas más complejas se pueden dividir"],
+    ["Fallos graves rechazados", `${r.sensibilidad.detectados} de ${r.sensibilidad.total}`, `La puerta anterior: ${before.detectados} de ${before.total}. La primera ronda de esta: ${firstRound.detectados} de ${firstRound.total}`, "**Muy buena**, con reserva: los fallos los eligió quien conoce el código"],
+    ["Pruebas unitarias por cada una de punta a punta", es(r.unitarias.total / runs[0].total), "Conviene tener muchas más pruebas rápidas que lentas", "**Buena** proporción"],
+    ["Defectos hallados por cada mil líneas", `${es(density)} (${r.defectos.length} en ${es(r.codigo.ncloc)} líneas)`, "No hay una referencia comparable: depende de cuánto se busca", "**Ni buena ni mala.** Importa que todos tengan causa y prueba"],
+    ["Mayor riesgo residual", `${es(byId["SA-2"].valor)}, con un máximo de ${es(byId["SA-2"].meta)}`, "Meta propia", "**Justa.** Podría bajar si los avisos se miden en teléfonos reales"],
+    ["Personas, teléfonos reales y revisiones de otra persona", "0", "El plan pide 5 a 8 personas, 3 teléfonos y una revisión", "**Insuficiente.** Es la mayor debilidad del proyecto"],
+  ]),
+};
+const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8").replaceAll("\r", "");
+write("README.md", readme.replace(/(<!-- medido:(\w+) -->\n)[\s\S]*?(<!-- \/medido:\2 -->)/g, (_, start, name, end) => `${start}${blocks[name]}\n${end}`));
+
 if (stale.length > 0) {
   console.log(`Not up to date: ${stale.join(", ")}. Run npm run quality:docs`);
   process.exit(1);

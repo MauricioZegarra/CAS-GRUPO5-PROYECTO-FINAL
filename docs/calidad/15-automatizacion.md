@@ -61,7 +61,7 @@ Cada ejecución deja su registro en `reports/menu`; la opción 42 escribe ademá
 
 La página de cada ejecución muestra el resultado en una tabla, sin abrir los registros. Las evidencias y el APK se descargan al final de esa página durante 30 días.
 
-GitHub solo ejecuta los horarios programados y el botón **Run workflow** cuando los flujos están en `main`. Hasta que la rama se una, se ejecutan con cada envío.
+Los flujos están en `main`, así que también corren en su horario y con el botón **Run workflow**.
 
 ## 3. Decisiones
 

@@ -4246,7 +4246,7 @@
   {
    "id": "DEF-04",
    "severidad": "Baja",
-   "caracteristica": "Reliability",
+   "caracteristica": "Fiabilidad",
    "origen": "Análisis de valores límite",
    "causa": "Código",
    "hallazgo": "La cantidad por dosis no tenía límite superior.",

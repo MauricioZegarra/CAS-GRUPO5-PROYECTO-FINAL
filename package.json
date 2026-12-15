@@ -4,6 +4,7 @@
   "description": "MediFácil: medication reminders and dose tracking, with quality evidence (ISO/IEC 25010, ISO/IEC/IEEE 29119)",
   "main": "index.ts",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",

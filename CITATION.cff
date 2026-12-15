@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Si usas este software o sus datos, cítalo así."
+title: "MediFácil: aplicación de recordatorio de medicinas con una puerta de calidad comprobada con fallos sembrados"
+type: software
+version: 2.0.0
+date-released: "2026-12-15"
+license: MIT
+url: "https://medifacil-teal.vercel.app"
+repository-code: "https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL"
+keywords:
+  - software quality
+  - ISO/IEC 25010
+  - quality gate
+  - mutation testing
+  - fault seeding
+  - medication adherence
+authors:
+  - { family-names: "Lopez Arela", given-names: "Ower Frank", affiliation: "Universidad Nacional de San Agustín de Arequipa" }
+  - { family-names: "Zegarra Puma", given-names: "Mauricio Eduardo", affiliation: "Universidad Nacional de San Agustín de Arequipa" }
+  - { family-names: "Cari Quispe", given-names: "Juan Manuel", affiliation: "Universidad Nacional de San Agustín de Arequipa" }
+  - { family-names: "Chura Monroy", given-names: "Daniel Wilston", affiliation: "Universidad Nacional de San Agustín de Arequipa" }
+  - { family-names: "Phocco Tapia", given-names: "Alejandro Josue", affiliation: "Universidad Nacional de San Agustín de Arequipa" }

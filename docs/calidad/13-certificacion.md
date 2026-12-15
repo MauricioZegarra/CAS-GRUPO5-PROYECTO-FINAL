@@ -47,7 +47,7 @@ El precio y el plazo se piden al laboratorio; no se encontraron publicados.
 | Observación probable | Respuesta |
 |---|---|
 | Quien desarrolla también evalúa | Auditoría cruzada: PT-1 y PT-2 |
-| No hay registros de revisión entre pares | Se generan con PT-2 al unir la versión 2.0.0 |
+| No hay registros de revisión entre pares | La versión 2.0.0 llegó a `main` sin esa revisión. PT-2 la hace sobre la comparación publicada |
 | Las herramientas de medición son propias | La puerta se prueba con fallos sembrados; un laboratorio usará las suyas |
 | No hay pruebas con usuarios | Protocolo listo, sin ejecutar |
 
@@ -56,7 +56,7 @@ El precio y el plazo se piden al laboratorio; no se encontraron publicados.
 | Paso | Responsable | Depende de |
 |---|---|---|
 | Completar los cinco paquetes de trabajo | Equipo | Nada |
-| Unir a `main` con aprobación y marcar la versión 2.0.0 | Mauricio | PT-2 |
+| Revisar la versión 2.0.0, ya marcada en `main`, y corregir lo que se encuentre | Mauricio | PT-2 |
 | Pedir cotización para mantenibilidad | Ower | Versión marcada |
 | Evaluar adecuación funcional | Equipo | PT-3 y PT-4 |
 | Consultar a DIGEMID | Equipo, con asesoría farmacéutica | Texto final de la aplicación |
