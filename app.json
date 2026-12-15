@@ -22,9 +22,6 @@
       "permissions": [
         "SCHEDULE_EXACT_ALARM",
         "POST_NOTIFICATIONS"
-      ],
-      "blockedPermissions": [
-        "android.permission.RECORD_AUDIO"
       ]
     },
     "web": {
@@ -55,7 +52,27 @@
         }
       ],
       "expo-video",
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Para escuchar lo que le dices a Medi. El audio no se guarda.",
+          "speechRecognitionPermission": "Para convertir tu voz en texto.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox",
+            "com.google.android.as"
+          ]
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Para fotografiar una pastilla o la caja de una medicina.",
+          "photosPermission": "Para usar una foto que ya tienes de tu medicina.",
+          "microphonePermission": false
+        }
+      ]
     ]
   }
 }

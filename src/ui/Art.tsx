@@ -1,9 +1,10 @@
 // Drawings as components. Decorative unless they receive a label.
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Image, StyleSheet, Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
 import { SvgXml } from "react-native-svg";
 import type { Medication } from "../domain/medication.ts";
+import { pillPhoto } from "../platform/pillPhoto";
 import { DOCTOR, ROSA, ROSA_ARM } from "./art/people.ts";
 import { branch, formOfUnit, MARK, medicineArt, PILLBOX, plant } from "./art/things.ts";
 import { Sway } from "./motion.tsx";
@@ -22,13 +23,20 @@ export function Drawing({ xml, w, h, width, label, style }: { xml: string; w: nu
   );
 }
 
-/** The medicine as it looks: form from its unit and colour chosen by the user (RF-21). */
-export function MedicineTile({ med, size }: { med: Pick<Medication, "doseUnit" | "color">; size: number }) {
+/**
+ * The medicine as it looks: the official or own photo, or a drawing with the form of its unit and the colour chosen (RF-21, RF-24).
+ * `faces` shows both sides of an official photo.
+ */
+export function MedicineTile({ med, size, faces = false }: { med: Pick<Medication, "doseUnit" | "color" | "photo">; size: number; faces?: boolean }) {
   const { state } = useUi();
   const tint = tintOf(med.color, state.preferences.theme);
+  const pill = med.photo?.startsWith("pill:") ? med.photo.slice(5) : null;
+  const width = pill && faces ? size * 2 : size;
   return (
-    <View style={[styles.tile, { width: size, height: size, borderRadius: size * 0.28, backgroundColor: tint.soft }]}>
-      <Drawing xml={medicineArt(formOfUnit(med.doseUnit), tint)} w={100} h={100} width={size * 0.82} />
+    <View aria-hidden style={[styles.tile, { width, height: size, borderRadius: size * 0.24, backgroundColor: tint.soft }]}>
+      {pill && <View style={{ width: width * 0.84, height: size * 0.84, overflow: "hidden" }}><Image source={pillPhoto(pill)} style={{ width: size * 1.68, height: size * 0.84 }} resizeMode="stretch" /></View>}
+      {!pill && med.photo && <Image source={{ uri: med.photo }} style={{ width: size, height: size }} resizeMode="cover" />}
+      {!med.photo && <Drawing xml={medicineArt(formOfUnit(med.doseUnit), tint)} w={100} h={100} width={size * 0.82} />}
     </View>
   );
 }
@@ -64,7 +72,7 @@ export function Wordmark({ onHero = false, size = 44 }: { onHero?: boolean; size
 }
 
 const styles = StyleSheet.create({
-  tile: { alignItems: "center", justifyContent: "center" },
+  tile: { alignItems: "center", justifyContent: "center", overflow: "hidden" },
   over: { position: "absolute", top: 0, left: 0 },
 });
 const makeStyles = (c: Palette, f: Scale) => StyleSheet.create({

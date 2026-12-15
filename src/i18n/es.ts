@@ -1,6 +1,8 @@
 import type { Texts } from "./en.ts";
+import { moreEs } from "./more.es.ts";
 
 export const es: Texts = {
+  ...moreEs,
   locale: "es-PE",
   disclaimer: "MediFácil organiza los datos que ingresas. No diagnostica ni receta.",
   cancel: "Cancelar",
@@ -11,14 +13,14 @@ export const es: Texts = {
     explore: "Mirar con medicinas de ejemplo",
     works: "Así de simple funciona",
     steps: [
-      { title: "Agrega tu medicina", text: "Fotografía la caja, copia la receta o escríbela." },
+      { title: "Agrega tu medicina", text: "Dila en voz alta, fotografía la caja o escríbela." },
       { title: "Toca cuando la tomes", text: "Te avisamos a la hora exacta, y otra vez si es una de las que sueles olvidar." },
-      { title: "Muéstrasela a tu médico", text: "Tu reporte está listo para compartir cuando quieras." },
+      { title: "Muéstraselo a tu médico", text: "Tu reporte está listo para compartir cuando quieras." },
     ],
     facts: ["Sin cuenta", "Funciona sin internet", "Tus datos se quedan aquí"],
     art: "Rosa sonríe y muestra su teléfono con una dosis ya registrada, junto a su médico.",
   },
-  tabs: { today: "Hoy", medicines: "Medicinas", progress: "Progreso", settings: "Más" },
+  tabs: { today: "Hoy", medicines: "Medicinas", health: "Salud", more: "Más" },
   navigation: "Secciones principales",
   status: { pending: "Pendiente", taken: "Tomada", skipped: "Omitida", missed: "Perdida" },
   sample: {
@@ -56,7 +58,7 @@ export const es: Texts = {
     earlyYes: "Sí, ya la tomé",
     earlySkip: "Sí, omitirla",
     allDone: "No queda nada por tomar.",
-    list: "Hoy, en orden",
+    list: "Todo mi día",
     none: "Hoy no hay dosis.",
     count: (taken, total) => `${taken} de ${total} tomadas`,
     risk: {
@@ -154,6 +156,10 @@ export const es: Texts = {
   },
   errors: {
     color: "Elige uno de los colores de la lista",
+    times: "Elige de 1 a 8 horas del día",
+    weekdays: "Elige al menos un día de la semana",
+    asNeeded: "Escribe cada cuántas horas (1 a 24) y cuántas al día (1 a 12)",
+    photo: "Esa foto no se puede usar",
     nameShort: "El nombre debe tener al menos 2 caracteres",
     nameLong: "El nombre debe tener como máximo 60 caracteres",
     doseZero: "La cantidad debe ser mayor que 0",
@@ -187,7 +193,7 @@ export const es: Texts = {
       waiting: (n, min) => `Con ${min} dosis cumplidas la app empieza a estimar cuáles podrías olvidar. Van ${n}.`,
       ready: (n) => `Aprendió de ${n} dosis, solo en este dispositivo.`,
       risky: (n) => (n === 0 ? "Ninguna dosis de los próximos 7 días destaca." : `${n} dosis de los próximos 7 días son fáciles de olvidar.`),
-      error: (value) => `Comparado con lo que pasó de verdad: error cuadrático medio ${value} (0 es perfecto; responder siempre 50 % da 0.25).`,
+      check: (better) => (better ? "Con lo que ya pasó, acierta más que adivinar." : "Todavía no acierta más que adivinar."),
       limit: "Es una estimación con tu propio historial, no un consejo médico.",
     },
     history: "Historial de dosis",
@@ -221,7 +227,7 @@ export const es: Texts = {
     day: "Día",
     night: "Noche",
     largeText: "Texto grande",
-    reminders: "Recordatorios",
+    reminders: "Avisos de las dosis",
     smart: "Segundo aviso en las dosis que suelo olvidar",
     calendar: "Agregar mis dosis a mi calendario",
     calendarText: "Crea un archivo con una alarma por dosis. Funciona con el calendario de cualquier teléfono.",
@@ -239,6 +245,8 @@ export const es: Texts = {
     saved: (file) => `Archivo creado: ${file}`,
     about: "Acerca de",
     catalogue: (n, date) => `Catálogo de ${n} principios activos, actualizado el ${date}. Fuentes: RxNorm (Biblioteca Nacional de Medicina de EE. UU.) y openFDA (Administración de Alimentos y Medicamentos de EE. UU.). No respaldan esta app.`,
+    photos: (n, date) => `Fotos de ${n} pastillas, del ${date}. Fuente: C3PI, Biblioteca Nacional de Medicina de EE. UU. (dominio público).`,
+    privacy: "Política de privacidad",
     intro: "Ver la introducción",
   },
   report: {
@@ -264,5 +272,7 @@ export const es: Texts = {
     renew: "Abre MediFácil para mantener tus avisos",
     renewBody: "El teléfono guarda un número limitado de avisos. Al abrir la app se programan los siguientes.",
     channel: "Recordatorios de medicinas",
+    visit: (today) => (today ? "Hoy tienes una cita médica" : "Mañana tienes una cita médica"),
+    note: "Recordatorio de MediFácil",
   },
 };

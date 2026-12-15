@@ -6,6 +6,7 @@ import type { StyleProp, TextInputProps, ViewStyle } from "react-native";
 import type { ViewStatus } from "../domain/tracking.ts";
 import type { IconName } from "./icons.tsx";
 import { Icon } from "./icons.tsx";
+import { neat } from "./neat.ts";
 import type { Scale } from "./settings.tsx";
 import { useStyles, useUi } from "./settings.tsx";
 import type { Palette } from "./theme.ts";
@@ -45,12 +46,12 @@ export function IconButton({ title, icon, label, onPress, testID }: { title: str
 /** Title of a screen (level 1), of a card (level 2) or inside a card (level 3). */
 export function Heading({ children, level = 2, display = false, onHero = false, testID }: { children: React.ReactNode; level?: 1 | 2 | 3; display?: boolean; onHero?: boolean; testID?: string }) {
   const s = useStyles(makeStyles);
-  return <Text role="heading" aria-level={level} testID={testID} style={[s.h2, level === 1 && s.h1, level === 3 && s.h3, display && s.display, onHero && s.onHero]}>{children}</Text>;
+  return <Text role="heading" aria-level={level} testID={testID} style={[s.h2, level === 1 && s.h1, level === 3 && s.h3, display && s.display, onHero && s.onHero]}>{typeof children === "string" ? neat(children) : children}</Text>;
 }
 
 export function Body({ children, muted = false, small = false, onHero = false, testID }: { children: React.ReactNode; muted?: boolean; small?: boolean; onHero?: boolean; testID?: string }) {
   const s = useStyles(makeStyles);
-  return <Text testID={testID} style={[s.body, small && s.small, muted && s.muted, onHero && s.onHeroMuted]}>{children}</Text>;
+  return <Text testID={testID} style={[s.body, small && s.small, muted && s.muted, onHero && s.onHeroMuted]}>{typeof children === "string" ? neat(children) : children}</Text>;
 }
 
 /** Teal header of a screen. Full width on a phone, rounded panel on a wide screen. */

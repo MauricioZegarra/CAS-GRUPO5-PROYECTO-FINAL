@@ -1,53 +1,41 @@
-// Adherence, the curve and the calendar, what the model learned and the report for the doctor (RF-05, RF-08, RF-13, RF-15, RF-19)
+// Adherence, the curve and the calendar, and what the model learned (RF-05, RF-13)
 import React, { useMemo, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { MIN_HISTORY } from "../ai/risk.ts";
-import { buildDoctorReport, REPORT_DAYS } from "../domain/report.ts";
 import type { DayAdherence } from "../domain/tracking.ts";
 import { adherenceAt, adherenceByMedication, dailyAdherence, dosesForDay, summarize, viewStatus } from "../domain/tracking.ts";
-import { buildFhirBundle } from "../interop/fhir.ts";
-import type { ShareResult } from "../platform/device.ts";
-import { saveFile, shareText } from "../platform/device";
-import { Doctor, Leaves, MedicineTile } from "./Art.tsx";
+import { MedicineTile } from "./Art.tsx";
 import { Calendar, Curve, DAY_ICON, dayColors, Ring } from "./charts.tsx";
-import { Body, Button, Card, Heading, Notice, StatusTag, TitleHero, useWide } from "./components.tsx";
+import { Body, Button, Card, Heading, StatusTag } from "./components.tsx";
 import { Icon } from "./icons.tsx";
+import { useNav } from "./nav.tsx";
+import { neat } from "./neat.ts";
+import { MenuGroup, MenuRow, Page } from "./parts.tsx";
 import type { Scale } from "./settings.tsx";
 import { useStyles, useUi } from "./settings.tsx";
 import type { Palette } from "./theme.ts";
 import { FONT, tintOf } from "./theme.ts";
-import { DoseRow, PlantCard } from "./TodayScreen.tsx";
+import { DoseRow } from "./TodayScreen.tsx";
 
 const SHEET_DAYS = 28;
 const PAGE = 10;
+/** Mean squared error of always answering 50 %. */
+const GUESSING = 0.25;
 
-export function ProgressScreen({ banners }: { banners: React.ReactNode }) {
-  const { state, t } = useUi();
-  const s = useStyles(makeStyles);
-  const wide = useWide();
-  const { data: { doses }, now } = state;
+export function ProgressPage() {
+  const { state: { data: { doses }, now }, t } = useUi();
+  const { open } = useNav();
   const days = useMemo(() => dailyAdherence(doses, now, SHEET_DAYS), [doses, now]);
   return (
-    <View>
-      <TitleHero title={t.progress.title} text={t.progress.formula} art={<Leaves width={72} tone="coral" style={s.leaf} />} />
-      <View style={s.page}>
-        {banners}
-        <View style={wide ? s.columns : s.stack}>
-          <View style={[s.stack, wide && s.column]}>
-            <Summary />
-            <CurveCard days={days} />
-            <CalendarCard days={days} />
-          </View>
-          <View style={[s.stack, wide && s.column]}>
-            <PlantCard />
-            <ByMedicine />
-            <DoctorCard />
-            <ModelCard />
-          </View>
-        </View>
-        <HistoryCard />
-      </View>
-    </View>
+    <Page title={t.health.progress} text={t.progress.formula} testID="progress">
+      <Summary />
+      <MenuGroup><MenuRow icon="share" title={t.share.title} text={t.menu.reportText} onPress={() => open({ name: "report" })} testID="open-report" /></MenuGroup>
+      <CalendarCard days={days} />
+      <CurveCard days={days} />
+      <ByMedicine />
+      <ModelCard />
+      <HistoryCard />
+    </Page>
   );
 }
 
@@ -126,7 +114,7 @@ function ByMedicine() {
           <View key={m.medicationId} style={s.med} testID={`adherence-${m.name}`}>
             <MedicineTile med={med} size={50} />
             <View style={s.flex}>
-              <View style={s.medTop}><Text style={s.medName}>{m.name}</Text>{m.rate !== null && <Text style={s.medRate}>{m.rate} %</Text>}</View>
+              <View style={s.medTop}><Text style={s.medName}>{neat(m.name)}</Text>{m.rate !== null && <Text style={s.medRate}>{m.rate} %</Text>}</View>
               {m.rate === null ? <Body muted small>{t.progress.noDue}</Body> : (
                 <>
                   <View style={s.track} role="img" aria-label={t.progress.barLabel(m.name, m.rate)}><View style={[s.fill, { width: `${m.rate}%`, backgroundColor: tintOf(med.color, theme).main }]} /></View>
@@ -149,38 +137,9 @@ function ModelCard() {
       {!risk.ready ? <Body testID="model-waiting">{m.waiting(risk.learnedFrom, MIN_HISTORY)}</Body> : (
         <>
           <Body testID="model-ready">{`${m.ready(risk.learnedFrom)} ${m.risky([...risk.doses.values()].filter((d) => d.high).length)}`}</Body>
-          <Body muted small>{`${m.error(risk.brier!.toFixed(2))} ${m.limit}`}</Body>
+          <Body muted small>{`${m.check(risk.brier! < GUESSING)} ${m.limit}`}</Body>
         </>
       )}
-    </Card>
-  );
-}
-
-function DoctorCard() {
-  const { state, medications, t } = useUi();
-  const s = useStyles(makeStyles);
-  const [open, setOpen] = useState(false);
-  const [result, setResult] = useState<ShareResult | null>(null);
-  const { data: { doses }, now, sample, preferences: { lang } } = state;
-  const report = buildDoctorReport(medications, doses, now, REPORT_DAYS, lang, sample);
-  const send = async () => {
-    const r = await shareText(report);
-    setResult(r);
-    if (r === "manual") setOpen(true);
-  };
-  return (
-    <Card style={s.doctor}>
-      <View style={s.doctorTop}>
-        <View style={s.doctorText}><Heading>{t.share.title}</Heading><Body>{t.share.text(REPORT_DAYS)}</Body></View>
-        <View style={s.doctorArt}><Doctor width={132} /></View>
-      </View>
-      <Button title={t.share.send} kind="primary" icon="share" onPress={() => void send()} testID="share-report" />
-      <Button title={open ? t.share.hide : t.share.view} onPress={() => setOpen(!open)} testID="toggle-report" />
-      {result && <Notice tone={result === "manual" ? "info" : "success"} testID="share-result">{t.share[result]}</Notice>}
-      {open && <Text selectable style={s.report} testID="report-text">{report}</Text>}
-      <Button title={t.share.fhir} kind="quiet" testID="save-fhir"
-        onPress={() => void saveFile("medifacil-fhir.json", "application/fhir+json", JSON.stringify(buildFhirBundle(medications, doses, now), null, 1))} />
-      <Body muted small>{t.share.fhirText}</Body>
     </Card>
   );
 }
@@ -203,11 +162,6 @@ function HistoryCard() {
 
 const makeStyles = (c: Palette, f: Scale) => StyleSheet.create({
   flex: { flex: 1 },
-  page: { padding: 16, gap: 16, width: "100%", maxWidth: 1120, alignSelf: "center" },
-  leaf: { marginBottom: -34 },
-  stack: { gap: 16 },
-  columns: { flexDirection: "row", gap: 20, alignItems: "flex-start" },
-  column: { flex: 1 },
   summary: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 24 },
   summaryText: { flexGrow: 1, gap: 8, minWidth: 170 },
   count: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 14 },
@@ -222,9 +176,4 @@ const makeStyles = (c: Palette, f: Scale) => StyleSheet.create({
   medRate: { fontFamily: FONT.heavy, fontSize: f(18), color: c.ink },
   track: { height: 12, borderRadius: 6, backgroundColor: c.sunken, overflow: "hidden" },
   fill: { height: 12, borderRadius: 6 },
-  doctor: { overflow: "hidden" },
-  doctorTop: { flexDirection: "row", gap: 10, alignItems: "flex-end" },
-  doctorText: { flex: 1, gap: 6, paddingBottom: 16 },
-  doctorArt: { marginBottom: -14, backgroundColor: c.primarySoft, borderTopLeftRadius: 66, borderTopRightRadius: 66, overflow: "hidden", paddingTop: 10 },
-  report: { fontFamily: FONT.regular, fontSize: f(16), lineHeight: f(24), color: c.ink, backgroundColor: c.sunken, borderRadius: 16, padding: 16 },
 });

@@ -1,6 +1,9 @@
 // English texts. Their type is the contract that every other language must meet.
 
+import { moreEn } from "./more.en.ts";
+
 export const en = {
+  ...moreEn,
   locale: "en-US",
   disclaimer: "MediFácil organizes the data you enter. It does not diagnose or prescribe.",
   cancel: "Cancel",
@@ -18,7 +21,7 @@ export const en = {
     facts: ["No account", "Works offline", "Your data stays here"],
     art: "Rosa smiles and shows her phone with a dose already logged, next to her doctor.",
   },
-  tabs: { today: "Today", medicines: "Medicines", progress: "Progress", settings: "More" },
+  tabs: { today: "Today", medicines: "Medicines", health: "Health", more: "More" },
   navigation: "Main sections",
   status: { pending: "Pending", taken: "Taken", skipped: "Skipped", missed: "Missed" },
   sample: {
@@ -154,6 +157,10 @@ export const en = {
   },
   errors: {
     color: "Choose one of the colours of the list",
+    times: "Choose from 1 to 8 times of the day",
+    weekdays: "Choose at least one day of the week",
+    asNeeded: "Write every how many hours (1 to 24) and how many a day (1 to 12)",
+    photo: "That photo cannot be used",
     nameShort: "Name must have at least 2 characters",
     nameLong: "Name must have at most 60 characters",
     doseZero: "Dose amount must be greater than 0",
@@ -187,7 +194,7 @@ export const en = {
       waiting: (n: number, min: number) => `With ${min} due doses the app starts to estimate which ones you may forget. There are ${n} so far.`,
       ready: (n: number) => `Learned from ${n} doses, only on this device.`,
       risky: (n: number) => (n === 0 ? "No dose of the next 7 days stands out." : `${n} doses of the next 7 days stand out as easy to forget.`),
-      error: (value: string) => `Checked against what really happened: mean squared error ${value} (0 is perfect; always answering 50 % gives 0.25).`,
+      check: (better: boolean): string => (better ? "On what already happened, it is right more often than guessing." : "It is not yet right more often than guessing."),
       limit: "It is an estimate from your own history, not medical advice.",
     },
     history: "Dose history",
@@ -221,7 +228,7 @@ export const en = {
     day: "Day",
     night: "Night",
     largeText: "Large text",
-    reminders: "Reminders",
+    reminders: "Dose reminders",
     smart: "Second reminder for the doses I tend to forget",
     calendar: "Add my doses to my calendar",
     calendarText: "Creates a file with an alarm for each dose. It works with the calendar of any phone.",
@@ -239,6 +246,8 @@ export const en = {
     saved: (file: string) => `File created: ${file}`,
     about: "About",
     catalogue: (n: number, date: string) => `Catalogue of ${n} ingredients, updated on ${date}. Sources: RxNorm (U.S. National Library of Medicine) and openFDA (U.S. Food and Drug Administration). They do not endorse this app.`,
+    photos: (n: number, date: string) => `Photos of ${n} pills, from ${date}. Source: C3PI, U.S. National Library of Medicine (public domain).`,
+    privacy: "Privacy policy",
     intro: "View the introduction",
   },
   report: {
@@ -264,6 +273,8 @@ export const en = {
     renew: "Open MediFácil to keep your reminders",
     renewBody: "The phone keeps a limited number of reminders. Opening the app schedules the next ones.",
     channel: "Medication reminders",
+    visit: (today: boolean): string => (today ? "You have a medical appointment today" : "You have a medical appointment tomorrow"),
+    note: "Reminder from MediFácil",
   },
 };
 

@@ -9,16 +9,21 @@ import { planReminders } from "../src/domain/reminders.ts";
 import { buildSchedule, logDose } from "../src/domain/scheduler.ts";
 import { buildSampleData, localizeMedications } from "../src/data/sampleData.ts";
 
+const start = new Date(2026, 10, 16);
+
 /** Flat list "path -> text". Texts with parameters are called with sample values. */
 function flatten(node: unknown, path = ""): [string, string][] {
   if (typeof node === "string") return [[path, node]];
-  if (typeof node === "function") return [[path, (node as (...a: unknown[]) => string)(7, 5, "08:00", 3)]];
+  if (typeof node === "function") {
+    const call = node as (...a: unknown[]) => string;
+    // Most texts take numbers; the ones about names and dates take a text or a date.
+    for (const values of [[7, 5, "08:00", 3], ["Zinc", "x", "08:00"], [start]]) { try { return [[path, call(...values)]]; } catch { /* the next kind of value */ } }
+    throw new Error(`no value fits ${path}`);
+  }
   return Object.entries(node as object).flatMap(([k, v]) => flatten(v, `${path}.${k}`));
 }
 
 const med = { id: "a", name: "Amoxicilina", doseAmount: 1, doseUnit: "cápsula", firstDoseTime: "08:00", everyHours: 8, durationDays: 7 };
-const start = new Date(2026, 10, 16);
-
 test("TC-88 both languages have the same texts and none is empty", () => {
   const [en, es] = LANGS.map((l) => flatten(texts(l)));
   assert.deepEqual(es.map(([k]) => k), en.map(([k]) => k));
@@ -27,9 +32,10 @@ test("TC-88 both languages have the same texts and none is empty", () => {
 
 test("TC-89 no text is left untranslated, except values that are equal in both languages", () => {
   const en = new Map(flatten(texts("en")));
-  const same = flatten(texts("es")).filter(([k, v]) => en.get(k) === v).map(([k]) => k);
-  // Numbers, symbols and the colour "Coral" are the same in both languages
+  const all = flatten(texts("es")).filter(([k, v]) => en.get(k) === v).map(([k]) => k), shared = all.filter((k) => /^\.(health|medi)\./.test(k)), same = all.filter((k) => !shared.includes(k));
+  // Numbers, units, "No" and the colour "Coral" are the same in both languages
   assert.deepEqual(same, [".form.colors.1", ".form.fields.doseAmount.hint", ".form.fields.firstDoseTime.hint", ".form.fields.stock.hint"]);
+  assert.deepEqual(shared, [".health.units.pressure", ".health.units.glucose", ".health.units.weight", ".medi.no"]);
 });
 
 test("TC-90 validation messages come in the chosen language", () => {

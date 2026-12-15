@@ -7,6 +7,7 @@ import { partOfDay, viewStatus } from "../domain/tracking.ts";
 import type { ViewStatus } from "../domain/tracking.ts";
 import { Icon } from "./icons.tsx";
 import { useEntrance } from "./motion.tsx";
+import { neat } from "./neat.ts";
 import type { Scale } from "./settings.tsx";
 import { useStyles, useUi } from "./settings.tsx";
 import type { Palette } from "./theme.ts";
@@ -28,7 +29,7 @@ function marks(doses: Dose[], now: Date) {
 }
 
 export function DayArc({ doses, label }: { doses: Dose[]; label: string }) {
-  const { state: { now }, colors: c } = useUi();
+  const { state: { now }, colors: c, t } = useUi();
   const s = useStyles(makeStyles);
   const [width, setWidth] = useState(0);
   const entrance = useEntrance(width > 0, 1500, 150);
@@ -47,7 +48,7 @@ export function DayArc({ doses, label }: { doses: Dose[]; label: string }) {
             <Path d={path(here)} stroke={c.sun} strokeWidth={5} strokeLinecap="round" fill="none" />
             {marks(doses, now).map((m) => <Mark key={m.at} status={m.status} count={m.count} x={x(m.at)} y={y(m.at)} c={c} />)}
           </Svg>
-          {[6, 12, 18].map((h) => <Text key={h} style={[s.tick, { left: x(h / 24) - 24 }]} aria-hidden>{`${String(h).padStart(2, "0")}:00`}</Text>)}
+          {[6, 12, 18].map((h) => <Text key={h} style={[s.tick, { left: x(h / 24) - 36 }]} aria-hidden>{neat(t.clock(new Date(2026, 0, 1, h)).replace(":00", ""))}</Text>)}
           <Animated.View style={[s.sun, night && s.moon, { transform: [
             { translateX: entrance.interpolate({ inputRange: steps, outputRange: steps.map((t) => x(t * here) - 19) }) },
             { translateY: entrance.interpolate({ inputRange: steps, outputRange: steps.map((t) => y(t * here) - 19) }) },
@@ -75,7 +76,7 @@ function Mark({ status, count, x, y, c }: { status: ViewStatus; count: number; x
 
 const makeStyles = (c: Palette, f: Scale) => StyleSheet.create({
   box: { height: HEIGHT, width: "100%" },
-  tick: { position: "absolute", top: BASE + 6, width: 48, textAlign: "center", fontFamily: FONT.semibold, fontSize: Math.min(16, f(14)), color: c.onHeroMuted },
+  tick: { position: "absolute", top: BASE + 6, width: 72, textAlign: "center", fontFamily: FONT.semibold, fontSize: Math.min(16, f(14)), color: c.onHeroMuted },
   sun: { position: "absolute", top: 0, left: 0, width: 38, height: 38, borderRadius: 19, backgroundColor: c.sun, alignItems: "center", justifyContent: "center", borderWidth: 3, borderColor: "#FFF3DC" },
   moon: { backgroundColor: "#E4E8FF", borderColor: "#FFFFFF" },
 });

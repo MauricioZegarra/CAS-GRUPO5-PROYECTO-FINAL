@@ -2,22 +2,26 @@
 import React, { useEffect, useState } from "react";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
-import { formatTime } from "../domain/form.ts";
+import { nextVisits, noteTime, openNotes } from "../domain/journal.ts";
 import type { Medication } from "../domain/medication.ts";
-import { FOLLOW_UP_MIN } from "../domain/reminders.ts";
 import type { Dose } from "../domain/scheduler.ts";
-import { canSnooze, logTiming, MAX_SNOOZES, MINUTE_MS, SNOOZE_MIN, snoozeCount } from "../domain/scheduler.ts";
+import { checkNeed, logTiming } from "../domain/scheduler.ts";
 import type { DayPart } from "../domain/tracking.ts";
 import { currentStreak, dosesForDay, nextDose, partOfDay, viewStatus } from "../domain/tracking.ts";
 import { formatAmount } from "../i18n/texts.ts";
-import { buzz, play, speak, watchVoice } from "../platform/feedback";
+import { buzz, play } from "../platform/feedback";
 import { PLANT_STEPS, plantStep } from "./art/things.ts";
 import { Leaves, MedicineTile, PillBox, Plant } from "./Art.tsx";
-import { Body, Button, Card, Confirm, Heading, Hero, IconButton, Notice, StatusTag, useWide } from "./components.tsx";
+import { Body, Button, Card, Heading, Hero, StatusTag, useWide } from "./components.tsx";
 import { DayArc } from "./DayArc.tsx";
+import { DoseCard } from "./DoseCard.tsx";
 import type { IconName } from "./icons.tsx";
 import { Icon } from "./icons.tsx";
 import { Confetti, Pop, useEntrance } from "./motion.tsx";
+import { useNav } from "./nav.tsx";
+import { neat } from "./neat.ts";
+import { NoteRow } from "./pages/DiaryPages.tsx";
+import { MenuRow } from "./parts.tsx";
 import type { Scale } from "./settings.tsx";
 import { useStyles, useUi } from "./settings.tsx";
 import type { Palette } from "./theme.ts";
@@ -26,7 +30,9 @@ import { FONT, TOUCH } from "./theme.ts";
 const UNDO_SECONDS = 12;
 const PART_ICON: Record<DayPart, IconName> = { morning: "sun", afternoon: "cloud", night: "moon" };
 
-export function TodayScreen({ onAdd, banners }: { onAdd: () => void; banners: React.ReactNode }) {
+export function TodayScreen({ banners }: { banners: React.ReactNode }) {
+  const { open } = useNav();
+  const onAdd = () => open({ name: "add" });
   const { session, state, medications, t } = useUi();
   const s = useStyles(makeStyles);
   const wide = useWide();
@@ -98,16 +104,56 @@ export function TodayScreen({ onAdd, banners }: { onAdd: () => void; banners: Re
                 <Body muted>{t.today.allDoneText}</Body>
               </Card>
             )}
-            <PlantCard />
+            <NeedCard meds={medications.filter((m) => m.asNeeded)} onTaken={celebrate} />
           </View>
-          <View style={wide ? s.sideColumn : undefined}>
+          <View style={[s.stack, wide && s.sideColumn]}>
             {today.length === 0 ? <Card><Body muted>{t.today.none}</Body></Card>
               : <Timeline doses={today} byId={byId} focus={focus?.id} onChoose={setChosen} onTaken={celebrate} />}
+            <AlsoToday />
           </View>
         </View>
         <Body muted small>{t.disclaimer}</Body>
       </View>
     </View>
+  );
+}
+
+/** Medicines without a schedule: whether one more is allowed now and, if not, since when (RF-27). */
+function NeedCard({ meds, onTaken }: { meds: Medication[]; onTaken: () => void }) {
+  const { session, state: { data: { doses }, now }, t } = useUi();
+  const s = useStyles(makeStyles);
+  if (meds.length === 0) return null;
+  return (
+    <Card title={t.need.title} testID="need">
+      {meds.map((med) => {
+        const check = checkNeed(med, doses, now);
+        return (
+          <View key={med.id} style={s.need}>
+            <View style={s.rowMain}>
+              <MedicineTile med={med} size={64} />
+              <View style={s.rowText}><Text style={s.rowName}>{neat(med.name)}</Text><Body muted small>{check.ok ? t.need.left(check.left) : t.need[check.reason](t.clock(check.next))}</Body></View>
+            </View>
+            {check.ok && <Button title={t.need.take} label={`${t.need.take}: ${med.name}`} icon="check" onPress={() => { if (session.takeNeeded(med.id)) onTaken(); }} testID={`need-${med.name}`} />}
+          </View>
+        );
+      })}
+    </Card>
+  );
+}
+
+/** Appointments and own reminders of today. */
+function AlsoToday() {
+  const { state: { journal, now }, t } = useUi();
+  const { open } = useNav();
+  const end = new Date(now).setHours(24, 0, 0, 0);
+  const visits = nextVisits(journal, now).filter((v) => v.at < end);
+  const notes = openNotes(journal, now).filter((n) => noteTime(n, now) < end);
+  if (visits.length + notes.length === 0) return null;
+  return (
+    <Card title={t.day.also} testID="also-today">
+      {visits.map((v) => <MenuRow key={v.id} icon="calendar" title={v.doctor || t.day.visit} text={[t.clock(new Date(v.at)), v.place].filter(Boolean).join(", ")} onPress={() => open({ name: "visits" })} />)}
+      {notes.map((n) => <NoteRow key={n.id} note={n} />)}
+    </Card>
   );
 }
 
@@ -127,99 +173,6 @@ function DayRing({ taken, total }: { taken: number; total: number }) {
       </Svg>
       <View role="img" aria-label={t.today.count(taken, total)}><Text style={s.ringText} testID="today-count">{`${taken}/${total}`}</Text></View>
     </View>
-  );
-}
-
-/** Hours and minutes to the dose, or minutes since it was due. */
-function relative(dose: Dose, now: Date, t: ReturnType<typeof useUi>["t"]): string {
-  const minutes = Math.round((dose.time.getTime() - now.getTime()) / MINUTE_MS);
-  if (minutes < 0) return t.today.lateBy(-minutes);
-  return t.today.inTime(Math.floor(minutes / 60), minutes % 60);
-}
-
-/** One dose with everything that can be done with it. */
-function DoseCard({ dose, med, onDone, onTaken }: { dose: Dose; med: Medication; onDone: () => void; onTaken: () => void }) {
-  const { session, state, t } = useUi();
-  const s = useStyles(makeStyles);
-  const [asking, setAsking] = useState<"taken" | "skipped" | null>(null);
-  const { now, preferences: { lang, largeText } } = state;
-  const status = viewStatus(dose, now);
-  const pending = status === "pending";
-  const due = pending && dose.time.getTime() <= now.getTime();
-  const wait = relative(dose, now, t);
-  const tomorrow = dose.time.toDateString() !== now.toDateString();
-  const amount = formatAmount(med.doseAmount, med.doseUnit, lang);
-  const label = pending ? t.today[due ? "due" : "next"] : t.status[status];
-
-  const log = (value: "taken" | "skipped", confirmed = false) => {
-    const result = session.log(dose.id, value, confirmed);
-    if (result === "confirm") { setAsking(value); return; }
-    if (result === "done" && value === "taken") onTaken();
-    setAsking(null);
-    onDone();
-  };
-
-  return (
-    <Card testID="dose-panel" style={[s.dose, due && s.doseDue]}>
-      <View style={s.doseTop}>
-        <View style={s.when}>
-          <View style={[s.pill, due && s.pillDue]}><Text style={[s.pillText, due && s.pillTextDue]} testID="next-label">{label}</Text></View>
-          <Text style={s.time} testID="next-time">{formatTime(dose.time)}</Text>
-          {pending && <Body muted>{tomorrow ? `${t.today.tomorrow}, ${wait}` : wait}</Body>}
-        </View>
-        <Pop on={dose.id}><MedicineTile med={med} size={largeText ? 104 : 128} /></Pop>
-      </View>
-      <View>
-        <Text style={s.name} testID="next-name">{med.name}</Text>
-        <Text style={s.amount} testID="next-amount">{amount}</Text>
-      </View>
-
-      {asking && (
-        <Confirm question={t.today.earlyTitle(formatTime(dose.time))} text={t.today.earlyText} yes={asking === "taken" ? t.today.earlyYes : t.today.earlySkip} danger={false}
-          onYes={() => log(asking, true)} onNo={() => setAsking(null)} testID="confirm-early" />
-      )}
-      {pending && !asking && (
-        <PendingActions dose={dose} spoken={t.today.spoken(med.name, amount, formatTime(dose.time))} onLog={log} />
-      )}
-      {status === "missed" && logTiming(dose, now) === "late" && <Button title={t.today.tookLate} kind="primary" icon="check" big onPress={() => log("taken")} testID="take-late" />}
-      {dose.status !== "pending" && <Button title={t.today.undo} icon="undo" hint={t.today.undoHint} onPress={() => session.undo(dose.id)} testID="undo-chosen" />}
-
-      {pending && <RiskNotice doseId={dose.id} />}
-    </Card>
-  );
-}
-
-/** What can be done with a dose that is waiting. */
-function PendingActions({ dose, spoken, onLog }: { dose: Dose; spoken: string; onLog: (value: "taken" | "skipped") => void }) {
-  const { session, state: { preferences: { lang } }, t } = useUi();
-  const s = useStyles(makeStyles);
-  const [voice, setVoice] = useState(false);
-  useEffect(() => watchVoice(lang, setVoice), [lang]);
-  const snoozes = snoozeCount(dose);
-  return (
-    <>
-      <Button title={t.today.take} kind="primary" icon="check" big onPress={() => onLog("taken")} testID="take" />
-      <View style={s.actions}>
-        {canSnooze(dose) && <IconButton title={t.today.snoozeShort(SNOOZE_MIN)} label={t.today.snooze(SNOOZE_MIN)} icon="bell" onPress={() => session.snooze(dose.id)} testID="snooze" />}
-        {voice && <IconButton title={t.today.listen} icon="speaker" onPress={() => speak(spoken, lang)} testID="listen" />}
-        <IconButton title={t.today.skipShort} label={t.today.skip} icon="cross" onPress={() => onLog("skipped")} testID="skip" />
-      </View>
-      {snoozes > 0 && <Body muted small>{t.today.postponed(snoozes, MAX_SNOOZES)}</Body>}
-    </>
-  );
-}
-
-/** Shown when the dose is likely to be forgotten, with the reasons of the estimate. */
-function RiskNotice({ doseId }: { doseId: string }) {
-  const { state: { risk, preferences }, t: { today: { risk: t } } } = useUi();
-  const estimate = risk.doses.get(doseId);
-  if (!estimate?.high) return null;
-  return (
-    <Notice tone="warning" testID="risk-notice">
-      <Heading level={3}>{t.title}</Heading>
-      <Body small>{[t.percent(Math.round(estimate.risk * 100)), ...estimate.reasons.slice(0, 2).map((r) => t.reasons[r.feature])].join(" ")}</Body>
-      {preferences.smartReminders && <Body small>{t.again(FOLLOW_UP_MIN)}</Body>}
-    </Notice>
   );
 }
 
@@ -270,13 +223,13 @@ export function DoseRow({ dose, med, date, current = false, onPress, onTaken }: 
   const s = useStyles(makeStyles);
   const status = viewStatus(dose, state.now);
   const late = status === "missed" && logTiming(dose, state.now) === "late";
-  const time = formatTime(dose.time);
+  const time = t.clock(dose.time);
   const details = `${date === undefined ? "" : `${date}, `}${time}, ${formatAmount(med.doseAmount, med.doseUnit, state.preferences.lang)}${status === "taken" && dose.loggedAt && logTiming(dose, dose.loggedAt) === "late" ? `, ${t.progress.late}` : ""}`;
   const content = (
     <>
       <MedicineTile med={med} size={48} />
       <View style={s.rowText}>
-        <Text style={s.rowName}>{med.name}</Text>
+        <Text style={s.rowName}>{neat(med.name)}</Text>
         <Body muted small>{details}</Body>
       </View>
       <StatusTag status={status} />
@@ -330,18 +283,7 @@ const makeStyles = (c: Palette, f: Scale) => StyleSheet.create({
   ring: { width: 84, height: 84, alignItems: "center", justifyContent: "center" },
   ringArt: { position: "absolute", transform: [{ rotate: "-90deg" }] },
   ringText: { fontFamily: FONT.heavy, fontSize: Math.min(24, f(21)), color: c.onHero },
-  dose: { gap: 16, borderWidth: 2, borderColor: "transparent" },
-  doseDue: { borderColor: c.primary },
-  doseTop: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12 },
-  when: { flexGrow: 1, flexShrink: 1, flexBasis: 165 },
-  pill: { alignSelf: "flex-start", backgroundColor: c.sunken, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 5 },
-  pillDue: { backgroundColor: c.primary },
-  pillText: { fontFamily: FONT.semibold, fontSize: f(16), color: c.ink },
-  pillTextDue: { color: c.onPrimary },
-  time: { fontFamily: FONT.heavy, fontSize: Math.min(64, f(58)), lineHeight: 72, color: c.ink, fontVariant: ["tabular-nums"], letterSpacing: -1.5 },
-  name: { fontFamily: FONT.heavy, fontSize: f(26), lineHeight: f(32), color: c.ink },
-  amount: { fontFamily: FONT.semibold, fontSize: f(20), lineHeight: f(28), color: c.muted },
-  actions: { flexDirection: "row", gap: 6 },
+  need: { gap: 10 },
   plant: { flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 12 },
   plantText: { flex: 1, gap: 2 },
   streak: { fontFamily: FONT.heavy, fontSize: f(18), lineHeight: f(25), color: c.taken },

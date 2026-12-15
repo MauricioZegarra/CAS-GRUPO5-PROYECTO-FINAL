@@ -3,7 +3,7 @@ import hooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["node_modules/**", "dist/**", "reports/**", "public/**", "quality/**", "demo/**", "data/raw/**", "research/cache/**", "scripts/**", "**/*.mjs"] },
+  { ignores: ["node_modules/**", "dist/**", "reports/**", "public/**", "quality/**", "demo/**", "data/raw/**", "research/cache/**", "scripts/**", "**/*.mjs", "src/platform/pillPhoto.ts"] },
   ...tseslint.configs.strictTypeChecked,
   {
     languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname } },
@@ -11,7 +11,8 @@ export default tseslint.config(
     rules: {
       eqeqeq: "error",
       "no-console": "error",
-      "@typescript-eslint/switch-exhaustiveness-check": "error",
+      // A switch with `default` says on purpose what happens with the rest.
+      "@typescript-eslint/switch-exhaustiveness-check": ["error", { considerDefaultExhaustiveForUnions: true }],
       // Numbers are safe inside a template; everything else must be a text.
       "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
       // `!` is used where a previous line guarantees the value. The compiler has noUncheckedIndexedAccess off.

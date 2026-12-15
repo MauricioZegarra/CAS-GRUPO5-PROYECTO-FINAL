@@ -4,6 +4,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import zlib from "node:zlib";
+import { medicineHandler } from "../server/medicine.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "dist");
 const PORT = Number(process.env.PORT ?? 4173);
@@ -11,7 +12,7 @@ const HOST = process.env.HOST ?? "127.0.0.1";
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".webmanifest": "application/manifest+json", ".ico": "image/x-icon", ".png": "image/png", ".ttf": "font/ttf", ".gz": "application/gzip",
-  ".wav": "audio/wav", ".mp4": "video/mp4", ".jpg": "image/jpeg",
+  ".wav": "audio/wav", ".mp4": "video/mp4", ".jpg": "image/jpeg", ".webp": "image/webp",
 };
 const COMPRESSED = new Set([".html", ".js", ".css", ".json", ".webmanifest", ".ttf"]);
 const config = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "..", "vercel.json"), "utf8"));
@@ -26,6 +27,7 @@ function gzip(file) {
 http.createServer((req, res) => {
   let url;
   try { url = decodeURIComponent(new URL(req.url, "http://localhost").pathname); } catch { res.writeHead(400).end(); return; }
+  if (url === "/api/medicine") { void medicineHandler(req, res); return; }
   let file = path.join(ROOT, url);
   const inside = file === ROOT || file.startsWith(ROOT + path.sep);
   if (inside && fs.existsSync(path.join(file, "index.html"))) file = path.join(file, "index.html");
