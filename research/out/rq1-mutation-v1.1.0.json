@@ -1,0 +1,438 @@
+{
+  "total": 198,
+  "killed": 157,
+  "score": 79.3,
+  "byLayer": [
+    {
+      "name": "domain",
+      "total": 159,
+      "killed": 157,
+      "score": 98.7
+    },
+    {
+      "name": "notifications.ts",
+      "total": 11,
+      "killed": 0,
+      "score": 0
+    },
+    {
+      "name": "notifications.web.ts",
+      "total": 1,
+      "killed": 0,
+      "score": 0
+    },
+    {
+      "name": "storage",
+      "total": 27,
+      "killed": 0,
+      "score": 0
+    }
+  ],
+  "byFile": [
+    {
+      "name": "src/domain/form.ts",
+      "total": 12,
+      "killed": 12,
+      "score": 100
+    },
+    {
+      "name": "src/domain/medication.ts",
+      "total": 30,
+      "killed": 30,
+      "score": 100
+    },
+    {
+      "name": "src/domain/preferences.ts",
+      "total": 10,
+      "killed": 10,
+      "score": 100
+    },
+    {
+      "name": "src/domain/reminders.ts",
+      "total": 7,
+      "killed": 7,
+      "score": 100
+    },
+    {
+      "name": "src/domain/report.ts",
+      "total": 23,
+      "killed": 22,
+      "score": 95.7
+    },
+    {
+      "name": "src/domain/scheduler.ts",
+      "total": 41,
+      "killed": 41,
+      "score": 100
+    },
+    {
+      "name": "src/domain/tracking.ts",
+      "total": 36,
+      "killed": 35,
+      "score": 97.2
+    },
+    {
+      "name": "src/notifications.ts",
+      "total": 11,
+      "killed": 0,
+      "score": 0
+    },
+    {
+      "name": "src/notifications.web.ts",
+      "total": 1,
+      "killed": 0,
+      "score": 0
+    },
+    {
+      "name": "src/storage/repository.ts",
+      "total": 18,
+      "killed": 0,
+      "score": 0
+    },
+    {
+      "name": "src/storage/repository.web.ts",
+      "total": 9,
+      "killed": 0,
+      "score": 0
+    }
+  ],
+  "byOperator": [
+    {
+      "name": "equality",
+      "total": 29,
+      "killed": 25,
+      "score": 86.2
+    },
+    {
+      "name": "constant",
+      "total": 57,
+      "killed": 52,
+      "score": 91.2
+    },
+    {
+      "name": "logical",
+      "total": 10,
+      "killed": 10,
+      "score": 100
+    },
+    {
+      "name": "boolean",
+      "total": 11,
+      "killed": 4,
+      "score": 36.4
+    },
+    {
+      "name": "relational",
+      "total": 17,
+      "killed": 16,
+      "score": 94.1
+    },
+    {
+      "name": "call",
+      "total": 40,
+      "killed": 18,
+      "score": 45
+    },
+    {
+      "name": "negation",
+      "total": 6,
+      "killed": 5,
+      "score": 83.3
+    },
+    {
+      "name": "arithmetic",
+      "total": 28,
+      "killed": 27,
+      "score": 96.4
+    }
+  ],
+  "survivors": [
+    {
+      "file": "src/domain/report.ts",
+      "line": 42,
+      "kind": "call",
+      "from": "lines.push(\"\", t.notTaken);",
+      "to": ";"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 51,
+      "kind": "constant",
+      "from": "101",
+      "to": "102"
+    },
+    {
+      "file": "src/notifications.ts",
+      "line": 10,
+      "kind": "call",
+      "from": "Notifications.setNotificationHandler({\r\n  handleNotification: async () => ({\r\n    shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSet",
+      "to": ";"
+    },
+    {
+      "file": "src/notifications.ts",
+      "line": 12,
+      "kind": "boolean",
+      "from": "true",
+      "to": "false"
+    },
+    {
+      "file": "src/notifications.ts",
+      "line": 12,
+      "kind": "boolean",
+      "from": "true",
+      "to": "false"
+    },
+    {
+      "file": "src/notifications.ts",
+      "line": 12,
+      "kind": "boolean",
+      "from": "true",
+      "to": "false"
+    },
+    {
+      "file": "src/notifications.ts",
+      "line": 12,
+      "kind": "boolean",
+      "from": "false",
+      "to": "true"
+    },
+    {
+      "file": "src/notifications.ts",
+      "line": 18,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/notifications.ts",
+      "line": 19,
+      "kind": "call",
+      "from": "await Notifications.setNotificationChannelAsync(\"reminders\", {\r\n        name: texts(lang).reminder.channel,\r\n        importance: Notifications.AndroidImportance",
+      "to": ";"
+    },
+    {
+      "file": "src/notifications.ts",
+      "line": 25,
+      "kind": "boolean",
+      "from": "true",
+      "to": "false"
+    },
+    {
+      "file": "src/notifications.ts",
+      "line": 28,
+      "kind": "boolean",
+      "from": "false",
+      "to": "true"
+    },
+    {
+      "file": "src/notifications.ts",
+      "line": 35,
+      "kind": "call",
+      "from": "await Notifications.cancelAllScheduledNotificationsAsync();",
+      "to": ";"
+    },
+    {
+      "file": "src/notifications.ts",
+      "line": 37,
+      "kind": "call",
+      "from": "await Notifications.scheduleNotificationAsync({\r\n        content: { title: r.title, body: r.body },\r\n        trigger: { type: Notifications.SchedulableTriggerIn",
+      "to": ";"
+    },
+    {
+      "file": "src/notifications.web.ts",
+      "line": 7,
+      "kind": "boolean",
+      "from": "false",
+      "to": "true"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 14,
+      "kind": "call",
+      "from": "db.execSync(\"PRAGMA journal_mode = WAL;\");",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 15,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 16,
+      "kind": "arithmetic",
+      "from": "+",
+      "to": "-"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 16,
+      "kind": "constant",
+      "from": "1",
+      "to": "2"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 16,
+      "kind": "relational",
+      "from": "<=",
+      "to": "<"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 17,
+      "kind": "call",
+      "from": "db.withTransactionSync(() => {\r\n    db.execSync(MIGRATIONS[v]);\r\n    db.execSync(`PRAGMA user_version = ${v}`);\r\n  });",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 18,
+      "kind": "call",
+      "from": "db.execSync(MIGRATIONS[v]);",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 19,
+      "kind": "call",
+      "from": "db.execSync(`PRAGMA user_version = ${v}`);",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 38,
+      "kind": "call",
+      "from": "db.withTransactionSync(() => {\r\n      db.runSync(\r\n        \"INSERT INTO medications (id, name, dose_amount, dose_unit, first_dose_time, every_hours, duration_da",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 39,
+      "kind": "call",
+      "from": "db.runSync(\r\n        \"INSERT INTO medications (id, name, dose_amount, dose_unit, first_dose_time, every_hours, duration_days) VALUES (?, ?, ?, ?, ?, ?, ?)\",\r\n  ",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 43,
+      "kind": "call",
+      "from": "db.runSync(\"INSERT INTO doses (id, medication_id, time, status, snoozes) VALUES (?, ?, ?, ?, ?)\",\r\n          d.id, d.medicationId, d.time.getTime(), d.status, d",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 44,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 49,
+      "kind": "call",
+      "from": "db.runSync(\"UPDATE doses SET status = ?, time = ?, snoozes = ? WHERE id = ?\",\r\n      dose.status, dose.time.getTime(), dose.snoozes ?? 0, dose.id);",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 50,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 53,
+      "kind": "call",
+      "from": "db.withTransactionSync(() => {\r\n      db.runSync(\"DELETE FROM doses WHERE medication_id = ?\", medicationId);\r\n      db.runSync(\"DELETE FROM medications WHERE id",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 54,
+      "kind": "call",
+      "from": "db.runSync(\"DELETE FROM doses WHERE medication_id = ?\", medicationId);",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 55,
+      "kind": "call",
+      "from": "db.runSync(\"DELETE FROM medications WHERE id = ?\", medicationId);",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.ts",
+      "line": 62,
+      "kind": "call",
+      "from": "db.runSync(\"INSERT OR REPLACE INTO settings (key, value) VALUES ('preferences', ?)\", json);",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "line": 12,
+      "kind": "negation",
+      "from": "!raw",
+      "to": "raw"
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "line": 22,
+      "kind": "call",
+      "from": "globalThis.localStorage?.setItem(KEY, JSON.stringify(stored));",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "line": 29,
+      "kind": "call",
+      "from": "write({ medications: [...data.medications, med], doses: [...data.doses, ...doses] });",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "line": 33,
+      "kind": "call",
+      "from": "write({ ...data, doses: data.doses.map((d) => (d.id === dose.id ? dose : d)) });",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "line": 33,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "line": 37,
+      "kind": "call",
+      "from": "write({\r\n      medications: data.medications.filter((m) => m.id !== medicationId),\r\n      doses: data.doses.filter((d) => d.medicationId !== medicationId),\r\n   ",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "line": 38,
+      "kind": "equality",
+      "from": "!==",
+      "to": "==="
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "line": 39,
+      "kind": "equality",
+      "from": "!==",
+      "to": "==="
+    },
+    {
+      "file": "src/storage/repository.web.ts",
+      "line": 46,
+      "kind": "call",
+      "from": "globalThis.localStorage?.setItem(PREFERENCES_KEY, json);",
+      "to": ";"
+    }
+  ]
+}

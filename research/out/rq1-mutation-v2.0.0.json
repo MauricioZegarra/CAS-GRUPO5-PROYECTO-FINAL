@@ -1,0 +1,653 @@
+{
+  "total": 922,
+  "killed": 864,
+  "score": 93.7,
+  "byLayer": [
+    {
+      "name": "ai",
+      "total": 107,
+      "killed": 105,
+      "score": 98.1
+    },
+    {
+      "name": "application",
+      "total": 82,
+      "killed": 79,
+      "score": 96.3
+    },
+    {
+      "name": "domain",
+      "total": 321,
+      "killed": 319,
+      "score": 99.4
+    },
+    {
+      "name": "interop",
+      "total": 91,
+      "killed": 83,
+      "score": 91.2
+    },
+    {
+      "name": "knowledge",
+      "total": 73,
+      "killed": 64,
+      "score": 87.7
+    },
+    {
+      "name": "notifications",
+      "total": 64,
+      "killed": 56,
+      "score": 87.5
+    },
+    {
+      "name": "storage",
+      "total": 41,
+      "killed": 37,
+      "score": 90.2
+    },
+    {
+      "name": "vision",
+      "total": 143,
+      "killed": 121,
+      "score": 84.6
+    }
+  ],
+  "byFile": [
+    {
+      "name": "src/ai/bayes.ts",
+      "total": 28,
+      "killed": 28,
+      "score": 100
+    },
+    {
+      "name": "src/ai/risk.ts",
+      "total": 79,
+      "killed": 77,
+      "score": 97.5
+    },
+    {
+      "name": "src/application/session.ts",
+      "total": 82,
+      "killed": 79,
+      "score": 96.3
+    },
+    {
+      "name": "src/domain/form.ts",
+      "total": 16,
+      "killed": 16,
+      "score": 100
+    },
+    {
+      "name": "src/domain/medication.ts",
+      "total": 39,
+      "killed": 39,
+      "score": 100
+    },
+    {
+      "name": "src/domain/preferences.ts",
+      "total": 15,
+      "killed": 15,
+      "score": 100
+    },
+    {
+      "name": "src/domain/reminders.ts",
+      "total": 26,
+      "killed": 26,
+      "score": 100
+    },
+    {
+      "name": "src/domain/report.ts",
+      "total": 25,
+      "killed": 25,
+      "score": 100
+    },
+    {
+      "name": "src/domain/scheduler.ts",
+      "total": 58,
+      "killed": 57,
+      "score": 98.3
+    },
+    {
+      "name": "src/domain/sig.ts",
+      "total": 77,
+      "killed": 77,
+      "score": 100
+    },
+    {
+      "name": "src/domain/tracking.ts",
+      "total": 65,
+      "killed": 64,
+      "score": 98.5
+    },
+    {
+      "name": "src/interop/backup.ts",
+      "total": 48,
+      "killed": 40,
+      "score": 83.3
+    },
+    {
+      "name": "src/interop/calendar.ts",
+      "total": 32,
+      "killed": 32,
+      "score": 100
+    },
+    {
+      "name": "src/interop/fhir.ts",
+      "total": 11,
+      "killed": 11,
+      "score": 100
+    },
+    {
+      "name": "src/knowledge/interactions.ts",
+      "total": 73,
+      "killed": 64,
+      "score": 87.7
+    },
+    {
+      "name": "src/notifications/expoCenter.ts",
+      "total": 14,
+      "killed": 14,
+      "score": 100
+    },
+    {
+      "name": "src/notifications/index.ts",
+      "total": 6,
+      "killed": 0,
+      "score": 0
+    },
+    {
+      "name": "src/notifications/scheduler.ts",
+      "total": 16,
+      "killed": 15,
+      "score": 93.8
+    },
+    {
+      "name": "src/notifications/webCenter.ts",
+      "total": 28,
+      "killed": 27,
+      "score": 96.4
+    },
+    {
+      "name": "src/storage/localStore.ts",
+      "total": 13,
+      "killed": 13,
+      "score": 100
+    },
+    {
+      "name": "src/storage/sqlite.ts",
+      "total": 28,
+      "killed": 24,
+      "score": 85.7
+    },
+    {
+      "name": "src/vision/label.ts",
+      "total": 27,
+      "killed": 19,
+      "score": 70.4
+    },
+    {
+      "name": "src/vision/preprocess.ts",
+      "total": 116,
+      "killed": 102,
+      "score": 87.9
+    }
+  ],
+  "byOperator": [
+    {
+      "name": "arithmetic",
+      "total": 197,
+      "killed": 192,
+      "score": 97.5
+    },
+    {
+      "name": "constant",
+      "total": 310,
+      "killed": 281,
+      "score": 90.6
+    },
+    {
+      "name": "logical",
+      "total": 64,
+      "killed": 58,
+      "score": 90.6
+    },
+    {
+      "name": "relational",
+      "total": 72,
+      "killed": 64,
+      "score": 88.9
+    },
+    {
+      "name": "equality",
+      "total": 116,
+      "killed": 115,
+      "score": 99.1
+    },
+    {
+      "name": "call",
+      "total": 98,
+      "killed": 95,
+      "score": 96.9
+    },
+    {
+      "name": "negation",
+      "total": 37,
+      "killed": 37,
+      "score": 100
+    },
+    {
+      "name": "boolean",
+      "total": 28,
+      "killed": 22,
+      "score": 78.6
+    }
+  ],
+  "survivors": [
+    {
+      "file": "src/ai/risk.ts",
+      "line": 34,
+      "kind": "constant",
+      "from": "6",
+      "to": "7"
+    },
+    {
+      "file": "src/ai/risk.ts",
+      "line": 125,
+      "kind": "relational",
+      "from": ">=",
+      "to": ">"
+    },
+    {
+      "file": "src/application/session.ts",
+      "line": 53,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/application/session.ts",
+      "line": 61,
+      "kind": "boolean",
+      "from": "false",
+      "to": "true"
+    },
+    {
+      "file": "src/application/session.ts",
+      "line": 98,
+      "kind": "logical",
+      "from": "||",
+      "to": "&&"
+    },
+    {
+      "file": "src/domain/scheduler.ts",
+      "line": 69,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/domain/tracking.ts",
+      "line": 123,
+      "kind": "relational",
+      "from": ">",
+      "to": ">="
+    },
+    {
+      "file": "src/interop/backup.ts",
+      "line": 11,
+      "kind": "constant",
+      "from": "100_000",
+      "to": "100001"
+    },
+    {
+      "file": "src/interop/backup.ts",
+      "line": 16,
+      "kind": "logical",
+      "from": "&&",
+      "to": "||"
+    },
+    {
+      "file": "src/interop/backup.ts",
+      "line": 16,
+      "kind": "logical",
+      "from": "&&",
+      "to": "||"
+    },
+    {
+      "file": "src/interop/backup.ts",
+      "line": 18,
+      "kind": "logical",
+      "from": "||",
+      "to": "&&"
+    },
+    {
+      "file": "src/interop/backup.ts",
+      "line": 36,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/interop/backup.ts",
+      "line": 49,
+      "kind": "logical",
+      "from": "||",
+      "to": "&&"
+    },
+    {
+      "file": "src/interop/backup.ts",
+      "line": 49,
+      "kind": "logical",
+      "from": "||",
+      "to": "&&"
+    },
+    {
+      "file": "src/interop/backup.ts",
+      "line": 49,
+      "kind": "relational",
+      "from": ">",
+      "to": ">="
+    },
+    {
+      "file": "src/knowledge/interactions.ts",
+      "line": 21,
+      "kind": "constant",
+      "from": "1",
+      "to": "2"
+    },
+    {
+      "file": "src/knowledge/interactions.ts",
+      "line": 24,
+      "kind": "constant",
+      "from": "1",
+      "to": "2"
+    },
+    {
+      "file": "src/knowledge/interactions.ts",
+      "line": 40,
+      "kind": "constant",
+      "from": "2",
+      "to": "3"
+    },
+    {
+      "file": "src/knowledge/interactions.ts",
+      "line": 41,
+      "kind": "arithmetic",
+      "from": "+",
+      "to": "-"
+    },
+    {
+      "file": "src/knowledge/interactions.ts",
+      "line": 48,
+      "kind": "relational",
+      "from": "<",
+      "to": "<="
+    },
+    {
+      "file": "src/knowledge/interactions.ts",
+      "line": 54,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/knowledge/interactions.ts",
+      "line": 54,
+      "kind": "constant",
+      "from": "5",
+      "to": "6"
+    },
+    {
+      "file": "src/knowledge/interactions.ts",
+      "line": 79,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/knowledge/interactions.ts",
+      "line": 79,
+      "kind": "constant",
+      "from": "2",
+      "to": "3"
+    },
+    {
+      "file": "src/notifications/index.ts",
+      "line": 8,
+      "kind": "call",
+      "from": "Notifications.setNotificationHandler({\n  handleNotification: async () => ({\n    shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBa",
+      "to": ";"
+    },
+    {
+      "file": "src/notifications/index.ts",
+      "line": 10,
+      "kind": "boolean",
+      "from": "true",
+      "to": "false"
+    },
+    {
+      "file": "src/notifications/index.ts",
+      "line": 10,
+      "kind": "boolean",
+      "from": "true",
+      "to": "false"
+    },
+    {
+      "file": "src/notifications/index.ts",
+      "line": 10,
+      "kind": "boolean",
+      "from": "true",
+      "to": "false"
+    },
+    {
+      "file": "src/notifications/index.ts",
+      "line": 10,
+      "kind": "boolean",
+      "from": "false",
+      "to": "true"
+    },
+    {
+      "file": "src/notifications/index.ts",
+      "line": 14,
+      "kind": "equality",
+      "from": "===",
+      "to": "!=="
+    },
+    {
+      "file": "src/notifications/scheduler.ts",
+      "line": 34,
+      "kind": "boolean",
+      "from": "true",
+      "to": "false"
+    },
+    {
+      "file": "src/notifications/webCenter.ts",
+      "line": 33,
+      "kind": "call",
+      "from": "timers = [];",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/sqlite.ts",
+      "line": 37,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/storage/sqlite.ts",
+      "line": 47,
+      "kind": "call",
+      "from": "db.execSync(\"PRAGMA journal_mode = WAL;\");",
+      "to": ";"
+    },
+    {
+      "file": "src/storage/sqlite.ts",
+      "line": 55,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/storage/sqlite.ts",
+      "line": 78,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/vision/label.ts",
+      "line": 11,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/vision/label.ts",
+      "line": 12,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/vision/label.ts",
+      "line": 13,
+      "kind": "constant",
+      "from": "80",
+      "to": "81"
+    },
+    {
+      "file": "src/vision/label.ts",
+      "line": 29,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/vision/label.ts",
+      "line": 29,
+      "kind": "constant",
+      "from": "5",
+      "to": "6"
+    },
+    {
+      "file": "src/vision/label.ts",
+      "line": 30,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/vision/label.ts",
+      "line": 30,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/vision/label.ts",
+      "line": 30,
+      "kind": "constant",
+      "from": "5",
+      "to": "6"
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 7,
+      "kind": "arithmetic",
+      "from": "*",
+      "to": "/"
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 8,
+      "kind": "relational",
+      "from": "<",
+      "to": "<="
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 17,
+      "kind": "constant",
+      "from": "256",
+      "to": "257"
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 22,
+      "kind": "relational",
+      "from": ">",
+      "to": ">="
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 22,
+      "kind": "constant",
+      "from": "0",
+      "to": "1"
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 26,
+      "kind": "arithmetic",
+      "from": "/",
+      "to": "*"
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 26,
+      "kind": "constant",
+      "from": "255",
+      "to": "256"
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 37,
+      "kind": "relational",
+      "from": "<",
+      "to": "<="
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 38,
+      "kind": "constant",
+      "from": "1",
+      "to": "2"
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 38,
+      "kind": "arithmetic",
+      "from": "-",
+      "to": "+"
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 39,
+      "kind": "relational",
+      "from": "<",
+      "to": "<="
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 40,
+      "kind": "constant",
+      "from": "1",
+      "to": "2"
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 40,
+      "kind": "arithmetic",
+      "from": "-",
+      "to": "+"
+    },
+    {
+      "file": "src/vision/preprocess.ts",
+      "line": 54,
+      "kind": "constant",
+      "from": "255",
+      "to": "256"
+    }
+  ]
+}
