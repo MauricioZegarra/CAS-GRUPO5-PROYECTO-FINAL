@@ -1,0 +1,4203 @@
+{
+ "source": "DailyMed, U.S. National Library of Medicine",
+ "engine": "tesseract.js 7, spa+eng",
+ "pictures": 190,
+ "medicines": 100,
+ "summary": {
+  "original": {
+   "medicineRight": {
+    "k": 179,
+    "n": 190,
+    "value": 0.942,
+    "low": 0.899,
+    "high": 0.967
+   },
+   "medicineWrong": {
+    "k": 1,
+    "n": 190,
+    "value": 0.005,
+    "low": 0.001,
+    "high": 0.029
+   },
+   "nothingRead": {
+    "k": 10,
+    "n": 190,
+    "value": 0.053,
+    "low": 0.029,
+    "high": 0.094
+   },
+   "medicineAndStrength": {
+    "k": 137,
+    "n": 190,
+    "value": 0.721,
+    "low": 0.653,
+    "high": 0.78
+   }
+  },
+  "prepared": {
+   "medicineRight": {
+    "k": 176,
+    "n": 190,
+    "value": 0.926,
+    "low": 0.88,
+    "high": 0.956
+   },
+   "medicineWrong": {
+    "k": 0,
+    "n": 190,
+    "value": 0,
+    "low": 0,
+    "high": 0.02
+   },
+   "nothingRead": {
+    "k": 14,
+    "n": 190,
+    "value": 0.074,
+    "low": 0.044,
+    "high": 0.12
+   },
+   "medicineAndStrength": {
+    "k": 135,
+    "n": 190,
+    "value": 0.711,
+    "low": 0.642,
+    "high": 0.77
+   }
+  }
+ },
+ "rows": [
+  {
+   "drug": "ibuprofen",
+   "setid": "0a98cce4-f5c0-12a8-e063-6294a90a4e7e",
+   "width": 850,
+   "height": 364,
+   "original": {
+    "found": [
+     "ibuprofen"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "ibuprofen",
+   "setid": "19b06eaf-0d4c-2b4d-e063-6294a90a2eb9",
+   "width": 312,
+   "height": 236,
+   "original": {
+    "found": [
+     "ibuprofen"
+    ],
+    "right": true,
+    "strength": "600 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "ibuprofen"
+    ],
+    "right": true,
+    "strength": "600 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "naproxen",
+   "setid": "004bb832-29d5-add0-e063-6394a90a90f4",
+   "width": 2189,
+   "height": 974,
+   "original": {
+    "found": [
+     "naproxen"
+    ],
+    "right": true,
+    "strength": "375 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "naproxen"
+    ],
+    "right": true,
+    "strength": "375 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "naproxen",
+   "setid": "052e6fe3-d619-42c3-b64e-67c7aaf7271c",
+   "width": 1600,
+   "height": 591,
+   "original": {
+    "found": [
+     "naproxen"
+    ],
+    "right": true,
+    "strength": "375 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "naproxen"
+    ],
+    "right": true,
+    "strength": "375 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "diclofenac",
+   "setid": "10991fe6-fafd-49af-9684-83b447c19c67",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "diclofenac"
+    ],
+    "right": true,
+    "strength": "75 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "diclofenac"
+    ],
+    "right": true,
+    "strength": "75 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "diclofenac",
+   "setid": "11e88ced-cdcf-4101-9297-c4c3dde9d089",
+   "width": 857,
+   "height": 934,
+   "original": {
+    "found": [
+     "diclofenac"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "diclofenac"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "ketorolac",
+   "setid": "014ba8d7-7ed3-4d4a-847a-22b65161117e",
+   "width": 840,
+   "height": 395,
+   "original": {
+    "found": [
+     "ketorolac"
+    ],
+    "right": true,
+    "strength": "30 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "ketorolac"
+    ],
+    "right": true,
+    "strength": "30 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "ketorolac",
+   "setid": "04d5114e-332b-4ed0-85df-b276c1dc296c",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "ketorolac"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "ketorolac"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "meloxicam",
+   "setid": "385b7cf4-976a-4a58-9ebc-def8b6e78b75",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "meloxicam"
+    ],
+    "right": true,
+    "strength": "15 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "meloxicam"
+    ],
+    "right": true,
+    "strength": "5 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "celecoxib",
+   "setid": "0ad14a4e-2f05-4ce7-93d1-1cb7e4d8f7d0",
+   "width": 840,
+   "height": 398,
+   "original": {
+    "found": [
+     "celecoxib"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "celecoxib"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "celecoxib",
+   "setid": "1071fcb5-0e9f-4e30-8fb4-df76fd876fe8",
+   "width": 1223,
+   "height": 584,
+   "original": {
+    "found": [
+     "celecoxib"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "celecoxib"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "tramadol",
+   "setid": "004de5a4-80f8-4040-a6ea-be5e99352a36",
+   "width": 919,
+   "height": 269,
+   "original": {
+    "found": [
+     "tramadol"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "tramadol"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "tramadol",
+   "setid": "00b7f61b-5173-43e6-a3f9-d2efbda40c19",
+   "width": 834,
+   "height": 399,
+   "original": {
+    "found": [
+     "tramadol"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "tramadol"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "codeine",
+   "setid": "010905f9-3bcb-4b50-9fe8-a3ad0010f14c",
+   "width": 950,
+   "height": 857,
+   "original": {
+    "found": [
+     "codeine"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "codeine"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "morphine",
+   "setid": "07593aa4-f2c4-4d6e-b186-ab2a4ecaa38a",
+   "width": 1089,
+   "height": 427,
+   "original": {
+    "found": [
+     "morphine"
+    ],
+    "right": true,
+    "strength": "45 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "morphine"
+    ],
+    "right": true,
+    "strength": "15 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "morphine",
+   "setid": "1034467f-d436-4b87-a902-c7e8885daa8a",
+   "width": 575,
+   "height": 517,
+   "original": {
+    "found": [
+     "morphine"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "morphine"
+    ],
+    "right": true,
+    "strength": "30 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "amoxicillin",
+   "setid": "06e5c07d-d95c-4955-8d35-a4703ca2359e",
+   "width": 837,
+   "height": 368,
+   "original": {
+    "found": [
+     "amoxicillin"
+    ],
+    "right": true,
+    "strength": "400 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "amoxicillin"
+    ],
+    "right": true,
+    "strength": "400 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "amoxicillin",
+   "setid": "0a100e76-513c-98d3-e063-6294a90adf47",
+   "width": 579,
+   "height": 349,
+   "original": {
+    "found": [
+     "amoxicillin"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "amoxicillin"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "azithromycin",
+   "setid": "0d5129e4-8b94-4a4d-baa9-be0d6b32d714",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "azithromycin"
+    ],
+    "right": true,
+    "strength": "600 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "azithromycin"
+    ],
+    "right": true,
+    "strength": "600 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "azithromycin",
+   "setid": "12e39d3d-de16-4735-8897-cbf82148a3f5",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "azithromycin"
+    ],
+    "right": true,
+    "strength": "500 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "azithromycin"
+    ],
+    "right": true,
+    "strength": "500 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "clarithromycin",
+   "setid": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+   "width": 1231,
+   "height": 587,
+   "original": {
+    "found": [
+     "clarithromycin"
+    ],
+    "right": true,
+    "strength": "500 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "clarithromycin"
+    ],
+    "right": true,
+    "strength": "500 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "clarithromycin",
+   "setid": "4d42821d-ce7a-7d64-e063-6294a90a0875",
+   "width": 664,
+   "height": 348,
+   "original": {
+    "found": [
+     "azithromycin"
+    ],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "clarithromycin",
+     "azithromycin"
+    ],
+    "right": true,
+    "strength": "250 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "erythromycin",
+   "setid": "379ed8f7-b54f-495f-932e-cd0e4c691134",
+   "width": 634,
+   "height": 264,
+   "original": {
+    "found": [
+     "erythromycin"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "erythromycin"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "erythromycin",
+   "setid": "3b415e31-e5d4-4990-8021-78459af73372",
+   "width": 1254,
+   "height": 449,
+   "original": {
+    "found": [
+     "erythromycin"
+    ],
+    "right": true,
+    "strength": "250 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "erythromycin"
+    ],
+    "right": true,
+    "strength": "250 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "ciprofloxacin",
+   "setid": "09ca5374-2a16-4a95-91b3-70591d78254e",
+   "width": 955,
+   "height": 763,
+   "original": {
+    "found": [
+     "ciprofloxacin"
+    ],
+    "right": true,
+    "strength": "35 g",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "ciprofloxacin"
+    ],
+    "right": true,
+    "strength": "35 g",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "ciprofloxacin",
+   "setid": "0fe3becb-f90e-4187-a8e8-bd0de5a79ad2",
+   "width": 1219,
+   "height": 865,
+   "original": {
+    "found": [
+     "ciprofloxacin"
+    ],
+    "right": true,
+    "strength": "250 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "ciprofloxacin"
+    ],
+    "right": true,
+    "strength": "250 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "levofloxacin",
+   "setid": "0a0fd993-7bea-42d8-e063-6394a90a4e0e",
+   "width": 1157,
+   "height": 437,
+   "original": {
+    "found": [
+     "levofloxacin"
+    ],
+    "right": true,
+    "strength": "500 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "levofloxacin"
+    ],
+    "right": true,
+    "strength": "500 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "levofloxacin",
+   "setid": "16d51c1c-4144-4be7-9356-98fcee621ecd",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "levofloxacin"
+    ],
+    "right": true,
+    "strength": "500 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "levofloxacin"
+    ],
+    "right": true,
+    "strength": "500 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "doxycycline",
+   "setid": "051654c7-8ba6-44f2-842c-72f515e9b32d",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "doxycycline"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "doxycycline"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "doxycycline",
+   "setid": "0a18d4c7-9484-4d3e-b61b-e81fe63fefec",
+   "width": 970,
+   "height": 340,
+   "original": {
+    "found": [
+     "doxycycline"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "doxycycline"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "metronidazole",
+   "setid": "08abacec-3b6a-43e7-bfaa-2041d87a26c7",
+   "width": 953,
+   "height": 953,
+   "original": {
+    "found": [
+     "metronidazole"
+    ],
+    "right": true,
+    "strength": "7.5 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "metronidazole"
+    ],
+    "right": true,
+    "strength": "7.5 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "metronidazole",
+   "setid": "0c55bfc1-770a-4cce-a5dd-446000b24f16",
+   "width": 981,
+   "height": 329,
+   "original": {
+    "found": [
+     "metronidazole"
+    ],
+    "right": true,
+    "strength": "250 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "metronidazole"
+    ],
+    "right": true,
+    "strength": "250 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "cephalexin",
+   "setid": "03f6f6ae-66bc-6819-8ba9-7c9c3fbef90d",
+   "width": 500,
+   "height": 214,
+   "original": {
+    "found": [
+     "cephalexin"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "cephalexin"
+    ],
+    "right": true,
+    "strength": "1 g",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "cephalexin",
+   "setid": "06c2fb2e-0539-4f16-bac4-e15a575ca802",
+   "width": 696,
+   "height": 405,
+   "original": {
+    "found": [
+     "cephalexin"
+    ],
+    "right": true,
+    "strength": "250 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "cephalexin"
+    ],
+    "right": true,
+    "strength": "250 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "clindamycin",
+   "setid": "0423007f-28fa-4159-bf58-9174626d2347",
+   "width": 1204,
+   "height": 873,
+   "original": {
+    "found": [
+     "clindamycin"
+    ],
+    "right": true,
+    "strength": "5 g",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "clindamycin"
+    ],
+    "right": true,
+    "strength": "5 g",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "clindamycin",
+   "setid": "0800afad-e4cd-4f70-aaa1-a14547be4729",
+   "width": 814,
+   "height": 294,
+   "original": {
+    "found": [
+     "clindamycin"
+    ],
+    "right": true,
+    "strength": "75 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "clindamycin"
+    ],
+    "right": true,
+    "strength": "75 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "nitrofurantoin",
+   "setid": "04af8b73-7e15-7da8-e063-6294a90af284",
+   "width": 602,
+   "height": 406,
+   "original": {
+    "found": [
+     "nitrofurantoin"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "nitrofurantoin"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "nitrofurantoin",
+   "setid": "11e700aa-66f9-4939-8a6b-a23240ae1a0b",
+   "width": 852,
+   "height": 765,
+   "original": {
+    "found": [
+     "nitrofurantoin"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "nitrofurantoin"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "fluconazole",
+   "setid": "1c82929f-934b-4df4-b24f-1e5da090fd8a",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "fluconazole"
+    ],
+    "right": true,
+    "strength": "150 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "fluconazole",
+   "setid": "2099c3a0-1911-4d4a-878a-36cf054bdd0b",
+   "width": 1011,
+   "height": 896,
+   "original": {
+    "found": [
+     "fluconazole"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "fluconazole"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "ketoconazole",
+   "setid": "369f31da-d3c3-49b8-956f-f70598760164",
+   "width": 685,
+   "height": 222,
+   "original": {
+    "found": [
+     "ketoconazole"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "ketoconazole"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "acyclovir",
+   "setid": "0910335b-6796-459f-b97e-d7ef5439a060",
+   "width": 1018,
+   "height": 368,
+   "original": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "acyclovir",
+   "setid": "2ca1395f-96b4-4543-8eed-bd07c62bbc7c",
+   "width": 377,
+   "height": 657,
+   "original": {
+    "found": [
+     "acyclovir"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "acyclovir"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "ivermectin",
+   "setid": "39fbf2b3-cd2f-4e04-99c4-ca4390fae2bd",
+   "width": 858,
+   "height": 513,
+   "original": {
+    "found": [
+     "ivermectin"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "ivermectin"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "ivermectin",
+   "setid": "847a1dd7-d65b-4a0e-a67d-d90392059dac",
+   "width": 644,
+   "height": 591,
+   "original": {
+    "found": [
+     "ivermectin"
+    ],
+    "right": true,
+    "strength": "3 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "ivermectin"
+    ],
+    "right": true,
+    "strength": "3 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "albendazole",
+   "setid": "3b4945c7-56e9-47ed-a7ac-5078a1a50b85",
+   "width": 868,
+   "height": 245,
+   "original": {
+    "found": [
+     "albendazole"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "albendazole"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "albendazole",
+   "setid": "594f7aab-b336-4d6d-b702-a33346c69645",
+   "width": 1382,
+   "height": 349,
+   "original": {
+    "found": [
+     "albendazole"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "albendazole"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "isoniazid",
+   "setid": "35400f1d-fd25-4bfa-a382-ac390e21bf2e",
+   "width": 799,
+   "height": 484,
+   "original": {
+    "found": [
+     "isoniazid"
+    ],
+    "right": true,
+    "strength": "300 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "isoniazid"
+    ],
+    "right": true,
+    "strength": "300 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "isoniazid",
+   "setid": "6dab7b7b-a3a9-47ef-b423-134bc6970d8b",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "isoniazid"
+    ],
+    "right": true,
+    "strength": "300 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "isoniazid"
+    ],
+    "right": true,
+    "strength": "300 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "rifampin",
+   "setid": "0391f1e1-70d4-4b15-8b58-055bb6a385b8",
+   "width": 700,
+   "height": 268,
+   "original": {
+    "found": [
+     "rifampin"
+    ],
+    "right": true,
+    "strength": "150 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "rifampin"
+    ],
+    "right": true,
+    "strength": "150 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "rifampin",
+   "setid": "28109dee-3e5e-492b-b7d9-9ba46c0b5324",
+   "width": 700,
+   "height": 267,
+   "original": {
+    "found": [
+     "rifampin"
+    ],
+    "right": true,
+    "strength": "150 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "rifampin"
+    ],
+    "right": true,
+    "strength": "150 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "losartan",
+   "setid": "05818573-0b40-4731-a9d1-152c708905bf",
+   "width": 1884,
+   "height": 678,
+   "original": {
+    "found": [
+     "losartan"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "losartan"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "losartan",
+   "setid": "1ae817aa-5221-4387-a457-306785140741",
+   "width": 742,
+   "height": 288,
+   "original": {
+    "found": [
+     "losartan"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "losartan"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "valsartan",
+   "setid": "0ff36e83-b307-42db-a2ab-bae3f6805c20",
+   "width": 704,
+   "height": 250,
+   "original": {
+    "found": [
+     "valsartan"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "valsartan"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "telmisartan",
+   "setid": "09d31eee-cd22-4918-a889-3eb4d2969525",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "telmisartan"
+    ],
+    "right": true,
+    "strength": "80 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "telmisartan"
+    ],
+    "right": true,
+    "strength": "80 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "telmisartan",
+   "setid": "353fcb30-2fa7-4ff1-8a18-26f3ec279d00",
+   "width": 883,
+   "height": 366,
+   "original": {
+    "found": [
+     "telmisartan"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "telmisartan"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "enalapril",
+   "setid": "0c829189-fba2-48f8-a23f-d5471a0345f6",
+   "width": 1566,
+   "height": 460,
+   "original": {
+    "found": [
+     "enalapril"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "enalapril"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "enalapril",
+   "setid": "1b464099-491d-473b-836e-9d86b2b1eeec",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "enalapril"
+    ],
+    "right": true,
+    "strength": "5 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "enalapril"
+    ],
+    "right": true,
+    "strength": "5 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "captopril",
+   "setid": "1395ba5b-2fc9-41ff-9c43-e0740d781dee",
+   "width": 1110,
+   "height": 452,
+   "original": {
+    "found": [
+     "captopril"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "captopril",
+   "setid": "1a91ac7f-b75d-d111-e063-6394a90a2a93",
+   "width": 1450,
+   "height": 588,
+   "original": {
+    "found": [
+     "captopril"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "captopril"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "lisinopril",
+   "setid": "12d6fe7e-b5a2-4d49-9a06-a6150234d061",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "lisinopril"
+    ],
+    "right": true,
+    "strength": "40 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "lisinopril"
+    ],
+    "right": true,
+    "strength": "40 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "amlodipine",
+   "setid": "090f3e51-8129-4b5d-97f9-ab410e14df2d",
+   "width": 660,
+   "height": 254,
+   "original": {
+    "found": [
+     "amlodipine"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "amlodipine"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "nifedipine",
+   "setid": "24e56333-5601-48fd-a263-f6be90983fb4",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "nifedipine"
+    ],
+    "right": true,
+    "strength": "30 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "nifedipine"
+    ],
+    "right": true,
+    "strength": "30 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "nifedipine",
+   "setid": "4ee466dc-5a4e-4c77-8e94-8b510cafd61b",
+   "width": 1904,
+   "height": 686,
+   "original": {
+    "found": [
+     "nifedipine"
+    ],
+    "right": true,
+    "strength": "33 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "nifedipine"
+    ],
+    "right": true,
+    "strength": "30 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "verapamil",
+   "setid": "03c5daf8-5399-4d89-a747-9a9d7667b6e4",
+   "width": 1429,
+   "height": 534,
+   "original": {
+    "found": [
+     "verapamil"
+    ],
+    "right": true,
+    "strength": "23 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "verapamil"
+    ],
+    "right": true,
+    "strength": "2.5 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "verapamil",
+   "setid": "18f6d349-8c5c-4443-ac65-16bf6619ecdc",
+   "width": 774,
+   "height": 335,
+   "original": {
+    "found": [
+     "verapamil"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "verapamil"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "diltiazem",
+   "setid": "1042fa13-e6af-46b9-8008-6c941f0978b1",
+   "width": 889,
+   "height": 568,
+   "original": {
+    "found": [
+     "diltiazem"
+    ],
+    "right": true,
+    "strength": "180 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "diltiazem"
+    ],
+    "right": true,
+    "strength": "80 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "diltiazem",
+   "setid": "11b43a17-8038-462b-8902-259431ad5256",
+   "width": 340,
+   "height": 444,
+   "original": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "diltiazem"
+    ],
+    "right": true,
+    "strength": "16 g",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "hydrochlorothiazide",
+   "setid": "0789baef-3424-43ab-a3fb-4908172da565",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "hydrochlorothiazide"
+    ],
+    "right": true,
+    "strength": "12.5 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "hydrochlorothiazide"
+    ],
+    "right": true,
+    "strength": "12.5 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "furosemide",
+   "setid": "12719d48-49b8-422d-a7ae-9e3a29adbb50",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "furosemide"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "furosemide"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "furosemide",
+   "setid": "1b9117d5-0dd9-4577-a1fd-bb0aaf7e68ec",
+   "width": 843,
+   "height": 300,
+   "original": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "furosemide"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "spironolactone",
+   "setid": "31c42b3e-f076-49d9-aa61-6cef0dbb5543",
+   "width": 738,
+   "height": 1125,
+   "original": {
+    "found": [
+     "spironolactone"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "spironolactone"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "spironolactone",
+   "setid": "39d82d50-0b77-4ef5-96b8-c1e05044a82c",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "spironolactone"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "atenolol",
+   "setid": "2ee7b7da-303d-4a57-a1eb-25e8923660c0",
+   "width": 453,
+   "height": 754,
+   "original": {
+    "found": [
+     "atenolol"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "atenolol"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "atenolol",
+   "setid": "35d04cfd-34d4-429c-b990-a6c00137bc77",
+   "width": 579,
+   "height": 407,
+   "original": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "bisoprolol",
+   "setid": "36b53e7f-e306-40a8-8d1b-d00695a4fe61",
+   "width": 340,
+   "height": 475,
+   "original": {
+    "found": [
+     "bisoprolol"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "bisoprolol"
+    ],
+    "right": true,
+    "strength": "5 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "bisoprolol",
+   "setid": "6517d564-ea55-4084-a8ab-34fea548c24e",
+   "width": 1034,
+   "height": 384,
+   "original": {
+    "found": [
+     "bisoprolol"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "bisoprolol"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "carvedilol",
+   "setid": "08aa41bb-38a1-4679-8236-04942538d4d6",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "carvedilol"
+    ],
+    "right": true,
+    "strength": "3.125 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "carvedilol"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "carvedilol",
+   "setid": "0e98593a-8424-48c8-acc0-671f4b566aee",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "carvedilol"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "carvedilol"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "propranolol",
+   "setid": "015b5e4f-3228-4259-b419-e0e49694a058",
+   "width": 340,
+   "height": 493,
+   "original": {
+    "found": [
+     "propranolol"
+    ],
+    "right": true,
+    "strength": "69 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "propranolol"
+    ],
+    "right": true,
+    "strength": "60 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "propranolol",
+   "setid": "1cd914b6-b250-4b11-8404-41db3589361e",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "propranolol"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "propranolol"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "metoprolol",
+   "setid": "028b6e4a-1597-4d21-89d0-0bbbad21efa8",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "metoprolol"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "metoprolol"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "metoprolol",
+   "setid": "09566368-f91d-43a3-b683-30c844fb125a",
+   "width": 1515,
+   "height": 1610,
+   "original": {
+    "found": [
+     "metoprolol"
+    ],
+    "right": true,
+    "strength": "5 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "metoprolol"
+    ],
+    "right": true,
+    "strength": "5 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "digoxin",
+   "setid": "1cfd4e43-56f0-d182-e063-6394a90ad231",
+   "width": 265,
+   "height": 622,
+   "original": {
+    "found": [
+     "digoxin"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "digoxin"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "digoxin",
+   "setid": "75c99fc4-33b6-c3ce-e053-2991aa0a4d88",
+   "width": 251,
+   "height": 335,
+   "original": {
+    "found": [
+     "digoxin"
+    ],
+    "right": true,
+    "strength": "0.5 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "digoxin"
+    ],
+    "right": true,
+    "strength": "900 mcg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "amiodarone",
+   "setid": "1f00c333-9667-4ebc-8849-009a3779c0c9",
+   "width": 1189,
+   "height": 1934,
+   "original": {
+    "found": [
+     "amiodarone"
+    ],
+    "right": true,
+    "strength": "150 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "amiodarone"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "amiodarone",
+   "setid": "337c5695-e3f8-41c6-a088-a492d5c60215",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "amiodarone"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "amiodarone"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "warfarin",
+   "setid": "1244c338-9140-425a-bf2a-9da6b4ac0287",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "warfarin"
+    ],
+    "right": true,
+    "strength": "2 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "warfarin"
+    ],
+    "right": true,
+    "strength": "2 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "warfarin",
+   "setid": "2cbcc99d-9107-4d39-a1e9-e19305de8b5d",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "warfarin"
+    ],
+    "right": true,
+    "strength": "2 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "warfarin"
+    ],
+    "right": true,
+    "strength": "2 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "clopidogrel",
+   "setid": "1447a095-c663-4f05-91d4-f09bfc0c3d42",
+   "width": 1135,
+   "height": 523,
+   "original": {
+    "found": [
+     "clopidogrel"
+    ],
+    "right": true,
+    "strength": "97.875 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "clopidogrel"
+    ],
+    "right": true,
+    "strength": "75 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "clopidogrel",
+   "setid": "16aef4f6-6b90-4d5f-9e07-c9927adf3841",
+   "width": 885,
+   "height": 335,
+   "original": {
+    "found": [
+     "clopidogrel"
+    ],
+    "right": true,
+    "strength": "97.875 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "clopidogrel"
+    ],
+    "right": true,
+    "strength": "97.875 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "apixaban",
+   "setid": "095a08ac-cf0e-497e-a682-ddef38d6b29c",
+   "width": 430,
+   "height": 423,
+   "original": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "apixaban"
+    ],
+    "right": true,
+    "strength": "25 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "apixaban",
+   "setid": "33752f5d-2ca7-45c0-8292-b54742219b97",
+   "width": 1230,
+   "height": 584,
+   "original": {
+    "found": [
+     "apixaban"
+    ],
+    "right": true,
+    "strength": "5 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "apixaban"
+    ],
+    "right": true,
+    "strength": "5 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "rivaroxaban",
+   "setid": "10db92f9-2300-4a80-836b-673e1ae91610",
+   "width": 1769,
+   "height": 821,
+   "original": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "rivaroxaban",
+   "setid": "122e6f78-067b-9065-adb2-ec7fec9f008e",
+   "width": 1286,
+   "height": 487,
+   "original": {
+    "found": [
+     "rivaroxaban"
+    ],
+    "right": true,
+    "strength": "2.5 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "rivaroxaban"
+    ],
+    "right": true,
+    "strength": "2.5 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "atorvastatin",
+   "setid": "09cb8375-075c-47e8-a4eb-8ac667ed849e",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "atorvastatin"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "atorvastatin"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "atorvastatin",
+   "setid": "10e766cc-c3fd-4584-a0d7-652c516e828c",
+   "width": 1014,
+   "height": 421,
+   "original": {
+    "found": [
+     "atorvastatin"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "atorvastatin"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "simvastatin",
+   "setid": "2b4255a7-f9f5-4235-8dbb-b0f03acbd624",
+   "width": 1005,
+   "height": 448,
+   "original": {
+    "found": [
+     "simvastatin"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "simvastatin"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "simvastatin",
+   "setid": "30fe2447-4dd3-43e6-bac5-0f754ab77c3a",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "simvastatin"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "simvastatin"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "rosuvastatin",
+   "setid": "11fad602-16c2-4c1f-bdf1-867d95f063ca",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "rosuvastatin"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "rosuvastatin"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "rosuvastatin",
+   "setid": "17d71c80-fade-4735-acec-60738d26dd01",
+   "width": 1230,
+   "height": 331,
+   "original": {
+    "found": [
+     "rosuvastatin"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "rosuvastatin"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "gemfibrozil",
+   "setid": "0b50849a-66b6-4e8f-9f45-5425a875d366",
+   "width": 1184,
+   "height": 509,
+   "original": {
+    "found": [
+     "gemfibrozil"
+    ],
+    "right": true,
+    "strength": "600 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "gemfibrozil"
+    ],
+    "right": true,
+    "strength": "600 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "gemfibrozil",
+   "setid": "394dfb45-cd3c-4e1e-8dd6-7e4867e90a03",
+   "width": 272,
+   "height": 117,
+   "original": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "metformin",
+   "setid": "014f2a32-8440-4d0c-8f5d-c4b3a49e0dec",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "metformin"
+    ],
+    "right": true,
+    "strength": "1000 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "metformin"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "metformin",
+   "setid": "05999192-ebc6-4198-bd1e-f46abbfb4f8a",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "metformin"
+    ],
+    "right": true,
+    "strength": "500 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "metformin"
+    ],
+    "right": true,
+    "strength": "500 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "glimepiride",
+   "setid": "0003458f-352a-46fa-9d99-230daa76ae29",
+   "width": 340,
+   "height": 424,
+   "original": {
+    "found": [
+     "glimepiride"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "glimepiride"
+    ],
+    "right": true,
+    "strength": "5 g",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "glimepiride",
+   "setid": "07ad4366-4b21-f633-49f3-c2b35f88168d",
+   "width": 526,
+   "height": 668,
+   "original": {
+    "found": [
+     "glimepiride"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "glimepiride"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "sitagliptin",
+   "setid": "6809489b-cd3e-468a-b59c-3d8f88fe1b92",
+   "width": 1364,
+   "height": 687,
+   "original": {
+    "found": [
+     "sitagliptin"
+    ],
+    "right": true,
+    "strength": "124.06 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "sitagliptin"
+    ],
+    "right": true,
+    "strength": "124.06 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "levothyroxine",
+   "setid": "00a4fc0b-7162-455e-8ed3-56efdbbe182e",
+   "width": 1231,
+   "height": 579,
+   "original": {
+    "found": [
+     "levothyroxine"
+    ],
+    "right": true,
+    "strength": "37 mcg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "levothyroxine"
+    ],
+    "right": true,
+    "strength": "137 mcg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "levothyroxine",
+   "setid": "08f4b1f8-6807-47e7-bef8-8d1972aa0557",
+   "width": 1285,
+   "height": 600,
+   "original": {
+    "found": [
+     "levothyroxine"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "levothyroxine"
+    ],
+    "right": true,
+    "strength": "20 mcg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "prednisone",
+   "setid": "01bdc479-1f1f-af94-837c-12e7e861321a",
+   "width": 787,
+   "height": 734,
+   "original": {
+    "found": [
+     "prednisone"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "prednisone"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "prednisone",
+   "setid": "309580a7-c3bb-e53b-e063-6394a90a1563",
+   "width": 311,
+   "height": 236,
+   "original": {
+    "found": [
+     "prednisone"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "prednisone"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "dexamethasone",
+   "setid": "01cfaa3e-5e30-18fa-e063-6394a90a084e",
+   "width": 264,
+   "height": 205,
+   "original": {
+    "found": [
+     "dexamethasone"
+    ],
+    "right": true,
+    "strength": "1.5 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "dexamethasone"
+    ],
+    "right": true,
+    "strength": "1.5 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "dexamethasone",
+   "setid": "115e1bfb-1697-d567-e063-6394a90a78e5",
+   "width": 1062,
+   "height": 405,
+   "original": {
+    "found": [
+     "dexamethasone"
+    ],
+    "right": true,
+    "strength": "3 g",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "omeprazole",
+   "setid": "03ac077f-3873-4087-96d0-89049161dea9",
+   "width": 836,
+   "height": 394,
+   "original": {
+    "found": [
+     "omeprazole"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "omeprazole"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "omeprazole",
+   "setid": "0c6e00a2-31e8-4e84-928d-80e69a5fc634",
+   "width": 1354,
+   "height": 408,
+   "original": {
+    "found": [
+     "omeprazole"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "omeprazole"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "esomeprazole",
+   "setid": "02893318-e394-5a8e-e063-6394a90a885a",
+   "width": 875,
+   "height": 335,
+   "original": {
+    "found": [
+     "esomeprazole"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "esomeprazole"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "esomeprazole",
+   "setid": "1348fb0e-dcdc-475d-b394-f405dff00f36",
+   "width": 1895,
+   "height": 692,
+   "original": {
+    "found": [
+     "esomeprazole"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "esomeprazole"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "pantoprazole",
+   "setid": "014f9762-6948-46b7-8659-5c89f35ad8bf",
+   "width": 900,
+   "height": 660,
+   "original": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "pantoprazole"
+    ],
+    "right": true,
+    "strength": "45.1 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "pantoprazole",
+   "setid": "02ee7ed6-217f-4128-bbbb-b9390475a65b",
+   "width": 700,
+   "height": 757,
+   "original": {
+    "found": [
+     "pantoprazole"
+    ],
+    "right": true,
+    "strength": "40 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "pantoprazole"
+    ],
+    "right": true,
+    "strength": "40 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "famotidine",
+   "setid": "04aaf296-f136-29d7-e063-6294a90affe1",
+   "width": 645,
+   "height": 239,
+   "original": {
+    "found": [
+     "famotidine"
+    ],
+    "right": true,
+    "strength": "40 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "famotidine"
+    ],
+    "right": true,
+    "strength": "400 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "famotidine",
+   "setid": "06d286ce-14b3-4b66-8b42-ac4a10a0fc90",
+   "width": 851,
+   "height": 298,
+   "original": {
+    "found": [
+     "famotidine"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "famotidine"
+    ],
+    "right": true,
+    "strength": "20 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "metoclopramide",
+   "setid": "0034a97a-fb05-418a-a234-de278907cd2a",
+   "width": 340,
+   "height": 295,
+   "original": {
+    "found": [
+     "metoclopramide"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "metoclopramide"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "metoclopramide",
+   "setid": "50a3cf38-66dc-4fa5-8a45-adf959c987ab",
+   "width": 1285,
+   "height": 531,
+   "original": {
+    "found": [
+     "metoclopramide"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "metoclopramide"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "ondansetron",
+   "setid": "162f2088-9fb1-47e7-b88c-45104be7e7bb",
+   "width": 856,
+   "height": 876,
+   "original": {
+    "found": [
+     "ondansetron"
+    ],
+    "right": true,
+    "strength": "4 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "ondansetron"
+    ],
+    "right": true,
+    "strength": "4 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "ondansetron",
+   "setid": "18063a64-a4c0-4bad-911b-00df5c7bb65d",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "ondansetron"
+    ],
+    "right": true,
+    "strength": "8 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "ondansetron"
+    ],
+    "right": true,
+    "strength": "8 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "loperamide",
+   "setid": "03c907d5-87f8-47a6-9544-5a24f5272739",
+   "width": 1239,
+   "height": 499,
+   "original": {
+    "found": [
+     "loperamide"
+    ],
+    "right": true,
+    "strength": "2 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "loperamide"
+    ],
+    "right": true,
+    "strength": "2 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "loperamide",
+   "setid": "396f7e13-b357-52be-e063-6394a90a92fc",
+   "width": 915,
+   "height": 373,
+   "original": {
+    "found": [
+     "loperamide"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "loperamide"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "cetirizine",
+   "setid": "573770f6-b76e-f6ba-e063-6294a90aa54d",
+   "width": 1303,
+   "height": 788,
+   "original": {
+    "found": [
+     "cetirizine"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "cetirizine"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "cetirizine",
+   "setid": "aeb73ab9-3b05-4062-a7fd-352cf2094a56",
+   "width": 1200,
+   "height": 586,
+   "original": {
+    "found": [
+     "cetirizine"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "cetirizine"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "montelukast",
+   "setid": "09b0bc9e-3035-45b4-b61b-4aca70848360",
+   "width": 1897,
+   "height": 692,
+   "original": {
+    "found": [
+     "montelukast"
+    ],
+    "right": true,
+    "strength": "5 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "montelukast"
+    ],
+    "right": true,
+    "strength": "5 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "montelukast",
+   "setid": "23964723-2df8-4d0a-a53d-8538469672f1",
+   "width": 1036,
+   "height": 317,
+   "original": {
+    "found": [
+     "montelukast"
+    ],
+    "right": true,
+    "strength": "4 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "montelukast"
+    ],
+    "right": true,
+    "strength": "4 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "albuterol",
+   "setid": "081b7bbb-6692-4512-b135-863b73bf30a5",
+   "width": 1899,
+   "height": 661,
+   "original": {
+    "found": [
+     "albuterol"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "albuterol"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "albuterol",
+   "setid": "0f9bf2c8-55c0-4b4d-97de-d6c7220c3862",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "albuterol"
+    ],
+    "right": true,
+    "strength": "2.5 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "albuterol"
+    ],
+    "right": true,
+    "strength": "2.5 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "theophylline",
+   "setid": "31f3c720-1597-4d43-9296-33017b90b15f",
+   "width": 706,
+   "height": 358,
+   "original": {
+    "found": [
+     "theophylline"
+    ],
+    "right": true,
+    "strength": "300 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "theophylline"
+    ],
+    "right": true,
+    "strength": "300 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "theophylline",
+   "setid": "48330a8e-be08-4d38-b8b1-d30fbd5a35de",
+   "width": 1046,
+   "height": 461,
+   "original": {
+    "found": [
+     "theophylline"
+    ],
+    "right": true,
+    "strength": "300 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "theophylline"
+    ],
+    "right": true,
+    "strength": "5 g",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "sertraline",
+   "setid": "056191ca-999a-4c9b-93b9-64db44b8e628",
+   "width": 669,
+   "height": 284,
+   "original": {
+    "found": [
+     "sertraline"
+    ],
+    "right": true,
+    "strength": "111.9 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "sertraline"
+    ],
+    "right": true,
+    "strength": "111.9 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "sertraline",
+   "setid": "10b9cae4-b452-4abb-866a-9f9d2568f212",
+   "width": 778,
+   "height": 338,
+   "original": {
+    "found": [
+     "sertraline"
+    ],
+    "right": true,
+    "strength": "111.9 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "sertraline"
+    ],
+    "right": true,
+    "strength": "111.9 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "fluoxetine",
+   "setid": "05b0781b-50e2-4311-bde0-430b96e2ef8e",
+   "width": 648,
+   "height": 284,
+   "original": {
+    "found": [
+     "fluoxetine"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "fluoxetine"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "fluoxetine",
+   "setid": "0b3da881-475d-cdee-e063-6394a90aee99",
+   "width": 888,
+   "height": 337,
+   "original": {
+    "found": [
+     "fluoxetine"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "fluoxetine"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "escitalopram",
+   "setid": "0458445b-e431-4c82-86b8-90373813c10a",
+   "width": 622,
+   "height": 626,
+   "original": {
+    "found": [
+     "escitalopram"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "escitalopram"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "escitalopram",
+   "setid": "068bb338-23f3-4278-958b-c34b40456024",
+   "width": 1183,
+   "height": 322,
+   "original": {
+    "found": [
+     "escitalopram"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "escitalopram"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "amitriptyline",
+   "setid": "04e1c5f8-de7e-8ce7-e063-6394a90acc57",
+   "width": 2744,
+   "height": 1097,
+   "original": {
+    "found": [
+     "amitriptyline"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "amitriptyline"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "amitriptyline",
+   "setid": "18ff2901-08fd-37f0-e063-6394a90a1ad2",
+   "width": 263,
+   "height": 197,
+   "original": {
+    "found": [
+     "amitriptyline"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "amitriptyline"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "trazodone",
+   "setid": "0545507a-5c11-4451-872a-d2f7f0aaecd4",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "trazodone"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "trazodone"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "trazodone",
+   "setid": "094ca37b-3ae2-4889-9536-e7e5f20e3105",
+   "width": 340,
+   "height": 492,
+   "original": {
+    "found": [
+     "trazodone"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "trazodone"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "alprazolam",
+   "setid": "26f8b63c-6dad-8fac-e063-6394a90a5435",
+   "width": 313,
+   "height": 231,
+   "original": {
+    "found": [
+     "alprazolam"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "alprazolam"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "clonazepam",
+   "setid": "00f323c0-e007-40df-ae7f-e6b3c7ba0aa8",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "clonazepam"
+    ],
+    "right": true,
+    "strength": "0.5 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "clonazepam"
+    ],
+    "right": true,
+    "strength": "0.5 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "clonazepam",
+   "setid": "04db0fbe-7fa3-28af-e063-6294a90abbe6",
+   "width": 264,
+   "height": 199,
+   "original": {
+    "found": [
+     "clonazepam"
+    ],
+    "right": true,
+    "strength": "05 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "clonazepam"
+    ],
+    "right": true,
+    "strength": "0.5 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "diazepam",
+   "setid": "1632f040-3b2c-43da-a42f-f2baf5ec778a",
+   "width": 1800,
+   "height": 726,
+   "original": {
+    "found": [
+     "diazepam"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "diazepam"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "diazepam",
+   "setid": "1aaf9375-ae3d-4fed-9cd1-24102e00be1a",
+   "width": 922,
+   "height": 854,
+   "original": {
+    "found": [
+     "diazepam"
+    ],
+    "right": true,
+    "strength": "5 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "diazepam"
+    ],
+    "right": true,
+    "strength": "5 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "quetiapine",
+   "setid": "02b19885-2987-4c46-8d2a-5e59656f72e8",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "quetiapine"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "quetiapine"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "quetiapine",
+   "setid": "070faf07-0ce7-4354-8643-9d222b72ecad",
+   "width": 1309,
+   "height": 440,
+   "original": {
+    "found": [
+     "quetiapine"
+    ],
+    "right": true,
+    "strength": "115.12 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "quetiapine"
+    ],
+    "right": true,
+    "strength": "115.12 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "risperidone",
+   "setid": "00c569bf-3bfa-4869-bc0d-e4b36887b7c1",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "risperidone"
+    ],
+    "right": true,
+    "strength": "4 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "risperidone",
+   "setid": "03d3b52d-3a7d-4595-84c9-332da6ca9171",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "risperidone"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "haloperidol",
+   "setid": "15b82169-882b-40ef-bbda-5adc3e7eb930",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "haloperidol"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "haloperidol",
+   "setid": "1a0e38cb-fd9f-4962-9f81-5c0023ca6b4c",
+   "width": 1809,
+   "height": 814,
+   "original": {
+    "found": [
+     "haloperidol"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "haloperidol"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "lithium",
+   "setid": "01c4facd-ed79-4078-ba33-2044de372d0f",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "lithium"
+    ],
+    "right": true,
+    "strength": "150 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "lithium"
+    ],
+    "right": true,
+    "strength": "50 mg",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "lithium",
+   "setid": "04518b80-7563-4544-bf05-04f286223faa",
+   "width": 1059,
+   "height": 378,
+   "original": {
+    "found": [
+     "lithium"
+    ],
+    "right": true,
+    "strength": "150 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "lithium"
+    ],
+    "right": true,
+    "strength": "150 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "carbamazepine",
+   "setid": "0526a054-3eda-49b4-b390-7d5d16e30af8",
+   "width": 705,
+   "height": 262,
+   "original": {
+    "found": [
+     "carbamazepine"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "carbamazepine"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "carbamazepine",
+   "setid": "138d9ed1-2f8e-d19d-e063-6394a90a695d",
+   "width": 990,
+   "height": 452,
+   "original": {
+    "found": [
+     "carbamazepine"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "carbamazepine"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "phenytoin",
+   "setid": "31e8a777-75b1-4f48-9682-0bcc3189ad26",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "phenytoin"
+    ],
+    "right": true,
+    "strength": "50 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "phenytoin"
+    ],
+    "right": true,
+    "strength": "50 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "phenytoin",
+   "setid": "36262a4c-33f1-40a5-e063-6394a90ad36a",
+   "width": 2488,
+   "height": 944,
+   "original": {
+    "found": [
+     "phenytoin"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "phenytoin"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "valproate",
+   "setid": "3dfb6da1-f66a-4618-9f74-d2d6c16c0b58",
+   "width": 1181,
+   "height": 466,
+   "original": {
+    "found": [
+     "valproate"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "valproate"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "valproate",
+   "setid": "c572ece7-03d3-4c2a-aeb5-61f2023b28ea",
+   "width": 1473,
+   "height": 737,
+   "original": {
+    "found": [
+     "valproate"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "valproate"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "lamotrigine",
+   "setid": "022b0913-f683-4af8-a862-f81b315909b2",
+   "width": 940,
+   "height": 1000,
+   "original": {
+    "found": [
+     "lamotrigine"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "lamotrigine"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "lamotrigine",
+   "setid": "03610cdf-7eaa-445c-a441-ff17be5a7c68",
+   "width": 504,
+   "height": 185,
+   "original": {
+    "found": [
+     "lamotrigine"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "lamotrigine"
+    ],
+    "right": true,
+    "strength": "30 g",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "gabapentin",
+   "setid": "030e656a-e384-49ac-830f-32140c18112d",
+   "width": 800,
+   "height": 223,
+   "original": {
+    "found": [
+     "gabapentin"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "gabapentin"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "gabapentin",
+   "setid": "08880902-bd44-41b6-866b-2cbad4c3f2b1",
+   "width": 1737,
+   "height": 711,
+   "original": {
+    "found": [
+     "gabapentin"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "gabapentin"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "donepezil",
+   "setid": "06dd25a5-1bf2-446d-ad75-ff9d55117660",
+   "width": 1241,
+   "height": 373,
+   "original": {
+    "found": [
+     "donepezil"
+    ],
+    "right": true,
+    "strength": "23 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "donepezil"
+    ],
+    "right": true,
+    "strength": "23 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "donepezil",
+   "setid": "11ac01f4-d26e-47b2-9660-d514ab097fdb",
+   "width": 878,
+   "height": 263,
+   "original": {
+    "found": [
+     "donepezil"
+    ],
+    "right": true,
+    "strength": "40 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "donepezil"
+    ],
+    "right": true,
+    "strength": "10 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "allopurinol",
+   "setid": "0a22fa72-c363-4e96-e063-6394a90a48aa",
+   "width": 1149,
+   "height": 494,
+   "original": {
+    "found": [
+     "allopurinol"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "allopurinol"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "allopurinol",
+   "setid": "15d758f9-2ec5-ecf5-e063-6394a90a7a2c",
+   "width": 263,
+   "height": 202,
+   "original": {
+    "found": [
+     "allopurinol"
+    ],
+    "right": true,
+    "strength": "300 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "allopurinol"
+    ],
+    "right": true,
+    "strength": "300 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "colchicine",
+   "setid": "0f69b9c6-8c00-45e2-b950-34dc5ae62352",
+   "width": 838,
+   "height": 400,
+   "original": {
+    "found": [
+     "colchicine"
+    ],
+    "right": true,
+    "strength": "0.6 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "colchicine"
+    ],
+    "right": true,
+    "strength": "0.6 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "colchicine",
+   "setid": "16d8e0f4-567d-4de1-ac25-6e2527f1d58e",
+   "width": 778,
+   "height": 340,
+   "original": {
+    "found": [
+     "colchicine"
+    ],
+    "right": true,
+    "strength": "5 g",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "methotrexate",
+   "setid": "8f1260de-b60c-4f0e-8af6-0e957b0a281b",
+   "width": 1277,
+   "height": 406,
+   "original": {
+    "found": [
+     "methotrexate"
+    ],
+    "right": true,
+    "strength": "2.5 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "methotrexate"
+    ],
+    "right": true,
+    "strength": "2.5 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "hydroxychloroquine",
+   "setid": "452092b4-7a8f-4d19-8113-f1c2a948d3d8",
+   "width": 891,
+   "height": 259,
+   "original": {
+    "found": [
+     "hydroxychloroquine"
+    ],
+    "right": true,
+    "strength": "155 mg",
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "hydroxychloroquine"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "hydroxychloroquine",
+   "setid": "6837f2aa-1349-4b45-a0ac-09ec914fd764",
+   "width": 895,
+   "height": 347,
+   "original": {
+    "found": [
+     "hydroxychloroquine"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "hydroxychloroquine"
+    ],
+    "right": true,
+    "strength": "200 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "tamsulosin",
+   "setid": "00097e78-9c04-4e62-8260-ddb50e9a6a93",
+   "width": 830,
+   "height": 349,
+   "original": {
+    "found": [
+     "tamsulosin"
+    ],
+    "right": true,
+    "strength": "0.4 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "tamsulosin"
+    ],
+    "right": true,
+    "strength": "0.4 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "tamsulosin",
+   "setid": "06b44e53-c6e7-4e12-a8fd-572d092cfa70",
+   "width": 858,
+   "height": 404,
+   "original": {
+    "found": [
+     "tamsulosin"
+    ],
+    "right": true,
+    "strength": "0.4 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "tamsulosin"
+    ],
+    "right": true,
+    "strength": "0.4 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "finasteride",
+   "setid": "00e934bb-c15b-490a-a852-839689a1231a",
+   "width": 712,
+   "height": 341,
+   "original": {
+    "found": [
+     "finasteride"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "finasteride"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "finasteride",
+   "setid": "03429cec-c6b5-47fe-bb11-6b42f977df7e",
+   "width": 900,
+   "height": 384,
+   "original": {
+    "found": [
+     "finasteride"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "finasteride"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "sildenafil",
+   "setid": "0500a861-359f-4e12-beb5-0cac8cd6ae1c",
+   "width": 594,
+   "height": 894,
+   "original": {
+    "found": [
+     "sildenafil"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "sildenafil"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "sildenafil",
+   "setid": "0aced3eb-cb0b-4135-905c-b274505aa740",
+   "width": 1232,
+   "height": 569,
+   "original": {
+    "found": [
+     "sildenafil"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "sildenafil"
+    ],
+    "right": true,
+    "strength": "100 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "alendronate",
+   "setid": "81589178-10c9-4806-91eb-54e638d35b8d",
+   "width": 1563,
+   "height": 666,
+   "original": {
+    "found": [
+     "alendronate"
+    ],
+    "right": true,
+    "strength": "70 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "alendronate"
+    ],
+    "right": true,
+    "strength": "70 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "alendronate",
+   "setid": "b63421af-ec03-1de7-e053-2a95a90abec6",
+   "width": 326,
+   "height": 488,
+   "original": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "alendronate"
+    ],
+    "right": true,
+    "strength": "35 mg",
+    "strengthRight": true
+   }
+  },
+  {
+   "drug": "folic acid",
+   "setid": "0baa10dd-6d1d-4946-8236-566451132da3",
+   "width": 1115,
+   "height": 437,
+   "original": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   },
+   "prepared": {
+    "found": [
+     "folic acid"
+    ],
+    "right": true,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "folic acid",
+   "setid": "0eea15e4-7e5d-44e9-818b-a0bdf5271c78",
+   "width": 875,
+   "height": 353,
+   "original": {
+    "found": [
+     "folic acid"
+    ],
+    "right": true,
+    "strength": "1 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "folic acid"
+    ],
+    "right": true,
+    "strength": "3 g",
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "potassium chloride",
+   "setid": "00615fad-ad3b-46e8-a89d-48290d937ae2",
+   "width": 1278,
+   "height": 518,
+   "original": {
+    "found": [
+     "potassium chloride"
+    ],
+    "right": true,
+    "strength": "600 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [],
+    "right": false,
+    "strength": null,
+    "strengthRight": false
+   }
+  },
+  {
+   "drug": "potassium chloride",
+   "setid": "0cc57ece-f15a-4160-a5ea-8d6fa9f9e754",
+   "width": 812,
+   "height": 300,
+   "original": {
+    "found": [
+     "potassium chloride"
+    ],
+    "right": true,
+    "strength": "600 mg",
+    "strengthRight": true
+   },
+   "prepared": {
+    "found": [
+     "potassium chloride"
+    ],
+    "right": true,
+    "strength": "600 mg",
+    "strengthRight": true
+   }
+  }
+ ]
+}
