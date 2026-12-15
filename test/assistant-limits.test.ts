@@ -204,3 +204,10 @@ test("TC-352 of several versions heard: an emergency first, then a known medicin
   assert.equal(bestHeard(["peso 70 kilos", "peso 71 kilos"], read), "peso 70 kilos", "with a tie, the first one of the engine");
   assert.equal(bestHeard([], read), "");
 });
+
+test("TC-378 the number of the strength is kept even when its unit was not said (DEF-56)", () => {
+  const name = (text: string) => { const c = hear(text); return c.kind === "addMedicine" ? c.draft.name : c.kind; };
+  assert.equal(name("recuérdame tomar amoxicilina 500 cada 8 horas por 7 días"), "Amoxicilina 500");
+  assert.equal(name("remind me to take amoxicillin 500 every 8 hours for 7 days"), "Amoxicillin 500");
+  assert.equal(name("tomar amoxicilina a las 8"), "Amoxicilina", "an hour is not a strength");
+});

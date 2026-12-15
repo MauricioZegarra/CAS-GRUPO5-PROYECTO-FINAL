@@ -118,7 +118,10 @@ function nameIn(t: string, sig: Sig): string | undefined {
   const strength = /\b\d+(?:[.,]\d+)?\s*(?:mg|mcg|g|ml|miligramos|milligrams)\b/.exec(t)?.[0].replace(/mili?gramos|milligrams/, "mg");
   const has = (name: string) => plain(t).includes(plain(name));
   const said = has(ingredient.en) && !has(ingredient.es) ? ingredient.en : ingredient.es; // the name that the person used
-  return strength ? `${said} ${strength}` : said;
+  if (strength) return `${said} ${strength}`;
+  // "amoxicilina 500 cada 8 horas": the number stays as it was said, because the unit was not.
+  const bare = new RegExp(`\\b${plain(has(ingredient.en) ? ingredient.en : ingredient.es)} (\\d{2,4})(?= (?:cada|every|a las?|at|por|for|todos|diari\\w+|daily)\\b|$)`).exec(t)?.[1];
+  return bare ? `${said} ${bare}` : said;
 }
 
 /** Fixed hours and days that were said. */
