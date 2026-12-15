@@ -1,5 +1,5 @@
 // Creates dist/sw.js after the web build: the whole app is kept on the device, so it opens without internet.
-// The reading engine (several MB) is kept only after its first use, and the help video is never kept.
+// The reading engine (several MB) is kept only after its first use; the help video and the quality dashboard are never kept.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,7 +8,7 @@ const DIST = path.resolve(import.meta.dirname, "..", "dist");
 const files = fs.readdirSync(DIST, { recursive: true, withFileTypes: true })
   .filter((e) => e.isFile())
   .map((e) => path.relative(DIST, path.join(e.parentPath, e.name)).replaceAll("\\", "/"))
-  .filter((f) => !f.startsWith("ocr/") && !f.endsWith(".mp4") && !["sw.js", "metadata.json"].includes(f) && !f.endsWith(".map"))
+  .filter((f) => !f.startsWith("ocr/") && !f.startsWith("calidad/") && !f.endsWith(".mp4") && !["sw.js", "metadata.json"].includes(f) && !f.endsWith(".map"))
   .sort();
 
 const hash = crypto.createHash("sha256");
@@ -42,7 +42,7 @@ async function keep(name, request) {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  if (event.request.method !== "GET" || url.origin !== self.location.origin || url.pathname.endsWith(".mp4")) return;
+  if (event.request.method !== "GET" || url.origin !== self.location.origin || url.pathname.endsWith(".mp4") || url.pathname.startsWith("/calidad")) return;
   if (url.pathname.startsWith("/ocr/")) event.respondWith(keep(OCR, event.request));
   else event.respondWith(keep(APP, event.request.mode === "navigate" ? "/" : event.request));
 });

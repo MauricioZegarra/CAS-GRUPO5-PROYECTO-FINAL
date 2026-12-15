@@ -28,6 +28,7 @@ http.createServer((req, res) => {
   try { url = decodeURIComponent(new URL(req.url, "http://localhost").pathname); } catch { res.writeHead(400).end(); return; }
   let file = path.join(ROOT, url);
   const inside = file === ROOT || file.startsWith(ROOT + path.sep);
+  if (inside && fs.existsSync(path.join(file, "index.html"))) file = path.join(file, "index.html");
   const found = inside && fs.existsSync(file) && fs.statSync(file).isFile();
   if (!found) {
     // A missing file is an error; any other address opens the app

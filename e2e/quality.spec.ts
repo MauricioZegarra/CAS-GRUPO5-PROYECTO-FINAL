@@ -221,6 +221,16 @@ test.describe("Flexibility", () => {
     expect(kb).toBeGreaterThan(200); // the measure itself works
     expect(kb).toBeLessThan(1000);
   });
+
+  test("E2E-57 the quality dashboard opens beside the installed app, readable and without findings (DEF-28)", async ({ page }) => {
+    await firstStart(page);
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await page.reload(); // from here the service worker answers every page
+    await page.goto("/calidad/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tablero de calidad de MediFácil");
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
 });
 
 async function openFrom(page: Page): Promise<void> {
