@@ -7,7 +7,7 @@ Aquí va un archivo por paquete de trabajo: `PT-1.md` a `PT-5.md`. Lo escribe y 
 1. Entrar a GitHub con la cuenta propia y abrir esta carpeta.
 2. Elegir **Add file** y **Create new file**. El nombre es `PT-N.md`.
 3. Pegar la plantilla, completarla y confirmar el cambio.
-4. Si GitHub dice que no hay permiso para escribir, ofrece crear una copia y enviar una solicitud de cambio. También sirve: queda con el nombre de quien la envía.
+4. Si GitHub dice que no hay permiso para escribir, falta aceptar la [invitación al repositorio](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/invitations).
 
 ## Plantilla
 

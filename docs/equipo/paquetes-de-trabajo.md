@@ -16,7 +16,7 @@ La aplicación está en [medifacil-teal.vercel.app](https://medifacil-teal.verce
 
 1. Abrir la [comparación entre la versión 1.1.0 y `main`](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/compare/59d4b28...main) y revisar estas carpetas: `src/domain`, `src/storage`, `src/application`.
 2. Usar la lista: ¿hace lo que dice el requisito?, ¿qué pasa con datos vacíos o dañados?, ¿se entiende sin ayuda?, ¿hay algo que sobre?
-3. Dejar como mínimo cinco comentarios en las confirmaciones de esa comparación, con su gravedad.
+3. Abrir una issue por cada hallazgo, con enlace a la línea, gravedad y cómo comprobarlo. Anotar también lo revisado y descartado.
 4. En la configuración del repositorio, proteger `main`: exigir la comprobación **Puerta de calidad** y una aprobación.
 5. Abrir la versión 1.1.0 y la 2.0.0 con los mismos datos y comprobar que la actualización conserva todo.
 

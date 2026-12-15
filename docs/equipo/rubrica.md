@@ -16,15 +16,15 @@ Dónde está cada cosa que pide la rúbrica del trabajo final, y cómo prepara c
 
 ### C6. Contribución personal
 
-Pide un aporte propio, trazable y con resultado. La [asignación](trazabilidad.md) dice quién responde por cada parte, pero **no demuestra un aporte**. Lo demuestra un registro propio. Esta es la versión corta de los [paquetes de trabajo](paquetes-de-trabajo.md), de unos 25 minutos, y se sube como explica [registros](registros/README.md).
+Pide un aporte propio, trazable y con resultado. La [asignación](trazabilidad.md) dice quién responde por cada parte, pero **no demuestra un aporte**. Lo demuestra un registro propio. Esta es la versión corta de los [paquetes de trabajo](paquetes-de-trabajo.md), de 30 a 40 minutos, y se sube como explica [registros](registros/README.md).
 
 | Integrante | Qué hace | Qué resultado anota |
 |---|---|---|
 | Ower (PT-1) | Ejecuta `MediFacil.bat puerta` y `MediFacil.bat romper S-08`. Sigue tres requisitos hasta el código de su prueba | Si las cifras coinciden con el [modelo](../calidad/02-modelo-de-calidad.md), y si cada prueba comprueba de verdad su criterio |
-| Mauricio (PT-2) | Lee `src/domain/scheduler.ts` y `src/storage`, y deja tres comentarios en la [comparación con la versión 1.1.0](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/compare/59d4b28...main). Protege `main` | Los tres comentarios con su gravedad, y una captura de la protección |
-| Juan Manuel (PT-3) | Instala el [APK](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/releases/download/v2.0.0/MediFacil-2.0.0.apk) en su teléfono y programa cuatro avisos: dos con la app abierta y dos con la app cerrada y la pantalla apagada | Marca y versión del teléfono; hora programada y hora en que sonó cada aviso |
+| Mauricio (PT-2) | Lee `src/domain/scheduler.ts`, `src/notifications/scheduler.ts` y `src/storage/sqlite.ts`, y abre una issue por cada hallazgo de la [comparación con la versión 1.1.0](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/compare/59d4b28...main). Protege `main` | Las issues con su gravedad, lo que revisó y descartó, y la configuración de la protección |
+| Juan Manuel (PT-3) | Instala el [APK](https://github.com/MauricioZegarra/CAS-GRUPO5-PROYECTO-FINAL/releases/download/v2.0.0/MediFacil-2.0.0.apk) en su teléfono y programa ocho avisos: dos con la app abierta, dos cerrada, dos después de reiniciar y dos con ahorro de batería | Marca y versión del teléfono; hora programada y hora en que sonó cada aviso |
 | Daniel (PT-4) | Enciende TalkBack y, sin mirar la pantalla, intenta marcar una toma, deshacerla y agregar una medicina | Qué tareas logró, en cuánto tiempo y qué lectura fue confusa |
-| Alejandro (PT-5) | Lee los criterios de RF-24 a RF-34 y responde por cada uno: ¿claro?, ¿medible?, ¿se contradice con otro? | Los once con su respuesta, y una propuesta para el que esté peor escrito |
+| Alejandro (PT-5) | Lee otra vez 60 reseñas sin ver la primera lectura. Revisa si los criterios de RF-24 a RF-34 son claros y medibles | El acuerdo y el kappa de Cohen; los once requisitos con su respuesta y una propuesta para el peor escrito |
 
 ### C7. Dominio y C8. Sustentación
 
